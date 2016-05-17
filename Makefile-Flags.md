@@ -3,3 +3,4 @@
 * ONLINE - This will create a much quieter scan code. Outputting to the terminal takes time, and you don't always want that when running.
 * DEBUG - This will enable verbose debugging for the TreeCorrelator. It will be useful if there's something that's going wrong.
 * GGATES - Defines gamma gates for the GeProcessor. This turns on Gamma-Gamma angular distribution and Gamma-Gamma-Gamma gates.
+* PULSEFIT - This includes the libraries for GSL necessary for the high resolution timing.
