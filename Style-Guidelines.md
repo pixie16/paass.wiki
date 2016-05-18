@@ -29,6 +29,7 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
 
 * Indentation will be done with 4 spaces, do not use a tab character. Ensure that your editor is setup to replace 
 tabs with spaces!!
+* Lines are no more than 80 characters long.
 
 ##Naming Things
 * Variables have names like `myVariable`
