@@ -20,7 +20,7 @@ The include guards should have the form displayed here. It's the name of the fil
     #define __TEMPLATEPROCESSOR_HPP__
 
 ####Local Includes
-Since the template processor is derived from EventProcessor we will need to include the parent class header.
+Since the template processor is derived from EventProcessor we will need to include the parent class header. We get away from having to include the vector header since the EventProcessor already includes it.
 
     #include "EventProcessor.hpp"
 
@@ -97,3 +97,92 @@ The private methods and variables always come last, they are things that people 
 ####Close of the include guard
 
     #endif // __TEMPLATEPROCESSOR_HPP__
+
+##Source File
+Here is the associated source file for the TemplateProcessor. Let's look at this a little more in depth. 
+####Doxygen Headed
+This is similar to the one that we had in the header file just with the file name changed. 
+
+    /** \file TemplateProcessor.cpp
+     *\brief A Template processor class that can be used to build your own.
+     *\author S. V. Paulauskas
+     *\date October 26, 2014
+     */
+
+####System Includes
+The system includes are those that are included with angle brackets. They should be listed in alphabetical order, and come before the local includes.
+
+    #include <iostream>
+
+####Local Includes
+We have the local includes here that were not necessary in the main header file. They should be listed in alphabetical order.
+
+   #include "DammPlotIds.hpp"
+   #include "Globals.hpp"
+   #include "RawEvent.hpp"
+   #include "TemplateProcessor.hpp"
+
+####Namespace declaration
+We declare the namespace that will be used for the 
+namespace dammIds {
+    namespace experiment {
+        const int D_ENERGY  = 0; //!< ID for the energy of the template detector
+        const int DD_TEMPLATE_VS_PULSER = 1; //!< Energy Template vs. Energy Pulser
+    }
+}//namespace dammIds
+
+using namespace std;
+using namespace dammIds::experiment;
+
+TemplateProcessor::TemplateProcessor():
+    EventProcessor(OFFSET, RANGE, "TemplateProcessor") {
+    associatedTypes.insert("template");
+}
+
+TemplateProcessor::TemplateProcessor(const double &a):
+    EventProcessor(OFFSET, RANGE, "TemplateProcessor") {
+    associatedTypes.insert("template");
+    a_ = a;
+}
+
+void TemplateProcessor::DeclarePlots(void) {
+    DeclareHistogram1D(D_ENERGY, SA, "Energy");
+    DeclareHistogram2D(DD_TEMPLATE_VS_PULSER, SA, SA,
+                       "Template Energy vs. Pulser Energy");
+}
+
+bool TemplateProcessor::PreProcess(RawEvent &event) {
+    if (!EventProcessor::PreProcess(event))
+        return(false);
+
+    static const vector<ChanEvent*> & evts_ =
+        event.GetSummary("template")->GetList();
+
+    for(vector<ChanEvent*>::const_iterator it = evts_.begin();
+        it != evts_.end(); it++) {
+        unsigned int location = (*it)->GetChanID().GetLocation();
+        if(location == 0)
+            plot(D_ENERGY, (*it)->GetEnergy()*a);
+    }
+    return(true);
+}
+
+bool TemplateProcessor::Process(RawEvent &event) {
+    if (!EventProcessor::Process(event))
+        return(false);
+
+    static const vector<ChanEvent*> & pulserEvents =
+        event.GetSummary("pulser")->GetList();
+
+    for(vector<ChanEvent*>::const_iterator it = evts_.begin();
+        it != evts_.end(); it++) {
+        unsigned int loc = (*it)->GetChanID().GetLocation();
+        for(vector<ChanEvent*>::const_iterator itA = pulserEvents.begin();
+            itA != pulserEvents.end(); itA++) {
+            if(loc == 0)
+                plot(DD_TEMPLATE_VS_PULSER, (*it)->GetEnergy(),
+                     (*itA)->GetEnergy());
+        }
+    }
+    return(true);
+}
