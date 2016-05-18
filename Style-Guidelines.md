@@ -1,0 +1,43 @@
+Unfortunately, there is no one universal coding standard for C++. Depending on who you ask you will find different rules on how to style things. As a base for this discussion I refer you to [C++ Coding Standard](http://www.possibility.com/Cpp/CppCodingStandard.html). This guide has in general some of the more common style choices we have in this software. The list below details some of the exceptions and summaries to this style. 
+
+##Classes 
+* Classes are things: `ExampleClass`
+* Methods/functions are actions : `DoSomething()`
+* Implementation of classes in files with the same name as the class: `VandleProcessor` defined in VandleProcessor.hpp/cpp
+* Only **ONE** Class per file. 
+* Private class variables and members are appended with an underscore `myVariable_`
+* The order of class methods/variables will be public, protected, private
+
+##Includes
+* They take the following form `__FILENAME_HPP__` and **must** be in every header.
+* Includes should be ordered by system wide and then code specific and be alphabetical. 
+* C include and C++ includes should be separated 
+
+        #include <iostream>
+        #include <vector>
+        
+        #include <cmath>
+        
+        #include "ChanEvent.hpp"
+
+##Formatting
+* When using curly braces ({}) the opening brace will be on the same line as the call: 
+        
+        if(dosomething) {
+            //do something useful here
+        }
+
+* Indentation will be done with 4 spaces, do not use a tab character. Ensure that your editor is setup to replace 
+tabs with spaces!!
+
+##Naming Things
+* Variables have names like `myVariable`
+* Namespaces like `thisNamespace`
+* Acronyms only have the first letter capitalized: `DssdProcessor`. **Exception** if starting a variable `dssdHit`.
+* Global CONSTANT variables can have forms like `CONSTANT_VARIABLE`
+* Fortran functions called as `func_()`
+* Files with extensions `.cpp`, `.hpp`, `.f`, `.xml`
+* Generic index variables use `i,j,k` or more explicit names such as `mod, ch`; if you need more, consider reorganizing your code
+* Enumeration types like `EColors` with members `{BLUE, RED, ORANGE}`
+* Typedefs with simple names like `word_t`
+* Spectrum IDs use namespaces as appropriate and constant names like `D_ENERGY` (1D) or `DD_TIME_ENERGY` (2D, time (y) vs. energy (x))
