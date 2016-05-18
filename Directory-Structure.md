@@ -1,4 +1,3 @@
-#Directory Structure
 When cloning the scan from the github page you will obtain the following list of files and directories.
 
 ##Files
