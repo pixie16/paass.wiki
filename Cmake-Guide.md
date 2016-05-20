@@ -14,10 +14,3 @@ If cmake is successful you will see a series of messages similar to [[this|Succe
 
 ####Defaults
 The default installation directory is `/path/to/pixie_scan`. By default the USE_ROOT, USE_NEWREADOUT, USE_GSL flags are enabled. A majority of users now use these for their analysis. You can find the a comprehensive list of CMake flags [[here | Cmake-Flags]].
-
-#Compiling
-Once cmake has finished you are now ready to build and install the software. 
-
-   make install
-
-You can always assign make to use more cores if your computer has them. This can significantly speed up the compilation process. 
