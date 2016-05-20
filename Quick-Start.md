@@ -1,4 +1,4 @@
-##Introduction
+#Introduction
 Here you will find information on how to quickly start using this software. We will be working under the assumption that you have no desire to know the inner workings of the code, but simply want to get some graphs to look at. This guide has the following assumptions: 
 * You will be using ROOT
 * You will use high resolution timing algorithms.
@@ -6,11 +6,11 @@ Here you will find information on how to quickly start using this software. We w
 
 These assumptions will be valid for a majority of the experiments that are being performed as of this writing. If you do not require these features, then you should remove any of the associated high resolution timing analyzers from the configuration file. 
 
-##Prerequisites
+#Prerequisites
 * [HRIBF/ORNL Libraries](ftp://ftp.phy.ornl.gov/pub/upak/Linux/)
 * [GNU Scientific Library](https://www.gnu.org/software/gsl/) - **Requires v1.13 or older**
 
-##Additional Recommended Programs
+#Additional Recommended Programs
 * [ROOT] (https://root.cern.ch/)
 
 #Obtaining the Source Code
@@ -20,8 +20,19 @@ You should obtain the most recent version of the software via git:
 
 If you want to contribute to the software you should fork to your own github account, and then create merge requests. Please bear in mind that you are expected to conform to the [[Style Guidelines|Style-Guidelines]]. 
 
-##Compilation
-See the [Cmake-Guide](https://github.com/pixie16/pixie_scan/wiki/Cmake-Guide) for instructions on how to compile the software. 
+#Setting up your Experiment Processor
+Before building or compiling  you should setup your experiment processor. As an example you can take a look at the 
+Template experiment processor [header](https://github.com/pixie16/pixie_scan/blob/master/include/TemplateExpProcessor.hpp) and [source](https://github.com/pixie16/pixie_scan/blob/master/src/experiment/TemplateExpProcessor.cpp)
+
+#Building
+See the [Cmake-Guide](https://github.com/pixie16/pixie_scan/wiki/Cmake-Guide) for instructions on how to build the software. 
+
+#Compiling
+Once cmake has finished you are now ready to build and install the software. 
+
+   make install
+
+You can always assign make to use more cores if your computer has them. This can significantly speed up the compilation process. 
 
 ##Prepare Configuration File
 The software is primarily controlled via an XML configuration file. For a complete overview of the configuration, see the page [XML Config](https://github.com/pixie16/pixie_scan/wiki/XML-Config).
