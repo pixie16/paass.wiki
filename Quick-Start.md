@@ -1,6 +1,6 @@
 ##Introduction
 Here you will find information on how to quickly start using this software. We will be working under the assumption that you have no desire to know the inner workings of the code, but simply want to get some graphs to look at. This guide has the following assumptions: 
-* You will **not** be using ROOT
+* You will be using ROOT
 * You will use high resolution timing algorithms.
 * Your experiment is of a simple ToF measurement with two detectors a start and a VANDLE.
 
@@ -10,20 +10,11 @@ These assumptions will be valid for a majority of the experiments that are being
 * [HRIBF/ORNL Libraries](ftp://ftp.phy.ornl.gov/pub/upak/Linux/)
 * [GNU Scientific Library](https://www.gnu.org/software/gsl/)
 
-##Environment Preparation
-If you have successfully installed the prerequisites then you are now ready to prepare your Linux environment. You should add the following information into your ".bashrc", which is usually located in the ${HOME} directory of your username.
-
-    export HHIRF_DIR=/absolute/path/to/hhirf
-    export ACQ2_LIBDIR=/absolute/path/to/acq2/lib
-    export HHIRF_GFORTRAN=1
-
-You should replace "/absolute/path/to" with the proper absolute path to the two directories. The last line in the above code is depends on the FORTRAN compiler that was used to compile the HRIBF libraries. The two you are likely to encounter are 'g77' and 'gfortran'. If you are unsure about the installation, contact your system admin.
-
-When you are finished making the necessary changes to the '.bashrc', remember to source it.
-    source ~/.bashrc
+##Additional Recommended Programs
+* [ROOT] (https://root.cern.ch/)
 
 ##Compilation
-Moving right along, now we are ready to modify the Makefile to the specific installation. There are a number of flags in the upper part of the Makefile that you can modify to suit your needs. 
+See the Page 
 
 ##Prepare Configuration File
 The configuration file controls the whole operation now. For a complete overview of the configuration, see the page XML Based Configuration File.
