@@ -8,6 +8,20 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
 * Private class variables and members are appended with an underscore `myVariable_`
 * The order of class methods/variables will be public, protected, private
 
+##Naming Things
+* New Experiment Processors will be named after the experiment number, identifier, etc. Failing that use the facility and the date. Examples: IS600Processor, JaeaDec2015Processor, etc. 
+* New Detector Processors will be named after the type of detector that they are processing. Ex. VandleProcessor, DssdProcessor, etc. **make sure that you are not duplicating things that can be handled in other processors**
+* Variables have names like `myVariable`
+* Namespaces like `thisNamespace`
+* Acronyms only have the first letter capitalized: `DssdProcessor`. **Exception** if starting a variable `dssdHit`.
+* Global CONSTANT variables can have forms like `CONSTANT_VARIABLE`
+* Fortran functions called as `func_()`
+* Files with extensions `.cpp`, `.hpp`, `.f`, `.xml`
+* Generic index variables use `i,j,k` or more explicit names such as `mod, ch`; if you need more, consider reorganizing your code
+* Enumeration types like `EColors` with members `{BLUE, RED, ORANGE}`
+* Typedefs with simple names like `word_t`
+* Spectrum IDs use namespaces as appropriate and constant names like `D_ENERGY` (1D) or `DD_TIME_ENERGY` (2D, time (y) vs. energy (x))
+
 ##Includes
 * They take the following form `__FILENAME_HPP__` and **must** be in every header.
 * Includes should be ordered by system wide and then code specific and be alphabetical. 
@@ -30,15 +44,3 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
 * Indentation will be done with 4 spaces, do not use a tab character. Ensure that your editor is setup to replace 
 tabs with spaces!!
 * Lines are no more than 80 characters long.
-
-##Naming Things
-* Variables have names like `myVariable`
-* Namespaces like `thisNamespace`
-* Acronyms only have the first letter capitalized: `DssdProcessor`. **Exception** if starting a variable `dssdHit`.
-* Global CONSTANT variables can have forms like `CONSTANT_VARIABLE`
-* Fortran functions called as `func_()`
-* Files with extensions `.cpp`, `.hpp`, `.f`, `.xml`
-* Generic index variables use `i,j,k` or more explicit names such as `mod, ch`; if you need more, consider reorganizing your code
-* Enumeration types like `EColors` with members `{BLUE, RED, ORANGE}`
-* Typedefs with simple names like `word_t`
-* Spectrum IDs use namespaces as appropriate and constant names like `D_ENERGY` (1D) or `DD_TIME_ENERGY` (2D, time (y) vs. energy (x))
