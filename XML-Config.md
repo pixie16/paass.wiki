@@ -42,7 +42,7 @@ Global scan parameters are setup here. Required fields are:
         <NumOfTraces value="x" /> 
 
 where x is unsigned integer giving the maximum number of traces in 2D traces histograms. This number is rounded up to the power of 2, since DAMM histograms must have such sizes
-Rejection Regions
+
 
 ##Rejection Region
 The Reject node isn't for people who have flunked out, but for the rejection of specific time regions of the LDF. For example, if the beam cut out at the end of your run but still want to use the first five minutes you can define
