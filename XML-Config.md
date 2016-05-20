@@ -52,112 +52,106 @@ The Reject node isn't for people who have flunked out, but for the rejection of 
 The program will now ignore everything after 300 seconds of the file.
 
 ##DetectorDriver Node
-
 You will set up the various processors and analyzers in this node. To add a new processor to the analysis:
 
-<Process name="SomethingProcessor"/> 
+    <Process name="SomethingProcessor"/> 
+
 Similarly for an analyzer :
 
-<Analyzer name="SomethingAnalyzer"/> 
+    <Analyzer name="SomethingAnalyzer"/> 
+
 Simply repeat this process for each Processor and Analyzer that you would like to add.
 
-List of known Processors:
+###List of known Processors:
+* BeamLogicProcessor
+* BetaScintProcessor
+* DoubleBetaProcessor
+* DssdProcessor
+* GeProcessor
+    * gamma_threshold="1.0"
+    * low_ratio="1.0"
+    * high_ratio="3.0"
+    * sub_event="100e-9"
+    * gamma_beta_limit="200e-9"
+    * gamma_gamma_limit="200e-9"
+    * cycle_gate1_min="0.0"
+    * cycle_gate1_max="0.0"
+    * cycle_gate2_min="0.0"
+    * cycle_gate2_max="0.0"
+* GeCalibProcessor
+    * gamma_threshold="1.0"
+    * low_ratio="1.0"
+    * high_ratio="3.0"
+* Hen3Processor
+* ImplantSsdProcessor
+* IonChamberProcessor
+* LiquidScintProcessor
+* LogicProcessor
+    * double_stop="False"
+    * double_start="False"
+* McpProcessor
+* NeutronScintProcessor
+* PositionProcessor
+* PulserProcessor
+ * SsdProcesssor
+* VandleProcessor
+    * bars="small" (CSV list, uses small,medium,big)
+    * NumStarts="2" (the number of start detectors you have)
+    * res="2" (sets the resolution of the time histograms to 0.5 ns/bin)
+    * offset="200" (sets the arbitrary zero of the histogram to 200)
+* RootProcessor (Requires the USE_ROOT compiler flag)
 
-BeamLogicProcessor
-BetaScintProcessor
-DoubleBetaProcessor
-DssdProcessor
-GeProcessor
-optional attributes and their default values:
-gamma_threshold="1.0"
-low_ratio="1.0"
-high_ratio="3.0"
-sub_event="100e-9"
-gamma_beta_limit="200e-9"
-gamma_gamma_limit="200e-9"
-cycle_gate1_min="0.0"
-cycle_gate1_max="0.0"
-cycle_gate2_min="0.0"
-cycle_gate2_max="0.0"
-GeCalibProcessor
-optional attributes and their default values:
-gamma_threshold="1.0"
-low_ratio="1.0"
-high_ratio="3.0"
-Hen3Processor
-ImplantSsdProcessor
-IonChamberProcessor
-LiquidScintProcessor
-LogicProcessor
-McpProcessor
-MtcProcessor
-optional attributes and their default values:
-double_stop="False"
-double_start="False"
-NeutronScintProcessor
-PositionProcessor
-PulserProcessor
-SsdProcesssor
-TriggerLogicProcessor
-VandleProcessor
-Required Attributes and their Default Values:
-bars="small" (CSV list, uses small,medium,big)
-NumStarts="2" (the number of start detectors you have)
-res="2" (sets the resolution of the time histograms to 0.5 ns/bin)
-offset="200" (sets the arbitrary zero of the histogram to 200)
-RootProcessor (Requires the USEROOT compiler flag)
-List of known Analyzers:
+###List of known Analyzers:
+* TraceFilterer
+    * gain_match="1.0"
+    * fast_rise="10"
+    * fast_gap="10"
+    * fast_threshold="50"
+    * energy_rise="50"
+    * energy_gap="50"
+    * slow_rise="20"
+    * slow_gap="20"
+    * slow_threshold="10"
+* DoubleTraceAnalyzer
+    * see TraceFilterer for options
+* TauAnalyzer
+* TraceExtractor
+* WaveformAnalyzer
+* FittingAnalyzer (requires USE_GSL build flag)
+* CfdAnalyzer
 
-###TraceFilterer
-mandatory attributes and their default values:
-gain_match="1.0"
-fast_rise="10"
-fast_gap="10"
-fast_threshold="50"
-energy_rise="50"
-energy_gap="50"
-optional attributes and their default values:
-slow_rise="20"
-slow_gap="20"
-slow_threshold="10"
-DoubleTraceAnalyzer
-see TraceFilterer
-TauAnalyzer
-TraceExtractor
-WaveformAnalyzer
-FittingAnalyzer (requires PULSEFIT compiler flag in Makefile)
-CfdAnalyzer
-
-#Channels map
+#Map Node
 This section replaces the map.txt (map2.txt) and cal.txt files. For each channel in each module that you want to use in analysis you must assign some physical detector type (and subtype) which is known to the pixie_scan (see DetectorLibrary.cpp). A channel may be also calibrated (by default a raw channel number from adc is used) or corrected against walk (by default walk correction is equal to 0).
 
 The root element (<Map>) may have attributes changing the verbosity level during loading of the configuration in this section :
 
-verbose_map - output loaded modules and channels
-verbose_calibration - Output energy calibration information
-verbose_walk - Output walk correction information
+    verbose_map - output loaded modules and channels
+    verbose_calibration - Output energy calibration information
+    verbose_walk - Output walk correction information
+
 Each attribute default to False, if change to True will show more messages concerning loaded parameters etc.
 
-#Calibrations
-##Energy :
-raw : non-calibrated (also used when no calibration specified)
-off : turn channel off (returns always 0)
-linear : requires 2 parameters
-quadratic : requires 3 parameters
-cubic : a third order polynomial correction, requires 4 parameters
-polynomial : more general but slightly slower then the two above : requires at least 1 parameter
-hyplin : f(x) = a0/x + a1 + a2*x , suitable if problems with low channels are encountered - requires 3 parameters
+##Calibrations
+###Energy :
+* raw : non-calibrated (also used when no calibration specified)
+* off : turn channel off (returns always 0)
+* linear : requires 2 parameters
+* quadratic : requires 3 parameters
+* cubic : a third order polynomial correction, requires 4 parameters
+* polynomial : more general but slightly slower then the two above : requires at least 1 parameter
+* hyplin : f(x) = a0/x + a1 + a2*x , suitable if problems with low channels are encountered - requires 3 parameters
 
-##Time Walk :
-None : returns always 0
-A : f(x) = a0 + a1 / (a2 + x) + a3 * exp(-x/a4), derived for the ge detectors at 85-86Ga experiment - requires 5 parameters
-B1 : f(x) = a0 + (a1 + a2 / (x + 1)) * exp(-x / a4) This model was developed for the ge detectors at 93Br experiment. Use it for the low energy part of spectra. For the high energy part use B2 model.
-B2 f(x) = a0 + a1 * exp(-x / a2) This function is the second part of 'B' model developed for the 93Br experiment Note that walk models parameters are intended to operate on natural units i.e. raw channel numbers and pixie time tics.
+###Time Walk :
+* None : returns always 0
+* A : f(x) = a0 + a1 / (a2 + x) + a3 * exp(-x/a4), derived for the ge detectors at 85-86Ga experiment - requires 5 parameters
+* B1 : f(x) = a0 + (a1 + a2 / (x + 1)) * exp(-x / a4) This model was developed for the ge detectors at 93Br experiment. Use it for the low energy part of spectra. For the high energy part use B2 model.
+* B2 f(x) = a0 + a1 * exp(-x / a2) This function is the second part of 'B' model developed for the 93Br experiment Note that walk models parameters are intended to operate on natural units i.e. raw channel numbers and pixie time tics.
+
 Both calibration and walk correction operate on some range and there might be any number of ranges defined for the channel. The code does not check if a range overlaps with another. For a given channel number the first (in order of appearance) matching range will be used.
 
 If no min/max is specified, a 0 to infinity range is assumed (where infinity is a largest double precision floating point number on a given machine).
 
-#Map Example
+##Map Example
 An example below shows the main features of the Map node.
 
 <Map verbose_map="True" verbose_calibration="True" verbose_walk="True">
