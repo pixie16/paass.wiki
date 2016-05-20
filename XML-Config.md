@@ -37,7 +37,7 @@ Global scan parameters are setup here. Required fields are:
 
   where 'relative_path' is a path to the other configurations files not included into this xml document. At the moment only qdc.txt is not incorporated into this file. relative_path must end with '/' unless is empty (which then points to the   current directory).
 
-#NumOfTraces :
+* NumOfTraces :
 
         <NumOfTraces value="x" /> 
 
@@ -154,77 +154,61 @@ If no min/max is specified, a 0 to infinity range is assumed (where infinity is 
 ##Map Example
 An example below shows the main features of the Map node.
 
-<Map verbose_map="True" verbose_calibration="True" verbose_walk="True">
-    <Module number="0">
-        <Channel number="0" type="ge" subtype="clover_high">
-            <Calibration model="quadratic" min="0" max="100">
-                -0.912 0.625 1.2390e-5
-            </Calibration>
-            <Calibration model="linear" min="100">
-                0.1 0.515
-            </Calibration>
-            <WalkCorrection model="A">
-                2.322 12487.727 432.257 19.268 140.189
-            </WalkCorrection>
-        </Channel>
-        <Channel number="1" type="beta_scint" subtype="beta" location="5"
-                tags="12,3,first">
-        </Channel>
-        ...
-    </Module>
-    <Module number="1">
-        ...
-    </Module>
-        ...
-</Map>
+    <Map verbose_map="True" verbose_calibration="True" verbose_walk="True">
+        <Module number="0">
+            <Channel number="0" type="ge" subtype="clover_high">
+                <Calibration model="quadratic" min="0" max="100">
+                    -0.912 0.625 1.2390e-5
+                </Calibration>
+                <Calibration model="linear" min="100">
+                    0.1 0.515
+                 </Calibration>
+                <WalkCorrection model="A">
+                    2.322 12487.727 432.257 19.268 140.189
+                </WalkCorrection>
+            </Channel>
+             <Channel number="1" type="beta_scint" subtype="beta" location="5"
+                     tags="12,3,first">
+            </Channel>
+            ...
+         </Module>
+         <Module number="1">
+             ...
+         </Module>
+             ...
+     </Map>
 
 #Time Calibrations
-
 See the Time Calibrations and VANDLE Setup section for more detailed information about the various parameters in this calibration.
 
 The time calibrations are for the alignment of detectors that use the high resolution timing algorithms in space and time. This includes all the VANDLE Bars, liquid scintillators, etc. Eventually, this will be updated and expanded based on different VANDLE orientations (i.e. parallel/perpendicular to beam).
 
 NOTE: We currently do no error checking to make sure that an equivalent bar is defined in the Map. In such an event the code will simply return a calibration of zero for all of the possible corrections.
 
-<TimeCalibration verbose_timing="False">
-    <Vandle>
-        <small>
-            <Bar number="0" z0="50.5" xoffset="1.0" zoffset="0.00"
-                lroffset="-5.70784">
-                <start loc="0" offset="2.90192"/>
-                <start loc="1" offset="-6.52371"/>
-                <start loc="2" offset="1.23556"/>
-                <start loc="3" offset="-5.56573"/>
-            </Bar>
-            <Bar number="1" z0="11.0" xoffset="1234.0" lroffset="-244.0" />
-        </small>
-    </Vandle>
-    <Scint>
-        <liquid>
-            <Detector number="0" r0="0.0" xoffset="0.0" lroffset="0.0"
-                 tofoffset0="0.0" tofoffset1="0.0" />
-        </liquid>
-        <start>
-            <Detector number="0" r0="0.0" xoffset="0.0" lroffset="0.0"
-                 tofoffset0="0.0" tofoffset1="0.0" />
-        </start>
-    </Scint>
-</TimeCalibration>
+     <TimeCalibration verbose_timing="False">
+         <Vandle>
+             <small>
+                <Bar number="0" z0="50.5" xoffset="1.0" zoffset="0.00" lroffset="-5.70784">
+                     <start loc="0" offset="2.90192"/>
+                     <start loc="1" offset="-6.52371"/>
+                 </Bar>
+                 <Bar number="1" z0="11.0" xoffset="1234.0" lroffset="-244.0" /> </Bar>
+             </small>
+         </Vandle>
+     </TimeCalibration>
 
-#Tree Correlator Information
-
+#Tree Correlator Node
 Create here tree of "places" build of <Place> elements for your experiment. Basic places are created automatically from entries in the Map section using type_subtype_location pattern.
 
 Root element should be named <TreeCorrelator>. Each <Place> element has a following attributes:
 
-'name' : required, if last token in name (tokens are separated by '_') characters are in format X-Y,Z where X, Y and Z are integers, a whole range X to Y is assumed (e.g. beta_0-1,5,9-10 will create beta_0, beta_1, beta_5, beta_9 and beta_10 ) Optional attributes:
-'type' : must be one of types defined in PlaceBuilder.cpp (see there) currently available are: PlaceDetector, PlaceThreshold, PlaceThresholdOR, PlaceCounter, PlaceOR, PlaceAND if type is not used or empty (type="") it is assumed that place already exists. In particular this is true for all basic places created from channels as defined from Map
-'replace' : if set to 'true', will replace existing place with a one defined in this element.
-'fifo' : depth of FIFO of place
-'coincidence' : defines type of relation with parent (true of false)
-'low_limit', 'high_limit' : required for PlaceThreshold and PlaceThresholdOR defines threshold limits (calibrated energy).
+* `name` : required, if last token in name (tokens are separated by '_') characters are in format X-Y,Z where X, Y and Z are integers, a whole range X to Y is assumed (e.g. beta_0-1,5,9-10 will create beta_0, beta_1, beta_5, beta_9 and beta_10 ) Optional attributes:
+* `type` : must be one of types defined in PlaceBuilder.cpp (see there) currently available are: PlaceDetector, PlaceThreshold, PlaceThresholdOR, PlaceCounter, PlaceOR, PlaceAND if type is not used or empty (type="") it is assumed that place already exists. In particular this is true for all basic places created from channels as defined from Map
+* `replace` : if set to 'true', will replace existing place with a one defined in this element.
+* `fifo` : depth of FIFO of place
+* `coincidence` : defines type of relation with parent (true of false)
+* `low_limit, high_limit` : required for PlaceThreshold and PlaceThresholdOR defines threshold limits (calibrated energy).
 See PlaceBuilder for other type of places and attributes.
 
 #Notebook
-
 Configuration of Notebook object that saves handy notes (things that are not easy to present on graph e.g. single event details) file - file in which the notes are saved mode - 'a' for append, 'r' - for replace mode
