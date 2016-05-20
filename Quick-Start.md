@@ -21,8 +21,10 @@ You should obtain the most recent version of the software via git:
 If you want to contribute to the software you should fork to your own github account, and then create merge requests. Please bear in mind that you are expected to conform to the [[Style Guidelines|Style-Guidelines]]. 
 
 #Setting up your Experiment Processor
-Before building or compiling  you should setup your experiment processor. As an example you can take a look at the 
-Template experiment processor [header](https://github.com/pixie16/pixie_scan/blob/master/include/TemplateExpProcessor.hpp) and [source](https://github.com/pixie16/pixie_scan/blob/master/src/experiment/TemplateExpProcessor.cpp)
+Before building or compiling  you should setup your experiment processor. As an example, take a look at the 
+Template experiment processor [header](https://github.com/pixie16/pixie_scan/blob/master/include/TemplateExpProcessor.hpp) and [source](https://github.com/pixie16/pixie_scan/blob/master/src/experiment/TemplateExpProcessor.cpp). 
+
+See the separate page on [[creating an Experiment Processor|Create-An-Experiment-Processor]] on how to fully setup this processor.
 
 #Building
 See the [Cmake-Guide](https://github.com/pixie16/pixie_scan/wiki/Cmake-Guide) for instructions on how to build the software. 
