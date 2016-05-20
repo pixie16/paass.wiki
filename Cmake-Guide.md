@@ -1,5 +1,6 @@
 #Introduction
 The move to cmake was made for a number of reasons. First, it provides us with a harmonized build platform since PixieSuite2 also uses cmake. Second, we are able to perform more robust checks for prerequisites **before** the compilation of the program begins. Finally, The files that are used to build are significantly simpler to understand and read. There are **more** files related to building the software, but the information density is much lower. 
+
 **Note: These instructions only apply to version 4 or newer of the software.**
 
 #Obtaining the Source Code
