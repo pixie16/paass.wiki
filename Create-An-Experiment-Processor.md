@@ -15,3 +15,6 @@ You can add more than one experiment processor, but you will have to take carefu
 
 #Updating DetectorDriver.cpp
 We will need to edit [the header definition] (https://github.com/pixie16/pixie_scan/blob/master/src/core/DetectorDriver.cpp#L53) to include the proper name. We will update [these lines](https://github.com/pixie16/pixie_scan/blob/master/src/core/DetectorDriver.cpp#L221) to have the proper name. 
+
+#Editing the source code
+This part is largely left up to the user. You will have to set the "associatedTypes" to what you want, define your histograms, etc. 
