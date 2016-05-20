@@ -14,12 +14,13 @@ These assumptions will be valid for a majority of the experiments that are being
 * [ROOT] (https://root.cern.ch/)
 
 ##Compilation
-See the Page 
+See the [Cmake-Guide](https://github.com/pixie16/pixie_scan/wiki/Cmake-Guide) for instructions on how to compile the software. 
 
 ##Prepare Configuration File
-The configuration file controls the whole operation now. For a complete overview of the configuration, see the page XML Based Configuration File.
+The software is primarily controlled via an XML configuration file. For a complete overview of the configuration, see the page [XML Config](https://github.com/pixie16/pixie_scan/wiki/XML-Config).
 
-NOTE: This file is read at runtime, you do not have to recompile when you make changes here!!
+**NOTE: This file is read at runtime, you do not have to recompile when you make changes here!!**
+
 ###Author Node
 First, you should update the author information and description. This is not strictly necessary, but it makes it nicer when you are trying to figure out who made the file, and what they were trying to do.
 
