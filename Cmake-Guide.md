@@ -3,13 +3,6 @@ The move to cmake was made for a number of reasons. First, it provides us with a
 
 **Note: These instructions only apply to version 4 or newer of the software.**
 
-#Obtaining the Source Code
-You should obtain the most recent version of the software via git: 
-
-    git clone https://github.com/pixie16/pixie_scan.git
-
-If you want to contribute to the software you should fork to your own github account, and then create merge requests. Please bear in mind that you are expected to conform to the [[Style Guidelines|Style-Guidelines]]. 
-
 #Building
 You should create a directory in which you can build the software. This can be named anything that you choose. 
 The software can then be built by the following series of commands. 
