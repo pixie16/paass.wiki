@@ -41,19 +41,12 @@ The software is primarily controlled via an XML configuration file. For a comple
 
 **NOTE: This file is read at runtime, you do not have to recompile when you make changes here!!**
 
-###Author Node
-First, you should update the author information and description. This is not strictly necessary, but it makes it nicer when you are trying to figure out who made the file, and what they were trying to do.
-
-###Global Node
-We are assuming you want to look at VANDLE related data, so you're going to want to make sure that the Revision version is set to "F" for the Pixie16-250 modules.
-
-You can also change the "energyContraction" and "eventWidth" here. For now, we will assume you're happy with whatever was there when you got the file. Some common values are 1e-6 s for eventWidth and 1.0 for the energyContraction.
-
 ###Detector Driver Node
 The node DetectorDriver holds the various Processors and Analyzers that you are going to be using for the analysis. For our simple example we will be wanting the following pieces:
 
     <Processor name="BetaScintProcessor"/>
     <Processor name="VandleProcessor" types="small" res="2" offset="200"/>
+    <Processor name="NewExperimentProcessor"/>
     <Analyzer name="WaveformAnalyzer"/>
     <Analyzer name="FittingAnalyzer"/>
 
@@ -109,7 +102,7 @@ The reference manual can provide a list of all commands to retrieve information 
 ###Plotting
 All plotting is controlled through the "plot" function defined in DeclareHistogram. This function is a C++ wrapper that has been placed around the DAMM count1cc and set2cc subroutines. This allows for the code to be easily changed between damm and ROOT histograms. For those using DAMM to view the output of the analysis all plots are created in the "drrsub.f" file located in the scan directory.
 
-In order to plot into a histogram one must first define it in the DeclarePlots method of the used Processor. In addition, each Processor has a specific range of DAMM IDs that it is allowed to use. This is defined in the DammPlotIds.hpp. To define a 1D and a 2D histogram, you must first define the variables for the histogram numbers:
+In order to plot into a histogram one must first define it in the DeclarePlots method of the experiment Processor. In addition, each Processor has a specific range of DAMM IDs that it is allowed to use. This is defined in the DammPlotIds.hpp. To define a 1D and a 2D histogram, you must first define the variables for the histogram numbers:
     namespace dammIds {
         namespace experiment {
             D_ENERGY_BETA = 0;
