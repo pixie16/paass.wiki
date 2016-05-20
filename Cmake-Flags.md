@@ -1,6 +1,13 @@
-* USEROOT - To use this flag, you must have installed the ROOT analysis package on your system and have the ROOTSYS, PATH, and LD_LIBRARY_PATH environment variables set correctly (according to the ROOT installation). This flag compiles in the ability to output a .root file depending on a set of conditions in the RootProcessor but otherwise does not affect the functioning of the code.
-* CXXFLAGS += -DVERBOSE - This defines the VERBOSE preprocessor condition. Turn this on in order to have a wickedly verbose scan.
-* ONLINE - This will create a much quieter scan code. Outputting to the terminal takes time, and you don't always want that when running.
-* DEBUG - This will enable verbose debugging for the TreeCorrelator. It will be useful if there's something that's going wrong.
-* GGATES - Defines gamma gates for the GeProcessor. This turns on Gamma-Gamma angular distribution and Gamma-Gamma-Gamma gates.
-* PULSEFIT - This includes the libraries for GSL necessary for the high resolution timing.
+#Flags
+* `USE_ROOT=ON` - Enables ROOT
+* `USE_GSL=ON` - This includes the libraries for GSL necessary for the high resolution timing.
+* `USE_NEWREADOUT=ON` - This is the new readout format that all files taken after March 30, 2008 will have. 
+* `USE_VERBOSE=OFF` - Makes the scan more verbose. 
+* `USE_ONLINE=OFF` - This will create a much quieter scan code.
+* `USE_DEBUG=OFF` - This will enable verbose debugging for the TreeCorrelator. 
+* `USE_GGATES=OFF` - Turns on Gamma-Gamma angular distribution and Gamma-Gamma-Gamma gates.
+* `CMAKE_INSTALL_PREFIX=/path/to/install/dir` - Sets a custom install path. Default path is `/path/to/pixie_scan/`
+
+#Example Usage
+
+    cmake /path/to/pixie_scan/ -DUSE_ROOT=OFF -DCMAKE_INSTALL_PREFIX=/opt/pixie_scan/bin
