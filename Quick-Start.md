@@ -8,10 +8,17 @@ These assumptions will be valid for a majority of the experiments that are being
 
 ##Prerequisites
 * [HRIBF/ORNL Libraries](ftp://ftp.phy.ornl.gov/pub/upak/Linux/)
-* [GNU Scientific Library](https://www.gnu.org/software/gsl/)
+* [GNU Scientific Library](https://www.gnu.org/software/gsl/) - **Requires v1.13 or older**
 
 ##Additional Recommended Programs
 * [ROOT] (https://root.cern.ch/)
+
+#Obtaining the Source Code
+You should obtain the most recent version of the software via git: 
+
+    git clone https://github.com/pixie16/pixie_scan.git
+
+If you want to contribute to the software you should fork to your own github account, and then create merge requests. Please bear in mind that you are expected to conform to the [[Style Guidelines|Style-Guidelines]]. 
 
 ##Compilation
 See the [Cmake-Guide](https://github.com/pixie16/pixie_scan/wiki/Cmake-Guide) for instructions on how to compile the software. 
