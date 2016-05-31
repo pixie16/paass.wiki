@@ -4,9 +4,9 @@ The configuration of the code is now handled solely through an XML file. The old
 #Link the proper Config.xml
 The Config.xml file is a symbolic link to one of the various configuration files in the config directory. In order to switch to different configurations you simply need to issue the following command:
 
-    ln -s -f config/Config.xml.example Config.xml
+    ln -s -f config/examples/example.xml Config.xml
 
-This will point the Config.xml link to the proper configuration file.
+This will point the Config.xml link to the example configuration file. This file is unlikely to be useful for your specific setup. You should make your own directory in the config folder and put your configuration files there.
 
 #The Guts of the Config.xml
 ##Author Information
