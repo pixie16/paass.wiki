@@ -37,11 +37,11 @@ Once cmake has finished you are now ready to build and install the software.
 You can always assign make to use more cores if your computer has them. This can significantly speed up the compilation process. 
 
 ##Prepare Configuration File
-The software is primarily controlled via an XML configuration file. For a complete overview of the configuration, see the page [XML Config](https://github.com/pixie16/pixie_scan/wiki/XML-Config).
+The software is primarily controlled via an XML configuration file. For a complete overview of the configuration, see the page [[XML Config]]
 
 **NOTE: This file is read at runtime, you do not have to recompile when you make changes here!!**
 
-###Detector Driver Node
+###Detector Driver
 The node DetectorDriver holds the various Processors and Analyzers that you are going to be using for the analysis. For our simple example we will be wanting the following pieces:
 
     <Processor name="BetaScintProcessor"/>
@@ -54,7 +54,7 @@ The two processor lines define the classes that will handle the manipulation of 
 
 In some analysis, you do not need to define multiple processors to handle information. For example, the VandleProcessor does not need the Beta or Double Beta processors defined in order to perform time-of-flight calculations. This is because these processors pull the necessary detector summaries themselves and build the required information. In these scenarios, you may simply define the VandleProcessor, unless you require histograms built in the Beta or Double Beta processors.
 
-##Map Node
+###Map
 The Map node tells the program what type of detector is plugged into a given Module/Channel combination. We have moved to this scheme since we now define both the energy calibration and walk calibration at this point. The tags for a channel are now defined as a comma separated list inside the "tags" key. Below is the sample code for our current example:
     <Module number="0">
         <Channel number="0" type="scint" subtype="beta"></Channel>
@@ -62,7 +62,7 @@ The Map node tells the program what type of detector is plugged into a given Mod
         <Channel number="3" type="vandle" subtype="small" tags="right"></Channel>
     </Module>
 
-##TimeCalibration Node
+###TimeCalibration
 We are now ready to input the timing calibrations. These calibrations are used to align the gamma prompts for the ToF measurement. In addition, this section defines the physical position of the bar relative to the initial position of the measured particle (gamma, neutron, etc.). This calibration differs from the previous one, as it is done on a bar-by-bar basis and not per channel.
 
 If you do not include a calibration for a channel into this node, the program will provide a default calibration of 0.0 for all offsets. In addition, any of the offsets that are left out of the correction, for example if you did not measure an "xoffset", it will automatically be set to zero. This removes the necessity for the declaration of all of the detectors in the analysis.
@@ -80,17 +80,21 @@ Inside the TimeCalibration node we will have the following code:
 
 You will find a detailed description of these variables in the Time Calibrations and VANDLE Setup section.
 
-###Timing Node Setup
+###Physical
 
 The Timing node contains all of the information necessary for the successful extraction of the high resolution timing from a trace. It defines things such as the trace length and delay, the ranges for the waveform, and the fitting parameters for various detectors. The most important things to update in this section are the TraceDelay and TraceLength. Please note the units that are in each of the parameters.
 
-###TreeCorrelator Node
-We will not be using the TreeCorrelator for this example, refer to Tree Correlator for more info on this.
+###Fitting
 
-###NoteBook Node
+###Trace
+
+###TreeCorrelator
+We will not be using the TreeCorrelator for this example. You can remove all contents of this node. However, please leave the node definition. Refer to [[Tree Correlator]] for more info on how to setup this node appropriately.
+
+###NoteBook
 Finally, you can change the output information from the notebook if you'd like. This is not a critical step.
 
-###Retrieving Information from the Event
+##Retrieving Information from the Event
 After an event has been created it is sent for processing. The first step of processing is to calibrate the individual channels and summarize the information contained in the event. For each detector type that is present in the event an object called DetectorSummary is created. This object holds detector related information such as the energy, timestamp, and the multiplicity of the detector among other things. For example, the following command will retrieve energy of the scint in the event.
     double energy = revt.GetSummary("beta_scint:beta")->GetList().begin()->GetEnergy();
 where revt is the name of the variable holding the raw event information and energy will contain the energy of the scintillator.
@@ -99,7 +103,7 @@ To retrieve the multiplicity associated with VANDLE ends use the following comma
     int vmult = revt.GetSummary("vandle")->GetMult();
 The reference manual can provide a list of all commands to retrieve information from the detector_summary or the rawevent.
 
-###Plotting
+##Plotting
 All plotting is controlled through the "plot" function defined in DeclareHistogram. This function is a C++ wrapper that has been placed around the DAMM count1cc and set2cc subroutines. This allows for the code to be easily changed between damm and ROOT histograms. For those using DAMM to view the output of the analysis all plots are created in the "drrsub.f" file located in the scan directory.
 
 In order to plot into a histogram one must first define it in the DeclarePlots method of the experiment Processor. In addition, each Processor has a specific range of DAMM IDs that it is allowed to use. This is defined in the DammPlotIds.hpp. To define a 1D and a 2D histogram, you must first define the variables for the histogram numbers:
