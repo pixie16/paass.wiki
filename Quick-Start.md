@@ -107,13 +107,15 @@ The reference manual can provide a list of all commands to retrieve information 
 All plotting is controlled through the "plot" function defined in DeclareHistogram. This function is a C++ wrapper that has been placed around the DAMM count1cc and set2cc subroutines. This allows for the code to be easily changed between damm and ROOT histograms. For those using DAMM to view the output of the analysis all plots are created in the "drrsub.f" file located in the scan directory.
 
 In order to plot into a histogram one must first define it in the DeclarePlots method of the experiment Processor. In addition, each Processor has a specific range of DAMM IDs that it is allowed to use. This is defined in the DammPlotIds.hpp. To define a 1D and a 2D histogram, you must first define the variables for the histogram numbers:
+    
     namespace dammIds {
         namespace experiment {
-            D_ENERGY_BETA = 0;
-            DD_ENERGY_TIME = 1;
-            DD_BETA_TRACE = 2;
+            const int D_ENERGY_BETA = 0;
+            const int DD_ENERGY_TIME = 1;
+            const int DD_BETA_TRACE = 2;
         }
     }
+
 This is generally found near the top of the '.cpp' file of interest. For the BetaScintProcessor, this will create histograms with IDs 2050, 2051, and 2052. We can now define the histograms themselves in the DeclarePlots method.
 
     DeclareHistogram1D(D_ENERGY_BETA, SA, SA, "Beta Energy");
