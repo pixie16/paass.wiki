@@ -179,7 +179,7 @@ An example below shows the main features of the Map node.
      </Map>
 
 #Time Calibrations
-See the Time Calibrations and VANDLE Setup section for more detailed information about the various parameters in this calibration.
+See the [[Time Calibrations]] section for more detailed information about the various parameters in this calibration.
 
 The time calibrations are for the alignment of detectors that use the high resolution timing algorithms in space and time. This includes all the VANDLE Bars, liquid scintillators, etc. Eventually, this will be updated and expanded based on different VANDLE orientations (i.e. parallel/perpendicular to beam).
 
