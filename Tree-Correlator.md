@@ -23,6 +23,31 @@ Each entry in the map node is related with a basic place. If you have defined a 
 
 A place will automatically be created with the name `generic_beta_0`. The number at the end of the place refers to the **location** of the detector, which counts from zero for each type:subtype combination. Places are characterized by Boolean state (True / False) but also may store additional information (time, energy, etc.). Places should be kept simple, each serving one simple task only (e.g. counting number of activations, performing logical operation ’or’, etc.). User will be given a number of such building blocks to build a hierarchical tree scheme for his experiment. We will connect places with other places as we would connect analog electronics modules (e.g. noise discriminators, coincidence units, etc.).
 
+#Usage
+##Deﬁning places - XML syntax
+* Basic places are created automatically from entries in the map node. Their names are generated as type_subtype_location"
+* Root element should be named <TreeCorrelator>, and may have description attribute
+* Each <Place> element has following attributes.
+  * Mandatory attributes:
+    - name - required, if the last token (tokens are separated by ’_’) is in format X-Y,Z where X, Y and Z are integers, it will be interpreted as a list (e.g. beta_0-1,5,9-10 will create beta_0, beta_1, beta_5, beta_9 and beta_10 )
+  * Optional attributes:
+    - type - must be one of the [[Known Places]]. If type is not used or empty (type="") it is assumed that place already exists. In particular this is true for all basic places created from channels as deﬁned in map node
+    – replace - if set to ’true’, will replace existing place with a one deﬁned in this element.
+    – ﬁfo - depth of FIFO of a place
+    – coincidence - deﬁnes type of relation with parent (true of false)
+    – low_limit, high_limit - required for PlaceThreshold and PlaceThresholdOR, deﬁnes threshold limits (units of calibrated energy).
+    - reset - The place will be reset at the end of each event. 
+
+#Using places
+   • Accessing place’s status
+     bool tapeMove = TreeCorrelator::get()->place("TapeMove")->status();
+   • Activating and deactivating place (if not done automatically!)
+         – TreeCorrelator::get()->place("TapeMove")->activate(time);
+         – CorrEventData info(time, energy);
+           TreeCorrelator::get()->place("TapeMove")->activate(info);
+         – TreeCorrelator::get()->place("TapeMove")->deactivate(time);
+   • Accessing stored information
+
 #Known Places
 * Place - abstract base class
 * PlaceLazy - abstract, does not store multiple activation / deactivation events
