@@ -9,3 +9,4 @@
 * PlaceAND - performs ’and’ logic operation on children status
 * PlaceSwitchANDX - switch–like behavior
 
+#Adding a Place Type
