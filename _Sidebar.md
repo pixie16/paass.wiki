@@ -1,3 +1,5 @@
-[[Home|Home]]
+[[Home]]
 
-[[FAQ|FAQ]]
+[[FAQ]]
+
+[[Quick Start]]
