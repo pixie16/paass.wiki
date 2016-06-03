@@ -198,17 +198,7 @@ NOTE: We currently do no error checking to make sure that an equivalent bar is d
      </TimeCalibration>
 
 #Tree Correlator Node
-Create here tree of "places" build of <Place> elements for your experiment. Basic places are created automatically from entries in the Map section using type_subtype_location pattern.
-
-Root element should be named <TreeCorrelator>. Each <Place> element has a following attributes:
-
-* `name` : required, if last token in name (tokens are separated by '_') characters are in format X-Y,Z where X, Y and Z are integers, a whole range X to Y is assumed (e.g. beta_0-1,5,9-10 will create beta_0, beta_1, beta_5, beta_9 and beta_10 ) Optional attributes:
-* `type` : must be one of types defined in PlaceBuilder.cpp (see there) currently available are: PlaceDetector, PlaceThreshold, PlaceThresholdOR, PlaceCounter, PlaceOR, PlaceAND if type is not used or empty (type="") it is assumed that place already exists. In particular this is true for all basic places created from channels as defined from Map
-* `replace` : if set to 'true', will replace existing place with a one defined in this element.
-* `fifo` : depth of FIFO of place
-* `coincidence` : defines type of relation with parent (true of false)
-* `low_limit, high_limit` : required for PlaceThreshold and PlaceThresholdOR defines threshold limits (calibrated energy).
-See PlaceBuilder for other type of places and attributes.
+Create here tree of "places" build of <Place> elements for your experiment. This will define coincidence logic, correlations, etc. See the [[Tree Correlator]] for more details on setting up this node.
 
 #Notebook
 Configuration of Notebook object that saves handy notes (things that are not easy to present on graph e.g. single event details) file - file in which the notes are saved mode - 'a' for append, 'r' - for replace mode
