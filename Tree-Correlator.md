@@ -31,7 +31,7 @@ A place will automatically be created with the name `generic_beta_0`. The number
   * Mandatory attributes:
     - name - required, if the last token (tokens are separated by ’_’) is in format X-Y,Z where X, Y and Z are integers, it will be interpreted as a list (e.g. beta_0-1,5,9-10 will create beta_0, beta_1, beta_5, beta_9 and beta_10 )
   * Optional attributes:
-    - type - must be one of the [[Known Places]]. If type is not used or empty (type="") it is assumed that place already exists. In particular this is true for all basic places created from channels as deﬁned in map node
+    - type - must be one of the [known places](https://github.com/pixie16/pixie_scan/wiki/Tree-Correlator#known-places). If type is not used or empty (type="") it is assumed that place already exists. In particular this is true for all basic places created from channels as deﬁned in map node
     – replace - if set to ’true’, will replace existing place with a one deﬁned in this element.
     – ﬁfo - depth of FIFO of a place
     – coincidence - deﬁnes type of relation with parent (true of false)
@@ -39,14 +39,25 @@ A place will automatically be created with the name `generic_beta_0`. The number
     - reset - The place will be reset at the end of each event. 
 
 #Using places
-   • Accessing place’s status
-     bool tapeMove = TreeCorrelator::get()->place("TapeMove")->status();
-   • Activating and deactivating place (if not done automatically!)
-         – TreeCorrelator::get()->place("TapeMove")->activate(time);
-         – CorrEventData info(time, energy);
-           TreeCorrelator::get()->place("TapeMove")->activate(info);
-         – TreeCorrelator::get()->place("TapeMove")->deactivate(time);
-   • Accessing stored information
+##Accessing place's status
+
+    bool tapeMove = TreeCorrelator::get()->place("TapeMove")->status();
+
+##Activating and deactivating place (if not done automatically!)
+
+    TreeCorrelator::get()->place("TapeMove")->activate(time);
+    CorrEventData info(time, energy);
+    TreeCorrelator::get()->place("TapeMove")->activate(info);
+    TreeCorrelator::get()->place("TapeMove")->deactivate(time);
+
+##Accessing stored information
+
+    TreeCorrelator::get()->place("TapeMove")->last().time;
+    TreeCorrelator::get()->place("TapeMove")->secondlast().time;
+
+###Rarely needed
+
+    TreeCorrelator::get()->place("TapeMove")->info_[i];
 
 #Known Places
 * Place - abstract base class
@@ -58,9 +69,6 @@ A place will automatically be created with the name `generic_beta_0`. The number
 * PlaceOR - performs ’or’ logic operation on children status
 * PlaceAND - performs ’and’ logic operation on children status
 * PlaceSwitchANDX - switch–like behavior
-
-#Adding a Place Type
-
 
 #Example
 ##Map Node
@@ -111,3 +119,53 @@ A place will automatically be created with the name `generic_beta_0`. The number
         <Place type="PlaceDetector" name="Beam" reset="false"/>
         <Place type="PlaceDetector" name="Cycle" reset="false"/>
     </TreeCorrelator>
+
+#ADVANCED!! - Adding a Place Type
+##Places.hpp
+Create a new derived class. 
+
+    class PlaceX : public Place {
+          public:
+               PlaceX(bool resetable = true, unsigned max_size = 2,
+                      int parX) :
+                   Place(resetable, max_size) {
+                       /*Possibly do something here*/
+                   }
+          protected:
+               virtual void check_(CorrEventData& info);
+      };
+
+##Places.cpp 
+Deﬁne a function check_ (pure abstract in base class)
+
+    void PlaceX::check_(CorrEventData& info) {
+        /* Function body */
+    }
+
+##PlaceBuilder.hpp 
+Add a the prototype for the new method
+  
+    Place* createPlaceX(std::map<std::string, std::string>& params);
+
+##PlaceBuilder.cpp
+Define the method and what you want it to do.
+  
+    Place* PlaceBuilder::createPlaceX (map<string, string>& params) {
+        bool reset = strings::to_bool(params["reset"]);
+        int fifo = strings::to_int(params["fifo"]);
+        int parX = strings::to_int(params["parX"]);
+        Place* p = new PlaceX(reset, fifo, parX);
+        return p;
+    }
+
+##PlaceBuilder 
+Finally, add function to the if–else loop, so XML will understand the new type.
+
+    if (type == "")
+        return NULL;
+    (...)
+    else if (type == "PlaceX")
+        return createPlaceX(params);
+
+##TreeCorrelator.xml 
+Add comment to config/examples/example.xml to tell us about your new Place.
