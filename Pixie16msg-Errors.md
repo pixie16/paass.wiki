@@ -2,12 +2,12 @@
 Here we will document errors and (hopefully) solutions for error messages seen in the Pixie16msg.txt. boot or poll2 automatically generate this file during their normal operation. List of errors:
 
 * [[Could not open PXI system initialization file | Pixie16msg-Errors#could-not-open-pxi-system-initialization-file]]
-* [[Failed to open DSPParFile | Pixie16msg-Errors#failed to open DSPParFile]]
-* [[Failed to open SPFPGAConfigFile | Pixie16msg-Errors#Failed to open SPFPGAConfigFile]]
-* [[Failed to open ComFPGAConfigFile | Pixie16msg-Errors#Failed to open ComFPGAConfigFile ]]
-* [[Failed to open DSPCodeFile | Pixie16msg-Errors#Failed to open DSPCodeFile ]]
-* [[DSP var file cannot be opened | Pixie16msg-Errors#DSP var file cannot be opened ]]
-* [[Cannot Find PLX Devices | Pixie16msg-Errors#Cannot Find PLX Devices ]]
+* [[Failed to open DSPParFile | Pixie16msg-Errors#failed-to-open-dspparfile]]
+* [[Failed to open SPFPGAConfigFile | Pixie16msg-Errors#failed-to-open-spfpgaconfigfile]]
+* [[Failed to open ComFPGAConfigFile | Pixie16msg-Errors#failed-to-open-comfpgaconfigfile]]
+* [[Failed to open DSPCodeFile | Pixie16msg-Errors#failed-to-open-dspcodefile]]
+* [[DSP var file cannot be opened | Pixie16msg-Errors#dsp-var-file-cannot-be-opened]]
+* [[Cannot Find PLX Devices | Pixie16msg-Errors#cannot-find-plx-devices]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
 
