@@ -1,6 +1,11 @@
 #Introduction
 The host computer communicates with the Pixie modules via PLX drivers 9054. Before you can boot the modules you will have to install and load this driver. We will assume that the PLX drivers are already compiled and ready for use since they are a required component before you can install the DAQ software. 
 
+#Manually Load Drivers
+
+    export PLX_SDK_DIR=/opt/plx/current/PlxSdk
+    sudo /opt/pls/current/PlxSdk/Bin/Plx_load 9054
+
 #Service Installation Instructions
 You should ensure that you pick the right service to install. For systems such as CentOS7 you should use the systemd service. Older systems will use the init.d scripts. It's up to you to know which you have, we take no responsibility for a bad install.
 
