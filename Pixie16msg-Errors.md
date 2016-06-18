@@ -10,7 +10,7 @@ Here we will document errors and (hopefully) solutions for error messages seen i
 * [[Cannot Find PLX Devices | Pixie16msg-Errors#cannot-find-plx-devices]]
 * [[Cannot find all Pixie-16 modules | Pixie16msg-Errors#cannot-find-all-pixie-16-modules ]]
 * [[Cannot match module found by PLX driver | Pixie16msg-Errors#cannot-match-module-found-by-plx-driver ]]
-* [[ | Pixie16msg-Errors# ]]
+* [[Pixie16msg-Errors#error-opening-slot-definition-file]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
