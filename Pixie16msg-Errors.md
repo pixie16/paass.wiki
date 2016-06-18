@@ -12,7 +12,7 @@ Here we will document errors and (hopefully) solutions for error messages seen i
 * [[Cannot match module found by PLX driver | Pixie16msg-Errors#cannot-match-module-found-by-plx-driver ]]
 * [[Error opening slot definition file|Pixie16msg-Errors#error-opening-slot-definition-file]]
 * [[Size of ComFPGAConfigFile invalid | Pixie16msg-Errors#size-of-comfpgaconfigfile-invalid]]
-* [[ | Pixie16msg-Errors# ]]
+* [[Size of DSPParFile is invalid | Pixie16msg-Errors#size-of-dspparfile-is-invalid ]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
@@ -123,3 +123,14 @@ Define the proper path to the slot_def.set
 The wrong pxisys.ini file has been defined. There are two types of backplanes(ELMA and Wiener) that are in use. The ELMA backplanes exist in older crates and will have ELMA stamped somewhere on the backplane. The Wiener backplane is found in the Wiener crates, which also have the Wiener power supply on the front of the crate. 
 ###Solution
 Determine the appropriate pxisys.ini file to match with the crate backplane. For 8 slot crates the pxisys_8.ini works for both backplanes. 
+
+#Size of DSPParFile is invalid
+
+    *ERROR* (Pixie16BootModule): size of DSPParFile is invalid. Check DSPParFile name
+
+###Cause
+1. A corrupted .set file
+2. DspSetFile and/or DspWorkingSetFile point to an invalid .set file
+###Solution
+1. Replace your set file with a proper one. 
+2. Fix the path in the pixie.cfg to point to a valid .set file. 
