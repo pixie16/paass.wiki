@@ -8,6 +8,15 @@ Here we will document errors and (hopefully) solutions for error messages seen i
 * [[Failed to open DSPCodeFile | Pixie16msg-Errors#failed-to-open-dspcodefile]]
 * [[DSP var file cannot be opened | Pixie16msg-Errors#dsp-var-file-cannot-be-opened]]
 * [[Cannot Find PLX Devices | Pixie16msg-Errors#cannot-find-plx-devices]]
+* [[Cannot find all Pixie-16 modules | Pixie16msg-Errors#cannot-find-all-pixie-16-modules ]]
+* [[Cannot match module found by PLX driver | Pixie16msg-Errors#cannot-match-module-found-by-plx-driver ]]
+* [[ | Pixie16msg-Errors# ]]
+* [[ | Pixie16msg-Errors# ]]
+* [[ | Pixie16msg-Errors# ]]
+* [[ | Pixie16msg-Errors# ]]
+* [[ | Pixie16msg-Errors# ]]
+* [[ | Pixie16msg-Errors# ]]
+* [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
 
@@ -75,3 +84,33 @@ Point the variable to a valid var file. **Note:** The value of PixieBaseDir is a
 The PLX driver was not loaded properly. You should refer to the [[PLX]] page for more information. 
 ###Solution
 Load the appropriate PLX driver.
+
+#Cannot find all Pixie-16 modules
+
+    *ERROR* (Pixie_InitSystem): Can't find all Pixie-16 modules that were specified (#found = 1, #specified = 2
+    *ERROR* (Pixie16InitSystem): failed to initialize system, retval=-4
+
+###Cause
+slot_def.set has too many modules defined in the first line.
+###Solution
+Edit slot_def.set to have the proper number of modules.
+
+#Cannot match module found by PLX driver
+
+    *ERROR* (Pixie_InitSystem): Can't match module # 0 with one found by the PLX driver
+    *ERROR* (Pixie16InitSystem): failed to initialize system, retval=-5
+
+###Cause
+The slot for a module is ill defined in the slot_def.set
+###Solution
+Ensure that the slot_def.set actually reflects the proper slot/module combinations.
+
+#Error opening slot definition file
+**Note:** This error will not be logged in the Pixie16msg.txt file since the software will bail out before it reaches that point.
+
+    Error opening slot definition file:
+
+###Cause
+SlotFile is ill defined in pixie.cfg. 
+###Solution
+Define the proper path to the slot_def.set
