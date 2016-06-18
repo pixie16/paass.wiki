@@ -3,11 +3,11 @@ Here we will document errors and (hopefully) solutions for error messages seen i
 
 * [[Could not open PXI system initialization file | Pixie16msg-Errors#Could not open PXI system initialization file]]
 * [[Failed to open DSPParFile | Pixie16msg-Errors#failed to open DSPParFile]]
-* [[Failed to open SPFPGAConfigFile | Pixie16msg-Errors#failed to open SPFPGAConfigFile]]
-* [[ | Pixie16msg-Errors# ]]
-* [[ | Pixie16msg-Errors# ]]
-* [[ | Pixie16msg-Errors# ]]
-* [[ | Pixie16msg-Errors# ]]
+* [[Failed to open SPFPGAConfigFile | Pixie16msg-Errors#Failed to open SPFPGAConfigFile]]
+* [[Failed to open ComFPGAConfigFile | Pixie16msg-Errors#Failed to open ComFPGAConfigFile ]]
+* [[Failed to open DSPCodeFile | Pixie16msg-Errors#Failed to open DSPCodeFile ]]
+* [[DSP var file cannot be opened | Pixie16msg-Errors#DSP var file cannot be opened ]]
+* [[Cannot Find PLX Devices | Pixie16msg-Errors#Cannot Find PLX Devices ]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
 
@@ -30,7 +30,7 @@ Most commonly caused by the DspWorkingSetFile parameter in pixie.cfg not pointin
 ###Solution
 Set the path to an existing setfile
 
-#failed to open SPFPGAConfigFile
+#Failed to open SPFPGAConfigFile
 
     *ERROR* (Pixie16BootModule): failed to open SPFPGAConfigFile
 
@@ -39,7 +39,7 @@ SpFpgaFile in pixie.cfg is invalid.
 ###Solution
 Point the variable to a valid fippixie16 file. **Note:** The value of PixieBaseDir is automatically prepended to this path. 
 
-#failed to open ComFPGAConfigFile
+#Failed to open ComFPGAConfigFile
 
     *ERROR* (Pixie16BootModule): failed to open ComFPGAConfigFile 
 ###Cause
@@ -47,7 +47,7 @@ ComFpgaFile in pixie.cfg is invalid.
 ###Solution
 Point the variable to a valid syspixie16 file. **Note:** The value of PixieBaseDir is automatically prepended to this path. 
 
-#failed to open DSPCodeFile
+#Failed to open DSPCodeFile
 
     *ERROR* (Pixie16BootModule): failed to open DSPCodeFile
 
@@ -66,3 +66,12 @@ DspVarFile in pixie.cfg is invalid.
 ###Solution
 Point the variable to a valid var file. **Note:** The value of PixieBaseDir is automatically prepended to this path. 
 
+#Cannot Find PLX Devices 
+    
+    *ERROR* (Pixie_InitSystem): Can't find any PLX devices, PlxPci_DeviceFind rc=516
+    *ERROR* (Pixie16InitSystem): failed to initialize system, retval=-3
+
+###Cause 
+The PLX driver was not loaded properly. You should refer to the [[PLX]] page for more information. 
+###Solution
+Load the appropriate PLX driver.
