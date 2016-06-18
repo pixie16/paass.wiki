@@ -13,7 +13,7 @@ The rewrite of the analysis codes was undertaken for a variety of reasons includ
 
 ##Analysis
 In the Pixie16 analysis the basic unit of information is the channel. For each channel that triggers the acquisition the channel identification, energy, time, and trace (if applicable) are grouped together and sorted according to the times at which they occur (based on the Pixie16 clock). The time sorted list of channels is then scanned and channels that fall within a certain time window are grouped together into events. The events are subsequently processed in two stages. The first stage operates channel by channel within the event and performs such operations as calibrations and raw parameter plotting and should not be altered. The second level of processing is the experiment specific event processing and includes such activities as correlations between implant events and decay events. This section section should be altered according to experimental need. Below is the data analysis flow chart, it attempts to describe in general terms how the analysis proceeds. (needs revision).
-![Analysis Flow](https://github.com/pixie16/pixie_scan/blob/master/doc/doxyPages/analysisflow.jpg)
+![Analysis Flow](https://pixie16.github.io/paass/analysisflow.jpg)
 ￼
 ##Event Creation
 For each buffer that is collected (from either a ldf file or an online source) the SCAN routine invokes the hissub_() function. The hissub_(), hissub_sec(), and ReadBuffData() functions serve to ultimately reconstruct a spill of Pixie16 data (i.e. a read of all Pixie16 modules) and sort the channels that triggered according to their times.
