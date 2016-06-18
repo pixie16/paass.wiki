@@ -1,8 +1,8 @@
 #Introduction
-Here we will document errors and (hopefully) solutions for error messages seen in the Pixie16msg.txt. boot or poll2 automatically generate this file during their normal operation. 
+Here we will document errors and (hopefully) solutions for error messages seen in the Pixie16msg.txt. boot or poll2 automatically generate this file during their normal operation. List of errors:
 
-List of errors:
-1. [[Pixie16msg-Errors/could-not-open-pxi-system-initialization-file]]
+1. [[Could not open PXI system initialization file | Pixie16msg-Errors#Could not open PXI system initialization file]]
+2. [[Failed to open DSPParFile | Pixie16msg-Errors#failed to open DSPParFile]]
 
 #Could not open PXI system initialization file
 
@@ -14,11 +14,11 @@ Most commonly caused by the PixieBaseDir or CrateConfig being incorrectly define
 ###Solution
 Correct the path to the proper pxisys.ini file.
 
-#failed to open DSPParFile
+#Failed to open DSPParFile
 
     *ERROR* (Pixie16BootModule): failed to open DSPParFile
 
 ###Cause
 Most commonly caused by the DspWorkingSetFile parameter in pixie.cfg not pointing to an existing setfile. 
 ###Solution
-Set the path to the proper setfile.
+Set the path to an existing setfile
