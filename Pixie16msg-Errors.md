@@ -11,7 +11,7 @@ Here we will document errors and (hopefully) solutions for error messages seen i
 * [[Cannot find all Pixie-16 modules | Pixie16msg-Errors#cannot-find-all-pixie-16-modules ]]
 * [[Cannot match module found by PLX driver | Pixie16msg-Errors#cannot-match-module-found-by-plx-driver ]]
 * [[Error opening slot definition file|Pixie16msg-Errors#error-opening-slot-definition-file]]
-* [[ | Pixie16msg-Errors# ]]
+* [[Size of ComFPGAConfigFile invalid | Pixie16msg-Errors#size-of-comfpgaconfigfile-invalid]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
 * [[ | Pixie16msg-Errors# ]]
@@ -114,3 +114,12 @@ Ensure that the slot_def.set actually reflects the proper slot/module combinatio
 SlotFile is ill defined in pixie.cfg. 
 ###Solution
 Define the proper path to the slot_def.set
+
+#Size of ComFPGAConfigFile invalid
+
+    *ERROR* (Pixie16BootModule): size of ComFPGAConfigFile is invalid. Check ComFPGAConfigFile name
+
+###Cause
+The wrong pxisys.ini file has been defined. There are two types of backplanes(ELMA and Wiener) that are in use. The ELMA backplanes exist in older crates and will have ELMA stamped somewhere on the backplane. The Wiener backplane is found in the Wiener crates, which also have the Wiener power supply on the front of the crate. 
+###Solution
+Determine the appropriate pxisys.ini file to match with the crate backplane. For 8 slot crates the pxisys_8.ini works for both backplanes. 
