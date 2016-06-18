@@ -1,7 +1,7 @@
 #Introduction
 Here we will document errors and (hopefully) solutions for error messages seen in the Pixie16msg.txt. boot or poll2 automatically generate this file during their normal operation. List of errors:
 
-* [[Could not open PXI system initialization file | Pixie16msg-Errors#Could not open PXI system initialization file]]
+* [[Could not open PXI system initialization file | Pixie16msg-Errors#could-not-open-pxi-system-initialization-file]]
 * [[Failed to open DSPParFile | Pixie16msg-Errors#failed to open DSPParFile]]
 * [[Failed to open SPFPGAConfigFile | Pixie16msg-Errors#Failed to open SPFPGAConfigFile]]
 * [[Failed to open ComFPGAConfigFile | Pixie16msg-Errors#Failed to open ComFPGAConfigFile ]]
