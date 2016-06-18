@@ -131,6 +131,7 @@ Determine the appropriate pxisys.ini file to match with the crate backplane. For
 ###Cause
 1. A corrupted .set file
 2. DspSetFile and/or DspWorkingSetFile point to an invalid .set file
+
 ###Solution
 1. Replace your set file with a proper one. 
 2. Fix the path in the pixie.cfg to point to a valid .set file. 
