@@ -10,4 +10,4 @@ Here is a list of the parameters that are used for the corrections:
 * r0 : The distance between source and the hit location in the bar in cm. This quantity is calculated in the code from z0, the speed of light in the bar, the time difference in the bar and the xOffset.
 Below we show the physical arrangement of the offsets:
 
-![](http://pixie16.github.io/pixie_scan/timingCorrection.jpg)
+![](https://pixie16.github.io/paass/timingCorrection.jpg)
