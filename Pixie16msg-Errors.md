@@ -138,6 +138,7 @@ Determine the appropriate pxisys.ini file to match with the crate backplane. For
 
 #Downloading comm FPGA to module X timed out
 
+    (Pixie_InitSystem): Module # 0 SERIAL NUMBER = 8  
     *ERROR* (Pixie_Boot_ComFPGA): Downloading communication FPGA to module 0 timed out
     *ERROR* (Pixie16BootModule): failed to boot Communication FPGA in module 0, retval=-3
 
@@ -145,3 +146,22 @@ Determine the appropriate pxisys.ini file to match with the crate backplane. For
 The exact cause of this error is unknown it is related to the NSMULTIPLIER variable found in `/opt/xia/current/software/sys/pixie16sys_defs.h`.
 ###Solution
 The value of NSMULTIPLIER should be adjusted for stable booting. This is not always a solution since the module will sometimes fail to boot. An NSMULTIPLIER of too low (<0.2) will cause very long boot times, especially for systems with many Pixie16 modules installed.
+
+#Downloading SP FPGAs timed out
+
+    (Pixie_InitSystem): Module # 0 SERIAL NUMBER = 8  
+    *ERROR* (Pixie_Boot_FIPPI): Downloading SP FPGAs 1&2 timed out in module 0
+    *ERROR* (Pixie16BootModule): failed to boot signal processing FPGA in module 0, retval=-3
+
+###Causes
+###Solution
+
+#Failed to boot signal processing FPGA
+
+    (Pixie_InitSystem): Module # 0 SERIAL NUMBER = 8
+    *ERROR* (Pixie_Boot_FIPPI): Downloading SP FPGAs 1&2 timed out in module 0 
+    *ERROR* (Pixie16BootModule): failed to boot signal processing FPGA in module 0, retval=-3 
+    *ERROR* Pixie16BootModule failed, retval = -11 
+
+###Causes
+###Solution
