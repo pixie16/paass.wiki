@@ -143,9 +143,9 @@ Determine the appropriate pxisys.ini file to match with the crate backplane. For
     *ERROR* (Pixie16BootModule): failed to boot Communication FPGA in module 0, retval=-3
 
 ###Causes
-The exact cause of this error is unknown it is related to the NSMULTIPLIER variable found in `/opt/xia/current/software/sys/pixie16sys_defs.h`.
+The computer is trying to write the FPGA configuration words too quickly. 
 ###Solution
-The value of NSMULTIPLIER should be adjusted for stable booting. This is not always a solution since the module will sometimes fail to boot. An NSMULTIPLIER of too low (<0.2) will cause very long boot times, especially for systems with many Pixie16 modules installed.
+The value of NSMULTIPLIER should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
 
 #Downloading SP FPGAs timed out
 
@@ -154,7 +154,9 @@ The value of NSMULTIPLIER should be adjusted for stable booting. This is not alw
     *ERROR* (Pixie16BootModule): failed to boot signal processing FPGA in module 0, retval=-3
 
 ###Causes
+The computer is trying to write the FPGA configuration words too quickly. 
 ###Solution
+The value of NSMULTIPLIER should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
 
 #Failed to boot signal processing FPGA
 
@@ -164,4 +166,6 @@ The value of NSMULTIPLIER should be adjusted for stable booting. This is not alw
     *ERROR* Pixie16BootModule failed, retval = -11 
 
 ###Causes
+The computer is trying to write the FPGA configuration words too quickly. 
 ###Solution
+The value of NSMULTIPLIER should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
