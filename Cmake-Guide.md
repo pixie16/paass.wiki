@@ -7,8 +7,9 @@ The move to cmake was made for a number of reasons. First, it provides us with a
 You should create a directory in which you can build the software. This can be named anything that you choose. 
 The software can then be built by the following series of commands. 
 
-    cd build-dir/
-    cmake .. 
+    mkdir build
+    cd build/
+    cmake ../ 
 
 If cmake is successful you will see a series of messages similar to [[this|Successful-Cmake]]. However, if cmake fails it will tell you of the missing any packages. You should install them and run cmake again. 
 
