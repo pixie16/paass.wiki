@@ -1,13 +1,26 @@
 #Flags
-* `USE_ROOT=ON` - Enables ROOT
+##Build Flags
+* `BUILD_SCOPE=ON` - Builds the trace analysis scope program.
+* `BUILD_SHARED_LIBS=ON` - Builds the scan code shared libraries.
+* `BUILD_SKELETON=ON` - Builds the scan code skeleton.
+* `BUILD_UTKSCAN=ON` - Builds the utkscan.
+
+##Link Flags
+* `USE_DAMM=ON` - Enables DAMM
+* `USE_GAMMA_GATES=ON` - 
 * `USE_GSL=ON` - This includes the libraries for GSL necessary for the high resolution timing.
-* `USE_NEWREADOUT=ON` - This is the new readout format that all files taken after March 30, 2008 will have. 
-* `USE_VERBOSE=OFF` - Makes the scan more verbose. 
+* `USE_NCURSES=ON` - Enable ncurses for UI. **Note** Using with `USE_NCURSES=OFF` has not been tested.
 * `USE_ONLINE=OFF` - This will create a much quieter scan code.
-* `USE_DEBUG=OFF` - This will enable verbose debugging for the TreeCorrelator. 
-* `USE_GGATES=OFF` - Turns on Gamma-Gamma angular distribution and Gamma-Gamma-Gamma gates.
+* `USE_POLL=ON` -
+* `USE_ROOT=ON` - Enables [ROOT](https://root.cern.ch/)
+* `USE_SETUP=ON` - Enables the poll1 setup folder applications. (Should no longer be needed.)
+* `USE_TREE_DEBUG=OFF` - This will enable verbose debugging for the TreeCorrelator. 
+* `USE_VERBOSE=OFF` - Makes the scan more verbose.
+
+##CMake Flags
 * `CMAKE_INSTALL_PREFIX=/path/to/install/dir` - Sets a custom install path. Default path is `/path/to/paass/install`
 
 #Example Usage
-
-    cmake /path/to/paass -DUSE_ROOT=OFF -DCMAKE_INSTALL_PREFIX=/opt/paass
+```cmake
+cmake /path/to/paass -DUSE_ROOT=OFF -DCMAKE_INSTALL_PREFIX=/opt/paass
+```
