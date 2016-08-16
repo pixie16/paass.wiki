@@ -24,16 +24,16 @@ When encountering issues during the boot process a log file called `Pixie16msg.t
     *ERROR* (Pixie16InitSystem): failed to initialize system, retval=-2
 
 ###Cause
-Most commonly caused by the PixieBaseDir or CrateConfig being incorrectly defined in pixie.cfg.
+Most commonly caused by the `PixieBaseDir` or `CrateConfig` being incorrectly defined in `pixie.cfg`.
 ###Solution
-Correct the path to the proper pxisys.ini file. **Note:** The value of PixieBaseDir is automatically prepended to this path. 
+Correct the path to the proper `pxisys.ini` file. **Note:** The value of `PixieBaseDir` is automatically prepended to this path. 
 
 #Failed to open DSPParFile
 
     *ERROR* (Pixie16BootModule): failed to open DSPParFile
 
 ###Cause
-Most commonly caused by the DspWorkingSetFile parameter in pixie.cfg not pointing to an existing setfile. 
+Most commonly caused by the `DspWorkingSetFile` parameter in `pixie.cfg` not pointing to an existing setfile. 
 ###Solution
 Set the path to an existing setfile
 
@@ -42,26 +42,26 @@ Set the path to an existing setfile
     *ERROR* (Pixie16BootModule): failed to open SPFPGAConfigFile
 
 ###Cause
-SpFpgaFile in pixie.cfg is invalid. 
+`SpFpgaFile` in `pixie.cfg` is invalid. 
 ###Solution
-Point the variable to a valid fippixie16 file. **Note:** The value of PixieBaseDir is automatically prepended to this path. 
+Point the variable to a valid fippixie16 file. **Note:** The value of `PixieBaseDir` is automatically prepended to this path. 
 
 #Failed to open ComFPGAConfigFile
 
     *ERROR* (Pixie16BootModule): failed to open ComFPGAConfigFile 
 ###Cause
-ComFpgaFile in pixie.cfg is invalid. 
+`ComFpgaFile` in `pixie.cfg` is invalid. 
 ###Solution
-Point the variable to a valid syspixie16 file. **Note:** The value of PixieBaseDir is automatically prepended to this path. 
+Point the variable to a valid syspixie16 file. **Note:** The value of `PixieBaseDir` is automatically prepended to this path. 
 
 #Failed to open DSPCodeFile
 
     *ERROR* (Pixie16BootModule): failed to open DSPCodeFile
 
 ###Cause
-DspConfFile in pixie.cfg is invalid. 
+`DspConfFile` in `pixie.cfg` is invalid. 
 ###Solution
-Point the variable to a valid ldr file. **Note:** The value of PixieBaseDir is automatically prepended to this path. 
+Point the variable to a valid ldr file. **Note:** The value of `PixieBaseDir` is automatically prepended to this path. 
 
 #DSP var file cannot be opened
 
@@ -69,9 +69,9 @@ Point the variable to a valid ldr file. **Note:** The value of PixieBaseDir is a
     *ERROR* (Pixie16BootModule): can't initialize DSP variable indices for module 0
 
 ###Cause
-DspVarFile in pixie.cfg is invalid. 
+`DspVarFile` in `pixie.cfg` is invalid. 
 ###Solution
-Point the variable to a valid var file. **Note:** The value of PixieBaseDir is automatically prepended to this path. 
+Point the variable to a valid var file. **Note:** The value of `PixieBaseDir` is automatically prepended to this path. 
 
 #Cannot Find PLX Devices 
     
@@ -89,9 +89,9 @@ Load the appropriate PLX driver.
     *ERROR* (Pixie16InitSystem): failed to initialize system, retval=-4
 
 ###Cause
-slot_def.set has too many modules defined in the first line.
+`slot_def.set` has too many modules defined in the first line.
 ###Solution
-Edit slot_def.set to have the proper number of modules.
+Edit `slot_def.set` to have the proper number of modules.
 
 #Cannot match module found by PLX driver
 
@@ -101,7 +101,7 @@ Edit slot_def.set to have the proper number of modules.
 ###Cause
 The slot for a module is ill defined in the slot_def.set
 ###Solution
-Ensure that the slot_def.set actually reflects the proper slot/module combinations.
+Ensure that the `slot_def.set` actually reflects the proper slot/module combinations.
 
 #Error opening slot definition file
 **Note:** This error will not be logged in the Pixie16msg.txt file since the software will bail out before it reaches that point.
@@ -109,18 +109,18 @@ Ensure that the slot_def.set actually reflects the proper slot/module combinatio
     Error opening slot definition file:
 
 ###Cause
-SlotFile is ill defined in pixie.cfg. 
+`SlotFile` is ill defined in `pixie.cfg`. 
 ###Solution
-Define the proper path to the slot_def.set
+Define the proper path to the `slot_def.set`
 
 #Size of ComFPGAConfigFile invalid
 
     *ERROR* (Pixie16BootModule): size of ComFPGAConfigFile is invalid. Check ComFPGAConfigFile name
 
 ###Cause
-The wrong pxisys.ini file has been defined. There are two types of backplanes(ELMA and Wiener) that are in use. The ELMA backplanes exist in older crates and will have ELMA stamped somewhere on the backplane. The Wiener backplane is found in the Wiener crates, which also have the Wiener power supply on the front of the crate. **Note:** It is possible to have a Wiener crate with an ELMA back plane. 
+The wrong `pxisys.ini` file has been defined. There are two types of backplanes(ELMA and Wiener) that are in use. The ELMA backplanes exist in older crates and will have ELMA stamped somewhere on the backplane. The Wiener backplane is found in the Wiener crates, which also have the Wiener power supply on the front of the crate. **Note:** It is possible to have a Wiener crate with an ELMA back plane. 
 ###Solution
-Determine the appropriate pxisys.ini file to match with the crate backplane. For 8 slot crates the pxisys_8.ini works for both backplanes. 
+Determine the appropriate `pxisys.ini` file to match with the crate backplane. For 8 slot crates the `pxisys_8.ini` works for both backplanes. 
 
 #Size of DSPParFile is invalid
 
@@ -128,11 +128,11 @@ Determine the appropriate pxisys.ini file to match with the crate backplane. For
 
 ###Cause
 1. A corrupted .set file
-2. DspSetFile and/or DspWorkingSetFile point to an invalid .set file
+2. `DspSetFile` and/or `DspWorkingSetFile` point to an invalid .set file
 
 ###Solution
 1. Replace your set file with a proper one. 
-2. Fix the path in the pixie.cfg to point to a valid .set file. 
+2. Fix the path in the `pixie.cfg` to point to a valid .set file. 
 
 #Downloading comm FPGA to module X timed out
 
@@ -143,7 +143,7 @@ Determine the appropriate pxisys.ini file to match with the crate backplane. For
 ###Causes
 The computer is trying to write the FPGA configuration words too quickly. 
 ###Solution
-The value of NSMULTIPLIER should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
+The value of `NSMULTIPLIER` should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
 
 #Downloading SP FPGAs timed out
 
@@ -154,7 +154,7 @@ The value of NSMULTIPLIER should be adjusted so that the time between successive
 ###Causes
 The computer is trying to write the FPGA configuration words too quickly. 
 ###Solution
-The value of NSMULTIPLIER should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
+The value of `NSMULTIPLIER` should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
 
 #Failed to boot signal processing FPGA
 
@@ -166,4 +166,4 @@ The value of NSMULTIPLIER should be adjusted so that the time between successive
 ###Causes
 The computer is trying to write the FPGA configuration words too quickly. 
 ###Solution
-The value of NSMULTIPLIER should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
+The value of `NSMULTIPLIER` should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
