@@ -1,7 +1,7 @@
 [[Home]]
 
+[[Quick Start]]
+
 [[FAQ]]
 
 [[Troubleshooting]]
-
-[[Quick Start]]
