@@ -1,6 +1,7 @@
 #Introduction
-Here we will document errors and (hopefully) solutions for error messages seen in the Pixie16msg.txt. boot or poll2 automatically generate this file during their normal operation. List of errors:
+When encountering issues during the boot process a log file called `Pixie16msg.txt` is generated. This file often contains useful debugging information to resolve issues. Here we will document errors and (hopefully) solutions for error messages seen in the `Pixie16msg.txt`. The programs `boot` and `poll2` automatically generate this file during their normal operation. 
 
+#List of errors
 * [[Could not open PXI system initialization file | Pixie16msg-Errors#could-not-open-pxi-system-initialization-file]]
 * [[Failed to open DSPParFile | Pixie16msg-Errors#failed-to-open-dspparfile]]
 * [[Failed to open SPFPGAConfigFile | Pixie16msg-Errors#failed-to-open-spfpgaconfigfile]]
@@ -16,9 +17,6 @@ Here we will document errors and (hopefully) solutions for error messages seen i
 * [[Downloading comm FPGA to module X timed out | Pixie16msg-Errors#downloading-comm-fpga-to-module-x-timed-out ]]
 * [[Downloading SP FPGAs timed out | Pixie16msg-Errors#downloading-sp-fpgas-timed-out ]]
 * [[Failed to boot signal processing FPGA | Pixie16msg-Errors#failed-to-boot-signal-processing-fpga]]
-* [[ | Pixie16msg-Errors# ]]
-* [[ | Pixie16msg-Errors# ]]
-* [[ | Pixie16msg-Errors# ]]
 
 #Could not open PXI system initialization file
 
