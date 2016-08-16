@@ -7,9 +7,11 @@ To make your own experiment processor you can simply copy/paste the example file
 #Updating the CMakeLists.txt
 We will need to update `src/experiment/CMakeLists.txt` to compile our new processor. You should edit this file to look like the following line:
 
-    set(EXPERIMENT_SOURCES
-      NameOfNewProcessor.cpp
-    )
+```cmake
+set(EXPERIMENT_SOURCES
+   NameOfNewProcessor.cpp
+)
+```
 
 You can add more than one experiment processor, but you will have to take careful accounting of the histograms, and do a little trickery. I will not detail that here.
 
