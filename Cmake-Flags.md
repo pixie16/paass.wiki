@@ -8,7 +8,7 @@
 ##Link Flags
 * `USE_DAMM=ON` - Enables DAMM
 * `USE_GAMMA_GATES=ON` - 
-* `USE_GSL=ON` - This includes the libraries for GSL necessary for the high resolution timing.
+* `USE_GSL=ON` - This enables the use of the GSL libraries necessary for the high resolution timing.
 * `USE_NCURSES=ON` - Enable ncurses for UI. **Note** Using with `USE_NCURSES=OFF` has not been tested.
 * `USE_ONLINE=OFF` - This will create a much quieter scan code.
 * `USE_POLL=ON` -
