@@ -2,21 +2,21 @@
 When encountering issues during the boot process a log file called `Pixie16msg.txt` is generated. This file often contains useful debugging information to resolve issues. Here we will document errors and (hopefully) solutions for error messages seen in the `Pixie16msg.txt`. The programs `boot` and `poll2` automatically generate this file during their normal operation. 
 
 #List of errors
-* [[Could not open PXI system initialization file | Pixie16msg-Errors#could-not-open-pxi-system-initialization-file]]
-* [[Failed to open DSPParFile | Pixie16msg-Errors#failed-to-open-dspparfile]]
-* [[Failed to open SPFPGAConfigFile | Pixie16msg-Errors#failed-to-open-spfpgaconfigfile]]
-* [[Failed to open ComFPGAConfigFile | Pixie16msg-Errors#failed-to-open-comfpgaconfigfile]]
-* [[Failed to open DSPCodeFile | Pixie16msg-Errors#failed-to-open-dspcodefile]]
-* [[DSP var file cannot be opened | Pixie16msg-Errors#dsp-var-file-cannot-be-opened]]
-* [[Cannot Find PLX Devices | Pixie16msg-Errors#cannot-find-plx-devices]]
-* [[Cannot find all Pixie-16 modules | Pixie16msg-Errors#cannot-find-all-pixie-16-modules ]]
-* [[Cannot match module found by PLX driver | Pixie16msg-Errors#cannot-match-module-found-by-plx-driver ]]
-* [[Error opening slot definition file|Pixie16msg-Errors#error-opening-slot-definition-file]]
-* [[Size of ComFPGAConfigFile invalid | Pixie16msg-Errors#size-of-comfpgaconfigfile-invalid]]
-* [[Size of DSPParFile is invalid | Pixie16msg-Errors#size-of-dspparfile-is-invalid ]]
-* [[Downloading comm FPGA to module X timed out | Pixie16msg-Errors#downloading-comm-fpga-to-module-x-timed-out ]]
-* [[Downloading SP FPGAs timed out | Pixie16msg-Errors#downloading-sp-fpgas-timed-out ]]
-* [[Failed to boot signal processing FPGA | Pixie16msg-Errors#failed-to-boot-signal-processing-fpga]]
+* [[Could not open PXI system initialization file | Troubleshooting%3A-Starting-Poll-%28Booting%29#could-not-open-pxi-system-initialization-file]]
+* [[Failed to open DSPParFile | Troubleshooting%3A-Starting-Poll-%28Booting%29#failed-to-open-dspparfile]]
+* [[Failed to open SPFPGAConfigFile | Troubleshooting%3A-Starting-Poll-%28Booting%29#failed-to-open-spfpgaconfigfile]]
+* [[Failed to open ComFPGAConfigFile | Troubleshooting%3A-Starting-Poll-%28Booting%29#failed-to-open-comfpgaconfigfile]]
+* [[Failed to open DSPCodeFile | Troubleshooting%3A-Starting-Poll-%28Booting%29#failed-to-open-dspcodefile]]
+* [[DSP var file cannot be opened | Troubleshooting%3A-Starting-Poll-%28Booting%29#dsp-var-file-cannot-be-opened]]
+* [[Cannot Find PLX Devices | Troubleshooting%3A-Starting-Poll-%28Booting%29#cannot-find-plx-devices]]
+* [[Cannot find all Pixie-16 modules | Troubleshooting%3A-Starting-Poll-%28Booting%29#cannot-find-all-pixie-16-modules ]]
+* [[Cannot match module found by PLX driver | Troubleshooting%3A-Starting-Poll-%28Booting%29#cannot-match-module-found-by-plx-driver ]]
+* [[Error opening slot definition file|Troubleshooting%3A-Starting-Poll-%28Booting%29#error-opening-slot-definition-file]]
+* [[Size of ComFPGAConfigFile invalid | Troubleshooting%3A-Starting-Poll-%28Booting%29#size-of-comfpgaconfigfile-invalid]]
+* [[Size of DSPParFile is invalid | Troubleshooting%3A-Starting-Poll-%28Booting%29#size-of-dspparfile-is-invalid ]]
+* [[Downloading comm FPGA to module X timed out | Troubleshooting%3A-Starting-Poll-%28Booting%29#downloading-comm-fpga-to-module-x-timed-out ]]
+* [[Downloading SP FPGAs timed out | Troubleshooting%3A-Starting-Poll-%28Booting%29#downloading-sp-fpgas-timed-out ]]
+* [[Failed to boot signal processing FPGA | Troubleshooting%3A-Starting-Poll-%28Booting%29#failed-to-boot-signal-processing-fpga]]
 
 #Could not open PXI system initialization file
 
