@@ -120,7 +120,7 @@ Define the proper path to the `slot_def.set`
 ###Cause
 The wrong `pxisys.ini` file has been defined. There are two types of backplanes(ELMA and Wiener) that are in use. The ELMA backplanes exist in older crates and will have ELMA stamped somewhere on the backplane. The Wiener backplane is found in the Wiener crates, which also have the Wiener power supply on the front of the crate. **Note:** It is possible to have a Wiener crate with an ELMA back plane. 
 ###Solution
-Determine the appropriate `pxisys.ini` file to match with the crate backplane. For 8 slot crates the `pxisys_8.ini` works for both backplanes. 
+Determine the appropriate `pxisys.ini` file to match with the crate backplane. For 8 slot crates the `pxisys_8.ini` works for both backplanes. For 14 slot crates choes either `pxisys_14e.ini` or `pxisys_14w.ini` for Elma and Weiner crates respectively.
 
 #Size of DSPParFile is invalid
 
