@@ -6,8 +6,8 @@
 * `USE_ONLINE=OFF` - This will create a much quieter scan code.
 * `USE_DEBUG=OFF` - This will enable verbose debugging for the TreeCorrelator. 
 * `USE_GGATES=OFF` - Turns on Gamma-Gamma angular distribution and Gamma-Gamma-Gamma gates.
-* `CMAKE_INSTALL_PREFIX=/path/to/install/dir` - Sets a custom install path. Default path is `/path/to/pixie_scan/`
+* `CMAKE_INSTALL_PREFIX=/path/to/install/dir` - Sets a custom install path. Default path is `/path/to/paass/install`
 
 #Example Usage
 
-    cmake /path/to/pixie_scan/ -DUSE_ROOT=OFF -DCMAKE_INSTALL_PREFIX=/opt/pixie_scan/bin
+    cmake /path/to/paass -DUSE_ROOT=OFF -DCMAKE_INSTALL_PREFIX=/opt/paass
