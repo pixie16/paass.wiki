@@ -15,8 +15,9 @@ These assumptions will be valid for a majority of the experiments that are being
 
 #Obtaining the Source Code
 You should obtain the most recent version of the software via git: 
-
-    git clone https://github.com/pixie16/pixie_scan.git
+```bash
+git clone https://github.com/pixie16/pixie_scan.git
+```
 
 If you want to contribute to the software you should fork to your own github account, and then create merge requests. Please bear in mind that you are expected to conform to the [[Style Guidelines|Style-Guidelines]]. 
 
@@ -31,8 +32,9 @@ See the [Cmake-Guide](https://github.com/pixie16/pixie_scan/wiki/Cmake-Guide) fo
 
 #Compiling
 Once cmake has finished you are now ready to build and install the software. 
-
-   make install
+```bash
+make install
+```
 
 You can always assign make to use more cores if your computer has them. This can significantly speed up the compilation process. 
 
@@ -44,11 +46,13 @@ The software is primarily controlled via an XML configuration file. For a comple
 ###Detector Driver
 The node DetectorDriver holds the various Processors and Analyzers that you are going to be using for the analysis. For our simple example we will be wanting the following pieces:
 
-    <Processor name="BetaScintProcessor"/>
-    <Processor name="VandleProcessor" types="small" res="2" offset="200"/>
-    <Processor name="NewExperimentProcessor"/>
-    <Analyzer name="WaveformAnalyzer"/>
-    <Analyzer name="FittingAnalyzer"/>
+```xml
+<Processor name="BetaScintProcessor"/>
+<Processor name="VandleProcessor" types="small" res="2" offset="200"/>
+<Processor name="NewExperimentProcessor"/>
+<Analyzer name="WaveformAnalyzer"/>
+<Analyzer name="FittingAnalyzer"/>
+```
 
 The two processor lines define the classes that will handle the manipulation of the data to measure our ToF. The analyzers, work specifically on the traces, and these two will provide the high resolution timing. There are some of the processors that take arguments into their constructors (Ge, Vandle), information on these arguments can be found in the pages for the respective class.
 
@@ -56,11 +60,13 @@ In some analysis, you do not need to define multiple processors to handle inform
 
 ###Map
 The Map node tells the program what type of detector is plugged into a given Module/Channel combination. We have moved to this scheme since we now define both the energy calibration and walk calibration at this point. The tags for a channel are now defined as a comma separated list inside the "tags" key. Below is the sample code for our current example:
-    <Module number="0">
-        <Channel number="0" type="scint" subtype="beta"></Channel>
-        <Channel number="2" type="vandle" subtype="small" tags="left" numStarts="2"></Channel>
-        <Channel number="3" type="vandle" subtype="small" tags="right"></Channel>
-    </Module>
+```xml
+<Module number="0">
+   <Channel number="0" type="scint" subtype="beta"></Channel>
+   <Channel number="2" type="vandle" subtype="small" tags="left" numStarts="2"></Channel>
+   <Channel number="3" type="vandle" subtype="small" tags="right"></Channel>
+</Module>
+```
 
 ###TimeCalibration
 We are now ready to input the timing calibrations. These calibrations are used to align the gamma prompts for the ToF measurement. In addition, this section defines the physical position of the bar relative to the initial position of the measured particle (gamma, neutron, etc.). This calibration differs from the previous one, as it is done on a bar-by-bar basis and not per channel.
@@ -70,14 +76,15 @@ If you do not include a calibration for a channel into this node, the program wi
 Finally, the program now recognizes more than two start detectors. This is done through a list of "tofoffsets". Please refer to the sample code below, as well as, the sample configuration: config/Config.xml.example. The "loc" field in the start nodes denote the location of the starts. In the event that the start is a bar style detector, this will refer to the bar number. For a detailed description of these variables refer to Time Calibrations and VANDLE Setup.
 
 Inside the TimeCalibration node we will have the following code:
-    <Vandle>
-        <small>
-            <Bar number="0" z0="50.5" xoffset="1.0" zoffset="0.00" lroffset="-5.70784">
-                    <start loc="0" offset="2.90192"/>
-            </Bar>
-        </small>
-    </Vandle>
-
+```xml
+<Vandle>
+   <small>
+      <Bar number="0" z0="50.5" xoffset="1.0" zoffset="0.00" lroffset="-5.70784">
+         <start loc="0" offset="2.90192"/>
+      </Bar>
+   </small>
+</Vandle>
+```
 You will find a detailed description of these variables in the Time Calibrations and VANDLE Setup section.
 
 ###Physical
@@ -95,49 +102,71 @@ We will not be using the TreeCorrelator for this example. You can remove all con
 Finally, you can change the output information from the notebook if you'd like. This is not a critical step.
 
 ##Retrieving Information from the Event
-After an event has been created it is sent for processing. The first step of processing is to calibrate the individual channels and summarize the information contained in the event. For each detector type that is present in the event an object called DetectorSummary is created. This object holds detector related information such as the energy, timestamp, and the multiplicity of the detector among other things. For example, the following command will retrieve energy of the scint in the event.
-    double energy = revt.GetSummary("beta_scint:beta")->GetList().begin()->GetEnergy();
-where revt is the name of the variable holding the raw event information and energy will contain the energy of the scintillator.
+After an event has been created it is sent for processing. The first step of processing is to calibrate the individual channels and summarize the information contained in the event. For each detector type that is present in the event an object called `DetectorSummary` is created. This object holds detector related information such as the energy, timestamp, and the multiplicity of the detector among other things. For example, the following command will retrieve energy of the scint in the event.
+```c++
+double energy = revt.GetSummary("beta_scint:beta")->GetList().begin()->GetEnergy();
+```
+where `revt` is the name of the variable holding the raw event information and energy will contain the energy of the scintillator.
 
 To retrieve the multiplicity associated with VANDLE ends use the following command:
-    int vmult = revt.GetSummary("vandle")->GetMult();
+```c++
+int vmult = revt.GetSummary("vandle")->GetMult();
+```
 The reference manual can provide a list of all commands to retrieve information from the detector_summary or the rawevent.
 
 ##Plotting
-All plotting is controlled through the "plot" function defined in DeclareHistogram. This function is a C++ wrapper that has been placed around the DAMM count1cc and set2cc subroutines. This allows for the code to be easily changed between damm and ROOT histograms. For those using DAMM to view the output of the analysis all plots are created in the "drrsub.f" file located in the scan directory.
+All plotting is controlled through the "plot" function defined in `DeclareHistogram`. This function is a C++ wrapper that has been placed around the DAMM `count1cc` and `set2cc` subroutines. This allows for the code to be easily changed between damm and ROOT histograms. For those using DAMM to view the output of the analysis all plots are created in the `drrsub.f` file located in the scan directory.
 
-In order to plot into a histogram one must first define it in the DeclarePlots method of the experiment Processor. In addition, each Processor has a specific range of DAMM IDs that it is allowed to use. This is defined in the DammPlotIds.hpp. To define a 1D and a 2D histogram, you must first define the variables for the histogram numbers:
-    
-    namespace dammIds {
-        namespace experiment {
-            const int D_ENERGY_BETA = 0;
-            const int DD_ENERGY_TIME = 1;
-            const int DD_BETA_TRACE = 2;
-        }
-    }
+In order to plot into a histogram one must first define it in the `DeclarePlots` method of the experiment Processor. In addition, each Processor has a specific range of DAMM IDs that it is allowed to use. This is defined in the `DammPlotIds.hpp`. To define a 1D and a 2D histogram, you must first define the variables for the histogram numbers:
+   
+```c++ 
+namespace dammIds {
+   namespace experiment {
+      const int D_ENERGY_BETA = 0;
+      const int DD_ENERGY_TIME = 1;
+      const int DD_BETA_TRACE = 2;
+   }
+}
+```
 
-This is generally found near the top of the '.cpp' file of interest. For the BetaScintProcessor, this will create histograms with IDs 2050, 2051, and 2052. We can now define the histograms themselves in the DeclarePlots method.
+This is generally found near the top of the '.cpp' file of interest. For the `BetaScintProcessor`, this will create histograms with IDs 2050, 2051, and 2052. We can now define the histograms themselves in the `DeclarePlots` method.
 
-    DeclareHistogram1D(D_ENERGY_BETA, SA, SA, "Beta Energy");
-    DeclareHistogram2D(D_ENERGY_BETA, SA, SA, "Beta Energy vs Time");
-    DeclareHistogram2D(D_ENERGY_BETA, SA, SA, "Beta Traces");
+```c++
+DeclareHistogram1D(D_ENERGY_BETA, SA, SA, "Beta Energy");
+DeclareHistogram2D(D_ENERGY_BETA, SA, SA, "Beta Energy vs Time");
+DeclareHistogram2D(D_ENERGY_BETA, SA, SA, "Beta Traces");
+```
 
 To plot a one dimensional histogram of energies:
-    plot(D_ENERGY_BETA,energy);
+```c++ 
+plot(D_ENERGY_BETA,energy);
+```
 You can send any type of numerical value to the plot function. The variable is rounded into an integer before being passed to the DAMM plotting functions. A two dimensional histogram is plotted with the command
-    plot(DD_ENERGY_TIME,energy, time);
+```c++
+plot(DD_ENERGY_TIME,energy, time);
+```
 and a three dimensional histogram (plotting a trace for example) uses the command
-    plot(DD_BETATRACE, xval, row, traceval);
+```c++
+plot(DD_BETATRACE, xval, row, traceval);
+```
 
 ##Program Execution
-After the compilation has completed successfully the executable pixie_ldf_c will be present. Run the pixie_ldf_c program as you would any other program:
-    ./pixie_ldf_c hisname
-Where "hisname" is the name of the damm histogram that will be created. At the scanor prompt load in the appropriate ldf file as follows
-    SCANOR->file tutorial/tutorial.ldf
+After the compilation has completed successfully the executable `pixie_ldf_c` will be present. Run the `pixie_ldf_c` program as you would any other program:
+```bash
+./pixie_ldf_c hisname
+```
+Where "hisname" is the name of the damm histogram that will be created. At the `scanor` prompt load in the appropriate ldf file as follows
+```
+SCANOR->file tutorial/tutorial.ldf
+```
 Next start the analysis with the following command
-    SCANOR->go
+```
+SCANOR->go
+```
 After starting a variety of output should be printed to the screen. The first lists all the detectors that are being used in the analysis. This includes information about what is happening at various stages of the code, the status of reading in the configuration, and the creation of the detector summaries. After completion of the analysis, end the SCANOR program
-    SCANOR->end
+```
+SCANOR->end
+```
 You are now ready to take a look at your output in DAMM. This concludes the main part of the tutorial.
 
 ##Summary
