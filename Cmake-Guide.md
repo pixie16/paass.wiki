@@ -14,4 +14,4 @@ The software can then be built by the following series of commands.
 If cmake is successful you will see a series of messages similar to [[this|Successful-Cmake]]. However, if cmake fails it will tell you of the missing any packages. You should install them and run cmake again. 
 
 ####Defaults
-The default installation directory is `/path/to/pixie_scan`. By default the USE_ROOT, USE_NEWREADOUT, USE_GSL flags are enabled. A majority of users now use these for their analysis. You can find the a comprehensive list of CMake flags [[here | Cmake-Flags]].
+The default installation directory is `/path/to/pixie_scan`. By default the `USE_ROOT`, `USE_NEWREADOUT`, `USE_GSL` flags are enabled. A majority of users now use these for their analysis. You can find the a comprehensive list of CMake flags [[here | Cmake-Flags]].
