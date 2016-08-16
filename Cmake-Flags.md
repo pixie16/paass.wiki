@@ -3,7 +3,7 @@
 * `BUILD_SCOPE=ON` - Builds the trace analysis scope program.
 * `BUILD_SHARED_LIBS=ON` - Builds the scan code shared libraries.
 * `BUILD_SKELETON=ON` - Builds the scan code skeleton.
-* `BUILD_UTKSCAN=ON` - Builds the utkscan.
+* `BUILD_UTKSCAN=ON` - Builds the [utkscan](Quick-Start-UTKScan).
 
 ##Link Flags
 * `USE_DAMM=ON` - Enables DAMM
