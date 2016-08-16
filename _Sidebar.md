@@ -2,4 +2,6 @@
 
 [[FAQ]]
 
+[[Troubleshooting]]
+
 [[Quick Start]]
