@@ -24,3 +24,8 @@
 ```cmake
 cmake /path/to/paass -DUSE_ROOT=OFF -DCMAKE_INSTALL_PREFIX=/opt/paass
 ```
+
+A nice user interface is provided with the ccmake utility.
+```
+ccmake /path/to/paass
+```
