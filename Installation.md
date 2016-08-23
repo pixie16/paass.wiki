@@ -1,4 +1,4 @@
-The following page provides information about how to install PAASS on a new system. This guide will cover installation of the PLX SDK, XIA Pixie API, and the PAASS software itself. The system has been tested with CentOS 7 as the recommended operating system. Both the PLX SDK, simply called PLX from here onward, and the XIA Pixie API, simply called PXI from here onward, need to be provided as they are proprietary software. Contact the UT group for more information about obtaining these.
+The following page provides information about how to install PAASS on a new system. This guide will cover installation of the PLX SDK, XIA Pixie API, and the PAASS software itself. The system has been tested with CentOS 7 as the recommended operating system. Both the PLX SDK, simply called PLX from here onward, and the XIA Pixie API, simply called XIA from here onward, need to be provided as they are proprietary software. UT group members can find the PLX software at `kqxhc:/opt/plx` and the XIA software at `kqxhc:/opt/xia/firmwares`.
 
 The following commands expect to be in the super user environment. Start by typing the following command to log in as the root user.
 ```
@@ -9,8 +9,27 @@ su
 ## Required Packages
 Some standard packages that are not installed by default but that are required include the following:
 * gcc
+* kernel-devel
 
-## Optional packages
+You can install all of these at once with the following comand:
+```
+yum install gcc kernel-devel
+```
+If you opted for the mass install above skip ahead to [Optional Packages](#optional-packages).
+
+### GNU Compiler Collection (gcc)
+This package provides the standard C compiler.
+```
+yum install gcc
+```
+
+### Kernel Development Package (kernel-devel)
+This package allows the PLX SDK to build the driver matching the kernel installed on the computer.
+```
+yum install kernel-devel
+```
+
+## Optional Packages
 There are many packages that are not typically packaged with a clean install that will be useful for a DAQ computer. In addition, some of those installed by default are not necessarily configured as one would like for a DAQ computer. 
 ### ssh Server (sshd)
 The sshd is installed by default, but is inactive. The respective commands to start the sshd and enable on boot are below.
@@ -33,10 +52,33 @@ tar xf PlxSdk.tar
 ```
 
 We then need to compile and build the sdk.
-```
+```bash
 cd PlxSdk
 export PLX_SDK_DIR=$PWD
 make all
 ```
+
+We can now build the driver for the 9054 chip.
+```
+cd Driver
+./builddriver 9054
+```
+
+The driver can be loaded / unloaded by using the `Bin/Plx_load` or `Bin/Plx_unload` commands.
+```
+export PLX_SDK_DIR=/opt/PLX/current/PlxSdk
+${PLX_SDK_DIR}/Bin/Plx_load 9054
+```
+
+It is suggested that loading of the driver is installed as a service that runs at boot. There are two options for a boot time installation, init.d and systemd. We currently support both, but recommend systemd
+### systemd
+To install a boot time script for systemd download the [systemd script](https://raw.githubusercontent.com/pixie16/paass/master/share/plx/systemd/plx.service) we provide. We then need to copy the file to `/etc/systemd/system` and enable it for use at boot.
+```
+cd /etc/systemd/system
+wget https://raw.githubusercontent.com/pixie16/paass/master/share/plx/systemd/plx.service
+systemctl enable plx
+```
+
+**Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to guarantee proper communication.
 ## XIA PXI API
 ## PAASS
