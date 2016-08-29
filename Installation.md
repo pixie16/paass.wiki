@@ -70,15 +70,25 @@ export PLX_SDK_DIR=/opt/PLX/current/PlxSdk
 ${PLX_SDK_DIR}/Bin/Plx_load 9054
 ```
 
-It is suggested that loading of the driver is installed as a service that runs at boot. There are two options for a boot time installation, init.d and systemd. We currently support both, but recommend systemd
-### systemd
-To install a boot time script for systemd download the [systemd script](https://raw.githubusercontent.com/pixie16/paass/master/share/plx/systemd/plx.service) we provide. We then need to copy the file to `/etc/systemd/system` and enable it for use at boot.
+### Startup Service
+It is suggested that loading of the driver is installed as a service that runs at boot. There are two options for a boot time installation, init.d and systemd, only one is necessary. We currently support ither, but recommend systemd.
+**Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to guarantee proper communication.
+#### systemd
+We have provided a short boot time [systemd script](https://raw.githubusercontent.com/pixie16/paass/master/share/plx/systemd/plx.service). To use this script simply follow the steps below to install the file to `/etc/systemd/system` and enable it for use at boot.
 ```
 cd /etc/systemd/system
 wget https://raw.githubusercontent.com/pixie16/paass/master/share/plx/systemd/plx.service
 systemctl enable plx
 ```
 
-**Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to guarantee proper communication.
+#### init.d
+We have provided a short boot time [init.d script](https://raw.githubusercontent.com/pixie16/paass/master/share/plx/init.d/plxload). To use this script simply follow the steps below to install the file to `/etc/init.d` and enable it for use at boot.
+```
+cd /etc/init.d
+wget https://raw.githubusercontent.com/pixie16/paass/master/share/plx/init.d/plxload
+ln -s /etc/init.d/plxload /etc/rc5.d/S91plx
+```
+
+
 ## XIA PXI API
 ## PAASS
