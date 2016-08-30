@@ -151,3 +151,9 @@ After CMake has completed generating the make file used for compilation we simpl
 ```
 make install
 ```
+
+### Autoconfigure PAASS
+Finally, the CMake files are capable of producing a guess at the configuration files need to run the `poll2` and associated programs. This can be created by typing the following in the `paass/build` directory.
+```
+make config
+```
