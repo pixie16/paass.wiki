@@ -89,6 +89,19 @@ wget https://raw.githubusercontent.com/pixie16/paass/master/share/plx/init.d/plx
 ln -s /etc/init.d/plxload /etc/rc5.d/S91plx
 ```
 
+## XIA Pixi16 API
+The XIA Pixie16 API software and firmware typically comes packaged in a gzipped tarball (extension tgz) name with the following format: YYYY-MM-DD-BBbMMMm-*.tgz. Where YYYY is the year, MM is the month and DD is the date of release. The BB and MMM signify the intended module's ADC resolution in bits and the frequency respectively. Finally, the wild card * is a description of the feature set in that firmware version, for example vandle or general. Once this file has been obtained the following set of commands will extract the files to the typical destination of `/opt/xia`.
+```
+mkdir /opt/xia
+cd /opt/xia
+tar xzf *-*-*-*b*m-*.tgz
+ln -s *-*-*-*b*m-*.tgz current
+```
 
-## XIA PXI API
+The software can now be built using the following:
+```
+cd current/software
+make
+```
+
 ## PAASS
