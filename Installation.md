@@ -72,6 +72,7 @@ export PLX_SDK_DIR=$PWD
 make all
 ```
 
+### PLX API Library Symbolic Link
 A symbolic link to the library will need to be created using the following command.
 ```
 ln -s PlxApi.a PlxApi/Library/libPlxApi.a
