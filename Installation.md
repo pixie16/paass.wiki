@@ -8,12 +8,13 @@ su
 # Initial DAQ Configuration
 ## Required Packages
 Some standard packages that are not installed by default but that are required include the following:
-* gcc
-* kernel-devel
+* [gcc](gnu-compiler-collection-gcc)
+* [kernel-devel](kernel-development-package-kernel-devel)
+* [cmake](cmake-cmake)
 
-You can install all of these at once with the following comand:
+These can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
-yum install gcc kernel-devel
+yum install gcc kernel-devel cmake
 ```
 If you opted for the mass install above skip ahead to [Optional Packages](#optional-packages).
 
@@ -29,6 +30,12 @@ This package allows the PLX SDK to build the driver matching the kernel installe
 yum install kernel-devel
 ```
 
+### CMake (cmake)
+This package is a cross-platform software managing the a compiler independent build environment. It is used to build the paass software.
+```
+yum install cmake
+```
+
 ## Optional Packages
 There are many packages that are not typically packaged with a clean install that will be useful for a DAQ computer. In addition, some of those installed by default are not necessarily configured as one would like for a DAQ computer. 
 ### ssh Server (sshd)
@@ -39,7 +46,7 @@ systemctl start sshd
 ```
 
 ### CMake curses interface (ccmake)
-The CMake curses interface is a GUI which simplifies the use of cmake by indicating chosen options and giving descriptions. This can be installed from your package manager (`apt-get`, `yum`, `dnf`, ...).
+The CMake curses interface is a GUI which simplifies the use of cmake by indicating chosen options and giving descriptions. 
 ```
 yum install ccmake
 ```
