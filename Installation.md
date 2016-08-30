@@ -9,7 +9,7 @@ su
 ## Required Packages
 Some standard packages that are not installed by default but that are required include the following:
 * [gcc](#gnu-compiler-collection-gcc)
-* [gcc-c++](#gnu-compiler-collection-gccc)
+* [gcc-c++](#gnu-compiler-collection-gcc-c)
 * [kernel-devel](#kernel-development-package-kernel-devel)
 * [cmake](#cmake-cmake)
 
