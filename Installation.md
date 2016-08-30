@@ -59,8 +59,8 @@ The Pixie16 system makes use of PLX 9054 chips for communication. A driver and S
 First we need to install the PlxSdk assuming that the `PLX_SDK_Linux_v7_11_final_2014-03-04.zip` has been provided.
 ```
 mkdir -p /opt/plx/7.1.1
+ln -s 7.1.1 /opt/plx/current
 cd /opt/plx/7.1.1
-ln -s 7.1.1 current
 unzip PLX_SDK_Linux_v7_11_final_2014-03-04.zip
 tar xf PlxSdk.tar
 ```
@@ -72,9 +72,9 @@ export PLX_SDK_DIR=$PWD
 make all
 ```
 
-A symbolic link to the library will need to be created using the following commands.
+A symbolic link to the library will need to be created using the following command.
 ```
-ln -s -t PlxApi/Library PlxApi.a libPlxApi.a
+ln -s PlxApi.a PlxApi/Library/libPlxApi.a
 ```
 
 We can now build the driver for the 9054 chip.
@@ -83,10 +83,12 @@ cd Driver
 ./builddriver 9054
 ```
 
-The driver can be loaded / unloaded by using the `Bin/Plx_load` or `Bin/Plx_unload` commands.
+### Load / Unloading the PLX Driver.
+The following section describes how to load or unload the PLX driver. This does not need to be done during installation, but is required prior to attempting to communicate with a Pixie16 system. Instead of performing the following procedure we suggest you setup a [startup service](#startup-service) which will handle loading the driver at boot time as described in the next section.
+
+The PLX driver can be loaded / unloaded by using the `Bin/Plx_load` or `Bin/Plx_unload` commands. The `PLX_SDK_DIR` environment variable must be set. We can use the following command to set the variable for one time use and run the command.
 ```
-export PLX_SDK_DIR=/opt/PLX/current/PlxSdk
-${PLX_SDK_DIR}/Bin/Plx_load 9054
+PLX_SDK_DIR=/opt/plx/current/PlxSdk /opt/plx/current/PlxSdk/Bin/Plx_load 9054
 ```
 
 ### Startup Service
