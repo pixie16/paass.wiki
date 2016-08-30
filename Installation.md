@@ -39,7 +39,7 @@ These are packages that are not explicitly necessary to build and run PAASS, but
 
 You can install all of the required packages at once with the following command:
 ```
-yum install git ccmake root environment-modules
+yum install git ccmake root root-physics root-multiproc environment-modules
 ```
 
 ***
