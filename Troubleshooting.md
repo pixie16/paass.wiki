@@ -5,7 +5,7 @@ When encountering issues the following information should help to guide you to a
 The booting procedure occurs when attempting to start communications with the crate. Two programs, `boot` and `poll2`, will go through this process. A log file from the XIA API is generated during this process and contains useful debugging information. If an error is encountered at this stage please refer to the [pixie16msg troubleshooting](Troubleshooting-Pixie16msg) page for more information.
 
 #Installation
-## Cannot find PLX
+## Could NOT find PLX
 ```
 CMake Error at /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:108 (message):
   Could NOT find PLX (missing: PLX_LIBRARY_DIR)
@@ -14,4 +14,9 @@ Call Stack (most recent call first):
   cmake/modules/FindPLX.cmake:18 (FIND_PACKAGE_HANDLE_STANDARD_ARGS)
   CMakeLists.txt:126 (find_package)
 ```
+### Cause
+The PLX library is has either not been built or the symbolic link to `PlxApi.a` has not been created.
+
+### Solution
+Check if the symbolic link `/opt/plx/current` exists and points to the correct PLX API. For more information on installing the PLX API see our [PLX installaion information](Installation#PLX-SDK). If the PLX API has been installed and the symbolic link is valid, check that a symbolic link `/opt/plx/current/PlxApi/Library/libPlxApi.a` exists and points to `PlxApi.a`. For more information about this symbolic link refer to the [installation notes](Installation#plx-api-library-symbolic-link).
 
