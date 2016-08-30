@@ -9,7 +9,7 @@ Some standard packages that are not installed by default but that are required i
 
 These can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
-yum install gcc gcc-c++ kernel-devel cmake
+yum install gcc gcc-c++ kernel-devel git cmake ncurses-devel
 ```
 If you opted for the mass install above skip ahead to the section about [highly recommended packages](#highly-recommended-packages).
 
