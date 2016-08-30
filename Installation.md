@@ -118,7 +118,7 @@ mkdir paass/build
 cd paass/build
 ```
 
-PAASS Can be configured in a number of different ways using various cmake options. These options can be typed after the cmake option following a '-D' such as the typical install location `-DCMAKE_INSTALL_PREFIX=/opt/paass`. For a full list of these options see the [Cmake Flags page]([[Cmake-Flags]]). Alternatively, one can use `ccmake` as a GUI front end which indicates the chosen values for all options and provides description about those options. This is an optional package as described [above](#CMake-curses-interface-ccmake).
+PAASS Can be configured in a number of different ways using various cmake options. These options can be typed after the cmake option following a '-D' such as the typical install location `-DCMAKE_INSTALL_PREFIX=/opt/paass`. For a full list of these options see the [Cmake Flags page]([[cmake-flags]]). Alternatively, one can use `ccmake` as a GUI front end which indicates the chosen values for all options and provides description about those options. This is an optional package as described [above](#cmake-curses-interface-ccmake).
 ```
 cmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
 ```
