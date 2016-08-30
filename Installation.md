@@ -35,10 +35,11 @@ yum install gcc gcc-c++ kernel-devel git cmake ncurses-devel
 These are packages that are not explicitly necessary to build and run PAASS, but provided a significant reduction in difficulty or provide enhanced features.
 * [ccmake](Third-Party-Packages#cmake-curses-interface-ccmake)
 * [root](Third-Party-Packages#cern-root)
+* [environment-modules](Third-Party-Packages#environment-modules-environment-modules)
 
 You can install all of the required packages at once with the following command:
 ```
-yum install git ccmake root
+yum install git ccmake root environment-modules
 ```
 
 ***
@@ -153,7 +154,23 @@ make install
 ```
 
 ## Autoconfigure PAASS
-Finally, the CMake files are capable of producing a guess at the configuration files need to run the `poll2` and associated programs. This can be created by typing the following in the `paass/build` directory.
+The CMake files are capable of producing a guess at the configuration files need to run the `poll2` and associated programs. This can be created by typing the following in the `paass/build` directory.
 ```
 make config
+```
+
+## Adding PAASS to the Environment
+Finally, after configuration and installation is complete PAASS needs to be added to the path. Traditionally this has been done by modifying your environment via a `.bash_profile` for example. We suggest instead you make use of [environment-modules](#environment-modules-environment-modules). Be sure to log out and log back in after installation of environment-modules.
+
+After compilation is completed a module file has been created in `/opt/paass/share/modulesfiles/pixieSuite` and we need to create a symbolic link to the module search path.
+```
+ln -s /opt/paass/share/modulesfiles/pixieSuite ${MODULESHOME}/modulefiles
+```
+We can then use the following command to source the PAASS environment
+```
+module load pixieSuite
+```
+To install the module at load time add the previous line to your `.bash_profile` file or if already using modules simply use:
+```
+module initadd pixieSuite
 ```
