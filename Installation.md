@@ -29,6 +29,7 @@ This package allows the PLX SDK to build the driver matching the kernel installe
 ```
 yum install kernel-devel
 ```
+**NOTE** This package is called `linux-headers-general` on Debian systems such as Ubuntu.
 
 ### CMake (cmake)
 This package is a cross-platform software managing the a compiler independent build environment. It is used to build the paass software.
@@ -46,7 +47,7 @@ systemctl start sshd
 ```
 
 ### CMake curses interface (ccmake)
-The CMake curses interface is a GUI which simplifies the use of cmake by indicating chosen options and giving descriptions. 
+The CMake curses interface is a GUI which simplifies the use of [cmake](#cmake-cmake) by indicating chosen options and giving descriptions. 
 ```
 yum install ccmake
 ```
@@ -125,7 +126,16 @@ mkdir paass/build
 cd paass/build
 ```
 
-PAASS Can be configured in a number of different ways using various cmake options. These options can be typed after the cmake option following a '-D' such as the typical install location `-DCMAKE_INSTALL_PREFIX=/opt/paass`. For a full list of these options see the [Cmake Flags page](Cmake-Flags). Alternatively, one can use `ccmake` as a GUI front end which indicates the chosen values for all options and provides description about those options. This is an optional package as described [above](#cmake-curses-interface-ccmake).
+PAASS Can be configured in a number of different ways using various [CMake options](Cmake-Flags). There are two choices for cmake interface either the standard command line `cmake` or the [optional curses cmake gui](#cmake-curses-interface-ccmake) `ccmake`. We recommend the optional `ccmake` package as it reduces the chance of making mistakes. Choose the appropriate section below to compile PAASS with [cmake](#cmake) or [ccmake](#ccmake).
+
+### cmake
+CMake requires that all chosen options be typed following a '-D' then an '=' followed by the value of the option. For example the typical install location would read `-DCMAKE_INSTALL_PREFIX=/opt/paass`. For a full list of these options see the [Cmake Flags page](Cmake-Flags). For a standard compilation one would type the following in the `build` directory.
 ```
 cmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
+```
+
+### ccmake
+Alternatively, one can use `ccmake` as a GUI front end which indicates the chosen values for all options and provides description about those options. This is an optional package as described [above](#cmake-curses-interface-ccmake). Simply type the following from the `build` directory.
+```
+ccmake ..
 ```
