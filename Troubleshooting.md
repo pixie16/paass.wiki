@@ -6,4 +6,12 @@ The booting procedure occurs when attempting to start communications with the cr
 
 #Installation
 ## Cannot find PLX
+```
+CMake Error at /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:108 (message):
+  Could NOT find PLX (missing: PLX_LIBRARY_DIR)
+Call Stack (most recent call first):
+  /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:315 (_FPHSA_FAILURE_MESSAGE)
+  cmake/modules/FindPLX.cmake:18 (FIND_PACKAGE_HANDLE_STANDARD_ARGS)
+  CMakeLists.txt:126 (find_package)
+```
 
