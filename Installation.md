@@ -1,6 +1,6 @@
 The following page provides information about how to install PAASS on a new system. This guide will cover installation of the PLX SDK, XIA Pixie API, and the PAASS software itself. The system has been tested with CentOS 7 as the recommended operating system. Both the PLX SDK, simply called PLX from here onward, and the XIA Pixie API, simply called XIA from here onward, need to be provided as they are proprietary software. UT group members can find the PLX software at `kqxhc:/opt/plx` and the XIA software at `kqxhc:/opt/xia/firmwares`.
 
-The installation is broken down into multiple sections
+The installation is broken down into the following sections
 * [Third Party Package Configuration](#third-party-package-configuration)
  * [Required Packages](#required-packages)
  * [Highly Recommended Packages](#highly-recommended-packages)
@@ -118,7 +118,7 @@ make
 
 ***
 # PAASS
-Finally, we can construct the PAASS package. We typically make a clone of this git-repository and store it in `/root/paass`. THis is the lcoation of the source ode and build files.
+Finally, we can construct the PAASS package. We typically make a clone of this git-repository and store it in `/root/paass`. This is the location of the source code and build files.
 ```
 git clone https://github.com/pixie16/paass /root/paass
 ```
