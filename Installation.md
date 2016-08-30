@@ -9,19 +9,26 @@ su
 ## Required Packages
 Some standard packages that are not installed by default but that are required include the following:
 * [gcc](#gnu-compiler-collection-gcc)
+* [gcc-c++](#gnu-compiler-collection-gccc)
 * [kernel-devel](#kernel-development-package-kernel-devel)
 * [cmake](#cmake-cmake)
 
 These can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
-yum install gcc kernel-devel cmake
+yum install gcc gcc-c++ kernel-devel cmake
 ```
-If you opted for the mass install above skip ahead to [Optional Packages](#optional-packages).
+If you opted for the mass install above skip ahead to the section about [highly recommended packages](#highly-recommended-packages).
 
 ### GNU Compiler Collection (gcc)
 This package provides the standard C compiler.
 ```
 yum install gcc
+```
+
+### GNU Compiler Collection (gcc-c++)
+This package provides the standard C++ compiler.
+```
+yum install gcc-c++
 ```
 
 ### Kernel Development Package (kernel-devel)
@@ -37,8 +44,32 @@ This package is a cross-platform software managing the a compiler independent bu
 yum install cmake
 ```
 
-## Optional Packages
-There are many packages that are not typically packaged with a clean install that will be useful for a DAQ computer. In addition, some of those installed by default are not necessarily configured as one would like for a DAQ computer. 
+## Highly Recommended Packages
+These are packages that are not explicitly necessary to build and run PAASS, but provided a significant reduction in difficulty or provide enhanced features.
+* git
+* [ccmake](#cmake-curses-interface-ccmake)
+* [root](#cern-root)
+
+As for the required packages these can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
+```
+yum install git ccmake root
+```
+If you opted for the mass install or decided to skip these recommended packages move ahead to the section about [package configuration](#package-configuration).
+
+### CMake curses interface (ccmake)
+The CMake curses interface is a GUI which simplifies the use of [cmake](#cmake-cmake) by indicating chosen options and giving descriptions. 
+```
+yum install ccmake
+``` 
+
+### Cern ROOT (root)
+This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it.
+
+
+## Package Configuration
+In addition, some of the packages installed by default are not necessarily configured as one would like for a DAQ computer. 
+* [sshd](#ssh-server-sshd)
+
 ### ssh Server (sshd)
 The sshd is installed by default, but is inactive. The respective commands to start the sshd and enable on boot are below.
 ```
@@ -46,11 +77,6 @@ systemctl enable sshd
 systemctl start sshd
 ```
 
-### CMake curses interface (ccmake)
-The CMake curses interface is a GUI which simplifies the use of [cmake](#cmake-cmake) by indicating chosen options and giving descriptions. 
-```
-yum install ccmake
-```
 
 #PAASS Specific Configuration
 ## PLX SDK
