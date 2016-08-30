@@ -22,12 +22,13 @@ Some standard packages that are not installed by default but that are required i
 * [gcc](Third-Party-Packages#gnu-compiler-collection-gcc)
 * [gcc-c++](Third-Party-Packages#gnu-compiler-collection-gcc-c)
 * [kernel-devel](Third-Party-Packages#kernel-development-package-kernel-devel)
-* [cmake](Third-Party-Packages#cmake-cmake)
 * [git](Third-Party-Packages#git-version control-git)
+* [cmake](Third-Party-Packages#cmake-cmake)
+* [ncurses-devel](Third-Party-Packages#new-curses-ncurses-devel)
 
 You can install all of the required packages at once with the following command:
 ```
-yum install gcc gcc-c++ kernel-devel cmake
+yum install gcc gcc-c++ kernel-devel git cmake ncurses-devel
 ```
 
 ## Highly Recommended Packages
