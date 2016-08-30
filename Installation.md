@@ -17,10 +17,10 @@ su
 ## Required Packages
 Some standard packages that are not installed by default but that are required include the following:
 * [gcc](Third-Party-Packages#gnu-compiler-collection-gcc)
-* [gcc-c++](#gnu-compiler-collection-gcc-c)
-* [kernel-devel](#kernel-development-package-kernel-devel)
-* [cmake](#cmake-cmake)
-* [git](#git-version control-git)
+* [gcc-c++](Third-Party-Packages#gnu-compiler-collection-gcc-c)
+* [kernel-devel](Third-Party-Packages#kernel-development-package-kernel-devel)
+* [cmake](Third-Party-Packages#cmake-cmake)
+* [git](Third-Party-Packages#git-version control-git)
 
 For more details about the specific packages read about [third party packages](Third-Party-Packages). These packages can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the example below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
@@ -29,10 +29,10 @@ yum install gcc gcc-c++ kernel-devel cmake
 
 ## Highly Recommended Packages
 These are packages that are not explicitly necessary to build and run PAASS, but provided a significant reduction in difficulty or provide enhanced features.
-* [ccmake](#cmake-curses-interface-ccmake)
-* [root](#cern-root)
+* [ccmake](Third-Party-Packages#cmake-curses-interface-ccmake)
+* [root](Third-Party-Packages#cern-root)
 
-As for the required packages, we have used `yum` in the example below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
+As for the required packages, more details about the specific packages read about [third party packages](Third-Party-Packages). In addition, we have used `yum` in the example below, as above, as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
 yum install git ccmake root
 ```
