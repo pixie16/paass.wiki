@@ -119,23 +119,35 @@ make
 ```
 
 ## PAASS
+Finally, we can construct the PAASS package. We typically make a clone of this git-repository and store it in `/root/paass`. THis is the lcoation of the source ode and build files.
 ```
-cd /root
-git clone https://github.com/pixie16/paass
-mkdir paass/build
-cd paass/build
+git clone https://github.com/pixie16/paass /root/paass
 ```
 
+### Build Environment
+We first need to make a build directory to keep the build files separate from the source code.
+```
+mkdir /root/paass/build
+cd /root/paass/build
+```
+
+### PAASS CMake
 PAASS Can be configured in a number of different ways using various [CMake options](Cmake-Flags). There are two choices for cmake interface either the standard command line `cmake` or the [optional curses cmake gui](#cmake-curses-interface-ccmake) `ccmake`. We recommend the optional `ccmake` package as it reduces the chance of making mistakes. Choose the appropriate section below to compile PAASS with [cmake](#cmake) or [ccmake](#ccmake).
 
-### cmake
+#### cmake
 CMake requires that all chosen options be typed following a '-D' then an '=' followed by the value of the option. For example the typical install location would read `-DCMAKE_INSTALL_PREFIX=/opt/paass`. For a full list of these options see the [Cmake Flags page](Cmake-Flags). For a standard compilation one would type the following in the `build` directory.
 ```
 cmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
 ```
 
-### ccmake
-Alternatively, one can use `ccmake` as a GUI front end which indicates the chosen values for all options and provides description about those options. This is an optional package as described [above](#cmake-curses-interface-ccmake). Simply type the following from the `build` directory.
+#### ccmake
+Alternatively, one can use `ccmake` as a GUI front end which indicates the chosen values for all options and provides description about those options. This is an optional package as described [above](#cmake-curses-interface-ccmake). Using CCMake we can simply invoke it with `ccmake ..` from the `build` directory, but we prefer the following command which sets the install prefix.
 ```
-ccmake ..
+ccmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
+```
+
+### Compiling PAASS
+After CMake has completed generating the make file used for compilation we simply need to compile the package using the command `make`. To speed things up we can specify to use multiple threads for compilation with the optional argument `-j [numberOfThreads]`. We indicate that we would like to install the package to the specified install prefix by adding the option `install`.
+```
+make install
 ```
