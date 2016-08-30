@@ -20,3 +20,9 @@ The PLX library is has either not been built or the symbolic link to `PlxApi.a` 
 ### Solution
 Check if the symbolic link `/opt/plx/current` exists and points to the correct PLX API. For more information on installing the PLX API see our [PLX installaion information](Installation#plx-sdk). If the PLX API has been installed and the symbolic link is valid, check that a symbolic link `/opt/plx/current/PlxApi/Library/libPlxApi.a` exists and points to `PlxApi.a`. For more information about this symbolic link refer to the [symbolic link installation notes](Installation#plx-api-library-symbolic-link).
 
+## CXX compiler: "CMAKE_CXX_COMPILER-NOTFOUND" was not found.
+### Cause 
+No valid C++ compiler was found on your system.
+### Solution
+Install a C++ compiler such as the suggested [gcc-c++](Third-Party-Packages#gnu-compiler-collection-gcc-c).
+
