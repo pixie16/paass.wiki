@@ -74,8 +74,7 @@ make all
 
 A symbolic link to the library will need to be created using the following commands.
 ```
-ln -s PlxApi.a libPlxApi.a
-mv -n libPlxApi.a PlxApi/Library
+ln -s -t PlxApi/Library PlxApi.a libPlxApi.a
 ```
 
 We can now build the driver for the 9054 chip.
