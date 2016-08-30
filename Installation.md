@@ -38,6 +38,12 @@ systemctl enable sshd
 systemctl start sshd
 ```
 
+### CMake curses interface (ccmake)
+The CMake curses interface is a GUI which simplifies the use of cmake by indicating chosen options and giving descriptions. This can be installed from your package manager (`apt-get`, `yum`, `dnf`, ...).
+```
+yum install ccmake
+```
+
 #PAASS Specific Configuration
 ## PLX SDK
 The Pixie16 system makes use of PLX 9054 chips for communication. A driver and SDK need to be built and installed for PAASS implementation. The current version of the PLX SDK as of this writing is 7.1.1.
@@ -105,3 +111,14 @@ make
 ```
 
 ## PAASS
+```
+cd /root
+git clone https://github.com/pixie16/paass
+mkdir paass/build
+cd paass/build
+```
+
+PAASS Can be configured in a number of different ways using various cmake options. These options can be typed after the cmake option following a '-D' such as the typical install location `-DCMAKE_INSTALL_PREFIX=/opt/paass`. For a full list of these options see the [Cmake Flags page]([[Cmake-Flags]]). Alternatively, one can use `ccmake` as a GUI front end which indicates the chosen values for all options and provides description about those options. This is an optional package as described [above](CMake-curses-interface-(ccmake)).
+```
+cmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
+```
