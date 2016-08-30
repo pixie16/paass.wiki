@@ -78,7 +78,8 @@ A symbolic link to the library will need to be created using the following comma
 ln -s PlxApi.a PlxApi/Library/libPlxApi.a
 ```
 
-We can now build the driver for the 9054 chip.
+### PLX 9054 Chip Set Driver
+We need a specific driver for the PLX 9054 chip set. We can now build the driver with the following commands.
 ```
 cd Driver
 ./builddriver 9054
