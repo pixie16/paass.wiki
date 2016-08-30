@@ -17,6 +17,8 @@ When encountering issues during the boot process a log file called `Pixie16msg.t
 * [Downloading comm FPGA to module X timed out](#downloading-comm-fpga-to-module-x-timed-out)
 * [Downloading SP FPGAs timed out](#downloading-sp-fpgas-timed-out)
 * [Failed to boot signal processing FPGA](#failed-to-boot-signal-processing-fpga)
+* [Failed to get Acknowledge after sending DevSel byte](#failed-to-get-acknowledge-after-sending-devsel-byte)
+* [Could not read serial number](#could-not-read-serial-number)
 
 #Could not open PXI system initialization file
 
@@ -118,10 +120,12 @@ Define the proper path to the `slot_def.set`
     *ERROR* (Pixie16BootModule): size of ComFPGAConfigFile is invalid. Check ComFPGAConfigFile name
 
 ###Cause
-The wrong `pxisys.ini` file has been defined. There are two types of backplanes(ELMA and Wiener) that are in use. The ELMA backplanes exist in older crates and will have ELMA stamped somewhere on the backplane. The Wiener backplane is found in the Wiener crates, which also have the Wiener power supply on the front of the crate. **Note:** It is possible to have a Wiener crate with an ELMA back plane. 
-###Solution
-Determine the appropriate `pxisys.ini` file to match with the crate backplane. For 8 slot crates the `pxisys_8.ini` works for both backplanes. For 14 slot crates choes either `pxisys_14e.ini` or `pxisys_14w.ini` for Elma and Weiner crates respectively.
+1. The wrong `pxisys.ini` file has been defined. There are two types of backplanes(ELMA and Wiener) that are in use. The ELMA backplanes exist in older crates and will have ELMA stamped somewhere on the backplane. The Wiener backplane is found in the Wiener crates, which also have the Wiener power supply on the front of the crate. **Note:** It is possible to have a Wiener crate with an ELMA back plane. 
 
+2. Communication with the modules is too fast. 
+###Solution
+1. Determine the appropriate `pxisys.ini` file to match with the crate backplane. For 8 slot crates the `pxisys_8.ini` works for both backplanes. For 14 slot crates choes either `pxisys_14e.ini` or `pxisys_14w.ini` for Elma and Weiner crates respectively.
+2. Set the NSMULTIPLIER to a smaller value.
 #Size of DSPParFile is invalid
 
     *ERROR* (Pixie16BootModule): size of DSPParFile is invalid. Check DSPParFile name
@@ -165,5 +169,24 @@ The value of `NSMULTIPLIER` should be adjusted so that the time between successi
 
 ###Causes
 The computer is trying to write the FPGA configuration words too quickly. 
+###Solution
+The value of `NSMULTIPLIER` should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
+
+#Failed to get Acknowledge after sending DevSel byte
+```
+    *ERROR* (I2CM24C64_Sequential_Read): Failed to get Acknowledge after sending DevSel byte 
+```
+###Causes
+The communication between the computer and the module is too fast. 
+###Solution
+The value of `NSMULTIPLIER` should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
+
+#Could not read serial number
+```
+    *ERROR* (Pixie_InitSystem): Could not read serial number for Module=0; retval=-5
+    (Pixie_InitSystem): Module # 0 SERIAL NUMBER = 10
+```
+###Causes
+The communication between the computer and the module is too fast. 
 ###Solution
 The value of `NSMULTIPLIER` should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
