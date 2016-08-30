@@ -10,5 +10,8 @@ There is not a rule, per se, for how to set the ​NSMULTIPLIER. If you look at 
 #Changing NSMULTIPLIER
 1. Edit the value of NSMULTIPLER in `/opt/xia/current/software/sys/pixie16sys_defs.h`
 2. Recompile the software in `/opt/xia/current/software/` to generate the updated libPixie16Sys.a
-3. Recompile PAASS to link to the new libraries
-4. Reinstall PAASS
+3. Recompile and reinstall PAASS to link to the new libraries. Use the following commands in the PAASS build directory.
+```
+make clean
+make install
+```
