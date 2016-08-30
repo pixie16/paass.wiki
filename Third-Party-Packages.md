@@ -66,15 +66,14 @@ yum install ncurses-devel
 # Highly Recommended Packages
 These are packages that are not explicitly necessary to build and run PAASS, but provided a significant reduction in difficulty or provide enhanced features.
 * [ccmake](#cmake-curses-interface-ccmake)
-* [root](#cern-root)
+* [root](#cern-root-root)
+* [environment-modules](#environment-modules-environment-modules)
 
 As for the required packages, these recommended packages can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
 yum install git ccmake root
 ```
 If you opted for the mass install or decided to skip these recommended packages move ahead to the section about [package configuration](#package-configuration).
-
-
 
 ## CMake curses interface (ccmake)
 The CMake curses interface is a GUI which simplifies the use of [cmake](#cmake-cmake) by indicating chosen options and giving descriptions. 
@@ -84,6 +83,15 @@ yum install ccmake
 
 ## Cern ROOT (root)
 This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it.
+```
+yum install root
+``` 
+
+## Environment Modules (environment-modules)
+This package provides a modular way to load various packages into and out of the current working environment. This is not a necessary package, but it does provide a simple way to load paass into the environment and switch with other development versions.
+```
+yum install environment-modules
+``` 
 
 # Package Configuration
 In addition, some of the packages installed by default are not necessarily configured as one would like for a DAQ computer. 
