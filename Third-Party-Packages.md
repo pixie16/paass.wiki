@@ -71,7 +71,7 @@ These are packages that are not explicitly necessary to build and run PAASS, but
 
 As for the required packages, these recommended packages can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
-yum install git ccmake root root-physics root-multiproc
+yum install git ccmake root root-physics root-multiproc environment-modules
 ```
 If you opted for the mass install or decided to skip these recommended packages move ahead to the section about [package configuration](#package-configuration).
 
