@@ -3,8 +3,9 @@ Some standard packages that are not installed by default but that are required i
 * [gcc](#gnu-compiler-collection-gcc)
 * [gcc-c++](#gnu-compiler-collection-gcc-c)
 * [kernel-devel](#kernel-development-package-kernel-devel)
-* [cmake](#cmake-cmake)
 * [git](#git-version control-git)
+* [cmake](#cmake-cmake)
+* [ncurses-devel](#new-curses-ncurses-devel)
 
 These can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
@@ -31,12 +32,6 @@ yum install kernel-devel
 ```
 **NOTE** This package is called `linux-headers-general` on Debian systems such as Ubuntu.
 
-## CMake (cmake)
-This package is a cross-platform software managing the a compiler independent build environment. It is used to build the paass software.
-```
-yum install cmake
-```
-
 ## git Version Control (git)
 The version control tool git is used to manage development of PAASS. Those users updating their PAASS distribution or those who modifying or extending functionality will want to use git. The following command will install the package:
 ```
@@ -54,6 +49,19 @@ Secondly, if you would like to commit your changes to a repository for others to
 git config --global user.name "Your Name"
 git config --global user.email "YourName@email.com"
 ```
+
+## CMake (cmake)
+This package is a cross-platform software managing the a compiler independent build environment. It is used to build the paass software.
+```
+yum install cmake
+```
+
+## New Curses (ncurses-devel)
+This package provides the underlying support for the terminal-like UI used in PAASS.
+```
+yum install ncurses-devel
+```
+**NOTE** This package is called `libncurses-dev` on Debian systems such as Ubuntu.
 
 # Highly Recommended Packages
 These are packages that are not explicitly necessary to build and run PAASS, but provided a significant reduction in difficulty or provide enhanced features.
