@@ -13,6 +13,7 @@ The following commands expect to be in the super user environment. Start by typi
 su
 ```
 
+***
 # Third-Party Package Configuration
 PAASS has depends on a number of third party packages. For the standard packages available in most package manager the details are outlined below. The [PLX](#plx-api) and [XIA Pixe16](#xia-pixie16-api) APIs, will be discussed later. For more details about the specific packages read about [third party packages](Third-Party-Packages). These packages can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the example below as it is the default manager in CentOS 7.
 
@@ -39,6 +40,7 @@ You can install all of the required packages at once with the following command:
 yum install git ccmake root
 ```
 
+***
 # PLX SDK
 The Pixie16 system makes use of PLX 9054 chips for communication. A driver and SDK need to be built and installed for PAASS implementation. The current version of the PLX SDK as of this writing is 7.1.1.
 
@@ -98,6 +100,7 @@ wget https://raw.githubusercontent.com/pixie16/paass/master/share/plx/init.d/plx
 ln -s /etc/init.d/plxload /etc/rc5.d/S91plx
 ```
 
+***
 # XIA Pixi16 API
 The XIA Pixie16 API software and firmware typically comes packaged in a gzipped tarball (extension tgz) name with the following format: `YYYY-MM-DD-BBbMMMm-*.tgz`. Where YYYY is the year, MM is the month and DD is the date of release. The BB and MMM signify the intended module's ADC resolution in bits and the frequency respectively. Finally, the wild card * is a description of the feature set in that firmware version, for example vandle or general. Once this file has been obtained the following set of commands will extract the files to the typical destination of `/opt/xia`.
 ```
@@ -113,6 +116,7 @@ cd current/software
 make
 ```
 
+***
 # PAASS
 Finally, we can construct the PAASS package. We typically make a clone of this git-repository and store it in `/root/paass`. THis is the lcoation of the source ode and build files.
 ```
