@@ -72,6 +72,12 @@ export PLX_SDK_DIR=$PWD
 make all
 ```
 
+A symbolic link to the library will need to be created using the following commands.
+```
+ln -s PlxApi.a libPlxApi.a
+mv -n libPlxApi.a PlxApi/Library
+```
+
 We can now build the driver for the 9054 chip.
 ```
 cd Driver
