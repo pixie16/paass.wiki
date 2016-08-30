@@ -71,7 +71,7 @@ These are packages that are not explicitly necessary to build and run PAASS, but
 
 As for the required packages, these recommended packages can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
-yum install git ccmake root
+yum install git ccmake root root-physics root-multiproc
 ```
 If you opted for the mass install or decided to skip these recommended packages move ahead to the section about [package configuration](#package-configuration).
 
@@ -82,9 +82,9 @@ yum install ccmake
 ``` 
 
 ## Cern ROOT (root)
-This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it.
+This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it. At the time of writing the root package root-config utility lists the physics and multiproc libraries as required, but are not provided. The additional root-physics and root-multiproc packages must be installed.
 ```
-yum install root
+yum install root root-physics root-multiproc
 ``` 
 
 ## Environment Modules (environment-modules)
