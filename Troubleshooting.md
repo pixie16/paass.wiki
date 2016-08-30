@@ -18,5 +18,5 @@ Call Stack (most recent call first):
 The PLX library is has either not been built or the symbolic link to `PlxApi.a` has not been created.
 
 ### Solution
-Check if the symbolic link `/opt/plx/current` exists and points to the correct PLX API. For more information on installing the PLX API see our [PLX installaion information](Installation#PLX-SDK). If the PLX API has been installed and the symbolic link is valid, check that a symbolic link `/opt/plx/current/PlxApi/Library/libPlxApi.a` exists and points to `PlxApi.a`. For more information about this symbolic link refer to the [installation notes](Installation#plx-api-library-symbolic-link).
+Check if the symbolic link `/opt/plx/current` exists and points to the correct PLX API. For more information on installing the PLX API see our [PLX installaion information](Installation#plx-sdk). If the PLX API has been installed and the symbolic link is valid, check that a symbolic link `/opt/plx/current/PlxApi/Library/libPlxApi.a` exists and points to `PlxApi.a`. For more information about this symbolic link refer to the [symbolic link installation notes](Installation#plx-api-library-symbolic-link).
 
