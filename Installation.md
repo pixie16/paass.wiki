@@ -8,9 +8,9 @@ su
 # Initial DAQ Configuration
 ## Required Packages
 Some standard packages that are not installed by default but that are required include the following:
-* [gcc](gnu-compiler-collection-gcc)
-* [kernel-devel](kernel-development-package-kernel-devel)
-* [cmake](cmake-cmake)
+* [gcc](#gnu-compiler-collection-gcc)
+* [kernel-devel](#kernel-development-package-kernel-devel)
+* [cmake](#cmake-cmake)
 
 These can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
 ```
