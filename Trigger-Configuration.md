@@ -11,8 +11,8 @@ aforementioned document.
 
 #Logic Diagrams 
 ##Type A
-This type is an OR of beta detectors that are in coincidence with  a VANDLE 
+This type is an OR of beta detectors that are in coincidence with a VANDLE 
 module OR a single ended neutron detector (e.g. 6Li Glass). 
-![LogicTypeA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/TriggerTypeA.png)
+![LogicTypeA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigger-type-a.png)
 
 

@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:xhtml="http://www.w3.org/1999/xhtml"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="292.12756mm"
+   height="194.02667mm"
+   viewBox="0 0 1035.0977 687.49608"
+   id="svg2"
+   version="1.1"
+   inkscape:version="0.91 r13725"
+   sodipodi:docname="trigger-type-a.svg">
+  <defs
+     id="defs4">
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 14.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_z="50.000002 : 14.999999 : 1"
+       inkscape:persp3d-origin="25.000001 : 9.9999996 : 1"
+       id="perspective2714" />
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 0.49999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_z="1 : 0.49999999 : 1"
+       inkscape:persp3d-origin="0.50000002 : 0.33333332 : 1"
+       id="perspective2806" />
+    <inkscape:perspective
+       id="perspective2819"
+       inkscape:persp3d-origin="372.04725 : 350.78738 : 1"
+       inkscape:vp_z="744.09451 : 526.18108 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 526.18108 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective2777"
+       inkscape:persp3d-origin="75.000003 : 39.999999 : 1"
+       inkscape:vp_z="150.00001 : 59.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 59.999999 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective3275"
+       inkscape:persp3d-origin="50.000002 : 33.333332 : 1"
+       inkscape:vp_z="100 : 49.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 49.999999 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective5533"
+       inkscape:persp3d-origin="32.000001 : 21.333332 : 1"
+       inkscape:vp_z="64.000002 : 31.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 31.999999 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 14.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_z="50.000002 : 14.999999 : 1"
+       inkscape:persp3d-origin="25.000001 : 9.9999996 : 1"
+       id="perspective2714-5" />
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 0.49999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_z="1 : 0.49999999 : 1"
+       inkscape:persp3d-origin="0.50000002 : 0.33333332 : 1"
+       id="perspective2806-3" />
+    <inkscape:perspective
+       id="perspective2819-0"
+       inkscape:persp3d-origin="372.04725 : 350.78738 : 1"
+       inkscape:vp_z="744.09451 : 526.18108 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 526.18108 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective2777-7"
+       inkscape:persp3d-origin="75.000003 : 39.999999 : 1"
+       inkscape:vp_z="150.00001 : 59.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 59.999999 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective3275-0"
+       inkscape:persp3d-origin="50.000002 : 33.333332 : 1"
+       inkscape:vp_z="100 : 49.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 49.999999 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective5533-9"
+       inkscape:persp3d-origin="32.000001 : 21.333332 : 1"
+       inkscape:vp_z="64.000002 : 31.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 31.999999 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective2557"
+       inkscape:persp3d-origin="25.000001 : 16.666666 : 1"
+       inkscape:vp_z="50.000002 : 24.999999 : 1"
+       inkscape:vp_y="0 : 999.99996 : 0"
+       inkscape:vp_x="0 : 24.999999 : 1"
+       sodipodi:type="inkscape:persp3d" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.2800073"
+     inkscape:cx="394.98423"
+     inkscape:cy="373.43537"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:window-width="1920"
+     inkscape:window-height="1061"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(88.232883,132.07974)">
+    <g
+       transform="translate(-34.627415,460.92026)"
+       id="g12132">
+      <switch
+         id="switch12134">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="80"
+           y="12"
+           font-size="12px"
+           id="text12136">Single Channel Fast Trigger 0</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-34.627415,500.92026)"
+       id="g12138">
+      <switch
+         id="switch12140">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="80"
+           y="12"
+           font-size="12px"
+           id="text12142">Single Channel Fast Trigger 1</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-33.967259,540.92026)"
+       id="g12144">
+      <switch
+         id="switch12146">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="79"
+           y="12"
+           font-size="12px"
+           id="text12148">Single Channel Fast Trigger k</text>
+      </switch>
+    </g>
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="23.056179"
+       cy="525.42029"
+       pointer-events="none"
+       id="ellipse12150" />
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="23.056179"
+       cy="536.42029"
+       pointer-events="none"
+       id="ellipse12152" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 325.05618,478.42026 25,0 c 17.44,0.54 33.03,12.23 40,30 -6.97,17.77 -22.56,29.46 -40,30 l -25,0 c 10.72,-18.56 10.72,-41.44 0,-60 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12154" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,488.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12156" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,528.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12158" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 390.05618,508.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12160" />
+    <path
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,508.42026 5,0 q 5,0 11.43,0.07 l 6.43,0.07"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12162" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="m 310.05081,488.40754 -175.1456,-17.7558"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12164" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="M 310.02308,528.63994 134.93294,549.83302"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12166" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="m 137.24358,508.42026 172.8126,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12168" />
+    <g
+       transform="translate(416.55618,500.92026)"
+       id="g12170">
+      <switch
+         id="switch12172">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="66"
+           y="12"
+           font-size="12px"
+           id="text12174">Single_Channel_FT_OR</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(411.55618,290.92026)"
+       id="g12176">
+      <switch
+         id="switch12178">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="53"
+           y="12"
+           font-size="12px"
+           id="text12180">VANDLE_PWA_OR</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(411.55618,-9.07974)"
+       id="g12182">
+      <switch
+         id="switch12184">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="84"
+           y="12"
+           font-size="12px"
+           id="text12186">BETA_VALIDATION_TRIG_OR</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 680.05618,165.42026 30,0 c 16.57,0 30,13.43 30,30 0,16.57 -13.43,30 -30,30 l -30,0 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12188" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 660.05618,175.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12190" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 660.05618,215.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12192" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 740.05618,195.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12194" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="m 585.93363,5.77983 74.23516,169.74405"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12196" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 495.05618,378.42026 25,0 c 17.44,0.54 33.03,12.23 40,30 -6.97,17.77 -22.56,29.46 -40,30 l -25,0 c 10.72,-18.56 10.72,-41.44 0,-60 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12198" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 480.05618,388.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12200" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 480.05618,428.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12202" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 560.05618,408.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12204" />
+    <path
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 480.05618,312.42026 0,76"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12206" />
+    <path
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 660.05618,398.42026 0,-183"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12208" />
+    <g
+       transform="translate(581.55618,400.92026)"
+       id="g12210">
+      <switch
+         id="switch12212">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="72"
+           y="12"
+           font-size="12px"
+           id="text12214">VANDLE_PWA_SCFT_OR</text>
+      </switch>
+    </g>
+    <path
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 480.05618,499.42026 0,-71"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12216" />
+    <g
+       transform="translate(761.55618,187.92026)"
+       id="g12218">
+      <switch
+         id="switch12220">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="93"
+           y="12"
+           font-size="12px"
+           id="text12222">GLOBAL_VALIDATION_TRIGGER</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(111.55618,-109.07974)"
+       id="g12226">
+      <switch
+         id="switch12228">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="76"
+           y="13"
+           font-size="12px"
+           id="text12230">BETA_VALIDATION_TRIG0</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(111.55618,90.92026)"
+       id="g12232">
+      <switch
+         id="switch12234">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="76"
+           y="13"
+           font-size="12px"
+           id="text12236">BETA_VALIDATION_TRIGn</text>
+      </switch>
+    </g>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1.10000002;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="m 280.05618,-1.57974 80,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12238" />
+    <g
+       transform="translate(119.55618,-11.07974)"
+       id="g12240">
+      <switch
+         id="switch12242">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="76"
+           y="13"
+           font-size="12px"
+           id="text12244">BETA_VALIDATION_TRIG1</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,-131.57974 30,0 c 16.57,0 30,13.43 30,30 0,16.57 -13.43,30 -30,30 l -30,0 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12246" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 10.056179,-121.57974 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12248" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 10.056179,-81.57974 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12250" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 90.056179,-101.57974 20.000001,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12252" />
+    <g
+       transform="translate(-41.443821,-128.07974)"
+       id="g12256">
+      <switch
+         id="switch12258">
+
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="22"
+           y="13"
+           font-size="12px"
+           id="text12260">Beta L0</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-40.61179,-88.07974)"
+       id="g12264">
+      <switch
+         id="switch12266">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="22"
+           y="12"
+           font-size="12px"
+           id="text12268">Beta R0</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,-31.57974 30,0 c 16.57,0 30,13.43 30,30 0,16.57 -13.43,30 -30,30 l -30,0 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12270" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 10.056179,-21.57974 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12272" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 10.056179,18.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12274" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 90.056179,-1.57974 20.000001,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12276" />
+    <g
+       transform="translate(-40.61179,11.92026)"
+       id="g12288">
+      <switch
+         id="switch12290">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="22"
+           y="12"
+           font-size="12px"
+           id="text12292">Beta R1</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,68.42026 30,0 c 16.57,0 30,13.43 30,30 0,16.57 -13.43,30 -30,30 l -30,0 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12294" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 10.056179,78.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12296" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 10.056179,118.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12298" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 90.056179,98.42026 20.000001,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12300" />
+    <g
+       transform="translate(-40.623508,111.92026)"
+       id="g12312">
+      <switch
+         id="switch12314">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="22"
+           y="12"
+           font-size="12px"
+           id="text12316">Beta Rn</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 325.05618,-31.57974 25,0 c 17.44,0.54 33.03,12.23 40,30 -6.97,17.77 -22.56,29.46 -40,30 l -25,0 c 10.72,-18.56 10.72,-41.44 0,-60 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12318" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,-21.57974 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12320" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,18.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12322" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 390.05618,-1.57974 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12324" />
+    <path
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,-1.57974 5,0 q 5,0 11.5,0 l 6.5,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12326" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="m 264.32185,-92.533907 45.81299,71.062727"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12328" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="M 310.12587,18.32672 265.17642,96.12424"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12330" />
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="-16.943821"
+       cy="43.420261"
+       pointer-events="none"
+       id="ellipse12332" />
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="-16.943821"
+       cy="54.420261"
+       pointer-events="none"
+       id="ellipse12334" />
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="-16.943821"
+       cy="64.420258"
+       pointer-events="none"
+       id="ellipse12336" />
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="-16.943821"
+       cy="33.420261"
+       pointer-events="none"
+       id="ellipse12338" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="m 221.5101,202.9251 88.56074,75.5216"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12340" />
+    <g
+       transform="translate(131.55618,190.92026)"
+       id="g12342">
+      <switch
+         id="switch12344">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="44"
+           y="12"
+           font-size="12px"
+           id="text12346">VANDLE_PWA0</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(131.55618,390.92026)"
+       id="g12348">
+      <switch
+         id="switch12350">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="44"
+           y="12"
+           font-size="12px"
+           id="text12352">VANDLE_PWAn</text>
+      </switch>
+    </g>
+    <path
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 230.05618,298.42026 80,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12354" />
+    <g
+       transform="translate(131.55618,290.92026)"
+       id="g12356">
+      <switch
+         id="switch12358">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="44"
+           y="12"
+           font-size="12px"
+           id="text12360">VANDLE_PWA1</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 50.056179,368.42026 30,0 c 16.57,0 30.000001,13.43 30.000001,30 0,16.57 -13.430001,30 -30.000001,30 l -30,0 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12362" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,378.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12364" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,418.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12366" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 110.05618,398.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12368" />
+    <g
+       transform="translate(-40.152805,371.92026)"
+       id="g12372">
+      <switch
+         id="switch12374">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="32"
+           y="12"
+           font-size="12px"
+           id="text12376">VANDLE Ln</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-40.320774,411.92026)"
+       id="g12380">
+      <switch
+         id="switch12382">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="33"
+           y="12"
+           font-size="12px"
+           id="text12384">VANDLE Rn</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 50.056179,268.42026 30,0 c 16.57,0 30.000001,13.43 30.000001,30 0,16.57 -13.430001,30 -30.000001,30 l -30,0 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12386" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,278.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12388" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,318.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12390" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 110.05618,298.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12392" />
+    <g
+       transform="translate(-40.141087,271.92026)"
+       id="g12396">
+      <switch
+         id="switch12398">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="32"
+           y="12"
+           font-size="12px"
+           id="text12400">VANDLE L1</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 50.056179,168.42026 30,0 c 16.57,0 30.000001,13.43 30.000001,30 0,16.57 -13.430001,30 -30.000001,30 l -30,0 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12402" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,178.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12404" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 30.056179,218.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12406" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 110.05618,198.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12408" />
+    <g
+       transform="translate(-40.309055,211.92026)"
+       id="g12420">
+      <switch
+         id="switch12422">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="33"
+           y="12"
+           font-size="12px"
+           id="text12424">VANDLE R0</text>
+      </switch>
+    </g>
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 325.05618,268.42026 25,0 c 17.44,0.54 33.03,12.23 40,30 -6.97,17.77 -22.56,29.46 -40,30 l -25,0 c 10.72,-18.56 10.72,-41.44 0,-60 z"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12426" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,278.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12428" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,318.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12430" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 390.05618,298.42026 20,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12432" />
+    <path
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
+       inkscape:connector-curvature="0"
+       d="m 310.05618,298.42026 5,0 q 5,0 11.5,0 l 6.5,0"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12434" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
+       inkscape:connector-curvature="0"
+       d="m 221.29742,395.46664 88.76737,-77.06155"
+       stroke-miterlimit="10"
+       pointer-events="none"
+       id="path12436" />
+    <g
+       transform="translate(-40.309055,311.92026)"
+       id="g12438">
+      <switch
+         id="switch12440">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="33"
+           y="12"
+           font-size="12px"
+           id="text12442">VANDLE R1</text>
+      </switch>
+    </g>
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="-9.943821"
+       cy="343.42026"
+       pointer-events="none"
+       id="ellipse12446" />
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="-9.943821"
+       cy="354.42026"
+       pointer-events="none"
+       id="ellipse12448" />
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="-9.943821"
+       cy="364.42026"
+       pointer-events="none"
+       id="ellipse12450" />
+    <circle
+       style="fill:#000000;stroke:#000000"
+       r="2.5"
+       cx="-9.943821"
+       cy="333.42026"
+       pointer-events="none"
+       id="ellipse12452" />
+    <g
+       id="g12620"
+       transform="translate(-41.45554,69.92026)">
+      <switch
+         id="switch12622">
+        <text
+           id="text12624"
+           font-size="12px"
+           y="12"
+           x="22"
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">Beta Ln</text>
+      </switch>
+    </g>
+    <g
+       id="g12626"
+       transform="translate(-40.61179,-30.07974)">
+      <switch
+         id="switch12628">
+        <text
+           id="text12630"
+           font-size="12px"
+           y="12"
+           x="22"
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">Beta R1</text>
+      </switch>
+    </g>
+  </g>
+</svg>
