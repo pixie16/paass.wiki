@@ -1,3 +1,12 @@
-dzfgsdfgsdf
+#Introduction
+This page will outline information that is obtained with the 
+`VANDLE_Pixie16_System_SetupGuide_1.3.pdf`. This document was produced at 
+XIA, LLC. by Hui Tan. All of the figures on this page come from the 
+aforementioned document. 
 
-![Logic Schematic for VANDLE firmware released on 02/02/2016](https://github.com/pixie16/paass/wiki/pics/trigcfg/logic.png)
+
+#Logic Diagram
+![Logic Schematic for VANDLE firmware released on 02/02/2016](https://github
+.com/pixie16/paass/wiki/pics/vandle-setup/1.3/logic.png)
+
+
