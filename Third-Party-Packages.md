@@ -82,14 +82,30 @@ yum install ccmake
 ``` 
 
 ## Cern ROOT (root)
-This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it. At the time of writing, and package root-6.06.06-4.el7, the root package has been found to be unreliable and we do not recommend using it. 
+This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it. At the time of writing, and package root-6.06.06-4.el7, the root package has been found to be unreliable and we do not recommend using it. In addition, the precompiled binaries for CentOS 7 gcc v4.8 also appeared to have some issues.
 
-One observed issue is that the root package root-config utility lists the physics and multiproc libraries as required, but some of these libraries are not provided. The additional root-physics and root-multiproc packages must be installed. In addition, there have been observation of incorrect setting of the environment. **Note** The following may install root from the package manager, but is not recommended.
+
+
+### ROOT Provided
+#### Source Distribution
+The preferred installation procedure requires downloading the ROOT source code and constructing manually. Visit the ROOT [download page](https://root.cern.ch/downloading-root) and pick the production version and download the source distribution. We suggest extracting the gzipped tar ball in /root/root/
 ```
-yum install root root-physics root-multiproc
-``` 
+mkdir /root/root
+cd /root/root
+tar xzf root_v...source.tar.gz
+cd root-...
+```
+We then need to download the required [prerequisites](https://root.cern.ch/build-prerequisites). As of this writing the following packages were required on a CentOS 7 machine to build ROOT v6.06.06.
+```
+yum isntall libX11-devel libXpm-devel libXft-devel libXext-devel
+```
+We then can configure and compile the binaries with the following commands.
+```
+./configure --prefix=/opt/root/root_v...
+```
 
-The ROOT package provides precompiled binaries. Choose the binary that matches your OS and gcc version. TO determine the gcc version use the following command.
+#### Precompiled Binaries
+The ROOT package provides precompiled binaries. Choose the binary that matches your OS and gcc version. To determine the gcc version use the following command.
 ```
 gcc --version
 ```
@@ -100,6 +116,8 @@ cd /opt/root
 tar xzf root_v...tar.gz
 mv root root_v...
 ```
+
+#### Sourcing ROOT
 To add ROOT to the environment you must source the root configuration file `thisroot.sh`.
 ```
 source /opt/root/root_v.../bin/thisroot.sh
@@ -111,7 +129,7 @@ cd ${MODULESHOME}/modulefiles/root
 ```
 Using any text editor create a file called `root-module` with the following content.
 ```
-%Module1.0
+#%Module1.0
 ##
 ## modules root/VERSION
 ##
@@ -137,14 +155,13 @@ We can then use the following commands to swap `VERSION` for the current version
 sed -i -e 's/VERSION/6.06.06/g' root-module
 mv root-module 6.06.06
 ```
+### Package Manager
+One observed issue is that the root package root-config utility lists the physics and multiproc libraries as required, but some of these libraries are not provided. The additional root-physics and root-multiproc packages must be installed. In addition, there have been observation of incorrect setting of the environment. **Note** The following may install root from the package manager, but is not recommended.
+```
+yum install root root-physics root-multiproc
+``` 
 
 
-The preferred installation procedure requires downloading the ROOT source code and constructing manually. Visit the ROOT [download page](https://root.cern.ch/downloading-root) and pick the production version and download the source distribution. We suggest extracting the gzipped tar ball in /root/root/
-```
-mkdir /root/root
-cd /root/root
-tar xzf 
-```
 
 ## Environment Modules (environment-modules)
 This package provides a modular way to load various packages into and out of the current working environment. This is not a necessary package, but it does provide a simple way to load paass into the environment and switch with other development versions.
