@@ -27,4 +27,6 @@ This is a channel parameter and sets the flattop or gap of the trapezoidal filte
 This parameter is the most critical for the energy computation. It compensates for the previous decaying pulse. It should be set roughly to the decay constant of the attached sginals.
 # Triggering
 ## CHANNEL_CSRA
+## TrigConfig#
+[TrigConfig Calculator](https://docs.google.com/spreadsheets/d/1rPuIo_CcfvD1I82NLoBM1_nSO9GL91o7DXInRkPl4po/edit?usp=sharing)
 # Timing
