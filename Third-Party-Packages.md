@@ -109,9 +109,35 @@ If making use of [environment modules](#environment-modules-environment-modules)
 mkdir ${MODULESHOME}/modulefiles/root
 cd ${MODULESHOME}/modulefiles/root
 ```
-Using any text editor create a file with the name of the current ROOT version `v...` with the following content.
+Using any text editor create a file called `root-module` with the following content.
 ```
+%Module1.0
+##
+## modules root/VERSION
+##
+## modulefiles/root/VERSION
+##
+proc ModulesHelp {} {
+   global version modroot
+
+   puts stderr "root/VERSION - set the environment for ROOT VERSION"
+}
+module-whatis "Sets up the environment for ROOT VERSION"
+
+set topdir  /opt/root/root_vVERSION
+set version VERSION
+
+prepend-path PATH       $topdir/bin
+prepend-path LD_LIBRARY_PATH  $topdir/lib
+prepend-path MANPATH       $topdir/man
 ```
+
+We can then use the following commands to swap `VERSION` for the current version number and then rename the module to the current version number. The following are examples where the version number is 6.06.06
+```
+sed -i -e 's/VERSION/6.06.06/g' root-module
+mv root-module 6.06.06
+```
+
 
 The preferred installation procedure requires downloading the ROOT source code and constructing manually. Visit the ROOT [download page](https://root.cern.ch/downloading-root) and pick the production version and download the source distribution. We suggest extracting the gzipped tar ball in /root/root/
 ```
