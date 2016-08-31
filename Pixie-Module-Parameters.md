@@ -1,0 +1,30 @@
+This page discusses some of the essential Pixie Parameters as outlined below.
+* [Filters](#filters)
+ * [Trigger Filter](#trigger-filter)
+  * TRIGGER_THRESHOLD
+  * TRIGGER_RISETIME
+  * TRIGGER_FLATTOP
+ * Energy Filter
+  * ENERGY_RISETIME
+  * ENERGY_FLATTOP
+  * TAU
+* Triggering
+* Timing
+
+
+# Filters
+## Trigger Filter
+### TRIGGER_THRESHOLD
+### TRIGGER_RISETIME
+### TRIGGER_FLATTOP
+## Energy Filter
+This is a trapezoidal filter that is designed to extract the energy of a pulse after the system had been triggered. This filter is run nearly independently on every channel. The following settings are all channel parameters.
+### ENERGY_RISETIME
+This is a channel parameter and sets the risetime of the trapazoidal filter. This value has a strong impact on the energy resolution. By increasing its value the resolution drops until reaching a point where further increase will cause increased noise to be incorporated into the filter. Remember that the filter length is 2 x Risetime + Flattop and that the dead time will increase as filter parameter lengths are increased.
+### ENERGY_FLATTOP
+This is a channel parameter and sets the flattop or gap of the trapezoidal filter. Its value should be roughly the same as the pulse rise time.
+### TAU
+This parameter is the most critical for the energy computation. It compensates for the previous decaying pulse. It should be set roughly to the decay constant of the attached sginals.
+# Triggering
+## CHANNEL_CSRA
+# Timing
