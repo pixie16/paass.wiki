@@ -88,20 +88,24 @@ This package provides many physics libraries that are useful for data analysis. 
 
 ### ROOT Provided
 #### Source Distribution
-The preferred installation procedure requires downloading the ROOT source code and constructing manually. Visit the ROOT [download page](https://root.cern.ch/downloading-root) and pick the production version and download the source distribution. We suggest extracting the gzipped tar ball in /root/root/
+The preferred installation procedure requires downloading the ROOT source code and constructing manually. Visit the ROOT [download page](https://root.cern.ch/downloading-root) and pick the production version and download the source distribution. First, we will export an environment variable with the current ROOT version number. In this example the version is 6.06.06.
+```
+export ROOT_VERSION=6.06.06
+```
+We can then extract the source code. We suggest extracting the gzipped tar ball in `/root/root/`.
 ```
 mkdir /root/root
 cd /root/root
 tar xzf root_v...source.tar.gz
-cd root-...
+cd root-${ROOT_VERSION}
 ```
 We then need to download the required [prerequisites](https://root.cern.ch/build-prerequisites). As of this writing the following packages were required on a CentOS 7 machine to build ROOT v6.06.06.
 ```
-yum isntall libX11-devel libXpm-devel libXft-devel libXext-devel
+yum install libX11-devel libXpm-devel libXft-devel libXext-devel
 ```
 We then can configure and compile the binaries with the following commands.
 ```
-./configure --prefix=/opt/root/root_v...
+./configure --prefix=/opt/root/root_v${ROOT_VERSION}
 ```
 
 #### Precompiled Binaries
@@ -109,18 +113,23 @@ The ROOT package provides precompiled binaries. Choose the binary that matches y
 ```
 gcc --version
 ```
+
+First, we will export an environment variable with the current ROOT version number. In this example the version is 6.06.06.
+```
+export ROOT_VERSION=6.06.06
+```
 Once the correct package is downloaded we suggest to install it at `/opt/root`.
 ```
 mkdir /opt/root
 cd /opt/root
 tar xzf root_v...tar.gz
-mv root root_v...
+mv root root_v${ROOT_VERSION}
 ```
 
 #### Sourcing ROOT
 To add ROOT to the environment you must source the root configuration file `thisroot.sh`.
 ```
-source /opt/root/root_v.../bin/thisroot.sh
+source /opt/root/root_v${ROOT_VERSION}/bin/thisroot.sh
 ```
 If making use of [environment modules](#environment-modules-environment-modules) the following instructions will produce and install a module.
 ```
@@ -150,11 +159,12 @@ prepend-path LD_LIBRARY_PATH  $topdir/lib
 prepend-path MANPATH       $topdir/man
 ```
 
-We can then use the following commands to swap `VERSION` for the current version number and then rename the module to the current version number. The following are examples where the version number is 6.06.06
+We can then use the following commands to swap `VERSION` for the current version number and then rename the module to the current version number.
 ```
-sed -i -e 's/VERSION/6.06.06/g' root-module
-mv root-module 6.06.06
+sed -i -e 's/VERSION/${ROOT_VERSION}/g' root-module
+mv root-module ${ROOT_VERSION}
 ```
+
 ### Package Manager
 One observed issue is that the root package root-config utility lists the physics and multiproc libraries as required, but some of these libraries are not provided. The additional root-physics and root-multiproc packages must be installed. In addition, there have been observation of incorrect setting of the environment. **Note** The following may install root from the package manager, but is not recommended.
 ```
