@@ -69,11 +69,11 @@ These are packages that are not explicitly necessary to build and run PAASS, but
 * [root](#cern-root-root)
 * [environment-modules](#environment-modules-environment-modules)
 
-As for the required packages, these recommended packages can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
+As for the required packages, these recommended packages can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install most of the recommended packages (except for ROOT) at once with the following command. 
 ```
-yum install git ccmake root root-physics root-multiproc environment-modules
+yum install git ccmake environment-modules
 ```
-If you opted for the mass install or decided to skip these recommended packages move ahead to the section about [package configuration](#package-configuration).
+**Note** [ROOT](#cern-root-root) requires a separate installation as at the time the current packages are unreliable (root-6.06.06-4.el7). If you opted for the mass install or decided to skip these recommended packages move ahead to the section about [package configuration](#package-configuration).
 
 ## CMake curses interface (ccmake)
 The CMake curses interface is a GUI which simplifies the use of [cmake](#cmake-cmake) by indicating chosen options and giving descriptions. 
@@ -82,10 +82,43 @@ yum install ccmake
 ``` 
 
 ## Cern ROOT (root)
-This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it. At the time of writing the root package root-config utility lists the physics and multiproc libraries as required, but are not provided. The additional root-physics and root-multiproc packages must be installed.
+This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it. At the time of writing, and package root-6.06.06-4.el7, the root package has been found to be unreliable and we do not recommend using it. 
+
+One observed issue is that the root package root-config utility lists the physics and multiproc libraries as required, but some of these libraries are not provided. The additional root-physics and root-multiproc packages must be installed. In addition, there have been observation of incorrect setting of the environment. **Note** The following may install root from the package manager, but is not recommended.
 ```
 yum install root root-physics root-multiproc
 ``` 
+
+The ROOT package provides precompiled binaries. Choose the binary that matches your OS and gcc version. TO determine the gcc version use the following command.
+```
+gcc --version
+```
+Once the correct package is downloaded we suggest to install it at `/opt/root`.
+```
+mkdir /opt/root
+cd /opt/root
+tar xzf root_v...tar.gz
+mv root root_v...
+```
+To add ROOT to the environment you must source the root configuration file `thisroot.sh`.
+```
+source /opt/root/root_v.../bin/thisroot.sh
+```
+If making use of [environment modules](#environment-modules-environment-modules) the following instructions will produce and install a module.
+```
+mkdir ${MODULESHOME}/modulefiles/root
+cd ${MODULESHOME}/modulefiles/root
+```
+Using any text editor create a file with the name of the current ROOT version `v...` with the following content.
+```
+```
+
+The preferred installation procedure requires downloading the ROOT source code and constructing manually. Visit the ROOT [download page](https://root.cern.ch/downloading-root) and pick the production version and download the source distribution. We suggest extracting the gzipped tar ball in /root/root/
+```
+mkdir /root/root
+cd /root/root
+tar xzf 
+```
 
 ## Environment Modules (environment-modules)
 This package provides a modular way to load various packages into and out of the current working environment. This is not a necessary package, but it does provide a simple way to load paass into the environment and switch with other development versions.
