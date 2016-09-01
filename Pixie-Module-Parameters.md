@@ -13,10 +13,15 @@ This page discusses some of the essential Pixie Parameters as outlined below.
 
 
 # Filters
+This section describes the trigger (fast) and energy (slow) trapezoidal filters that do the inital processing of signals.
 ## Trigger Filter
+This trapezoidal filter is designed to trigger the system to perform further signal processing and possibly lead to data recording based on the triggering settings.
 ### TRIGGER_THRESHOLD
+This is a channel parameter which sets the threshold above which the trigger filter must exceed to continue processing. Typically this is set as low as possible without triggering on noise.
 ### TRIGGER_RISETIME
+This is a channel parameter which sets the risetime of trapezoidal filter. Increasing this value will average mor samples together.
 ### TRIGGER_FLATTOP
+
 ## Energy Filter
 This is a trapezoidal filter that is designed to extract the energy of a pulse after the system had been triggered. This filter is run nearly independently on every channel. The following settings are all channel parameters.
 ### ENERGY_RISETIME
