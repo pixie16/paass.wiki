@@ -2,7 +2,6 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   xmlns:xhtml="http://www.w3.org/1999/xhtml"
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -118,9 +117,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.2800073"
-     inkscape:cx="394.98423"
-     inkscape:cy="373.43537"
+     inkscape:zoom="1.4068242"
+     inkscape:cx="541.07715"
+     inkscape:cy="343.74804"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -129,7 +128,7 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:window-width="1920"
-     inkscape:window-height="1061"
+     inkscape:window-height="1181"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1" />
@@ -141,7 +140,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -204,7 +203,7 @@
        pointer-events="none"
        id="ellipse12152" />
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 325.05618,478.42026 25,0 c 17.44,0.54 33.03,12.23 40,30 -6.97,17.77 -22.56,29.46 -40,30 l -25,0 c 10.72,-18.56 10.72,-41.44 0,-60 z"
        stroke-miterlimit="10"
@@ -299,7 +298,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 680.05618,165.42026 30,0 c 16.57,0 30,13.43 30,30 0,16.57 -13.43,30 -30,30 l -30,0 z"
        stroke-miterlimit="10"
@@ -334,7 +333,7 @@
        pointer-events="none"
        id="path12196" />
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 495.05618,378.42026 25,0 c 17.44,0.54 33.03,12.23 40,30 -6.97,17.77 -22.56,29.46 -40,30 l -25,0 c 10.72,-18.56 10.72,-41.44 0,-60 z"
        stroke-miterlimit="10"
@@ -435,9 +434,9 @@
       </switch>
     </g>
     <path
-       style="fill:none;stroke:#000000;stroke-width:1.10000002;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-miterlimit:10;stroke-dasharray:none"
        inkscape:connector-curvature="0"
-       d="m 280.05618,-1.57974 80,0"
+       d="m 280.05618,-1.57974 52.79312,0"
        stroke-miterlimit="10"
        pointer-events="none"
        id="path12238" />
@@ -455,7 +454,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 30.056179,-131.57974 30,0 c 16.57,0 30,13.43 30,30 0,16.57 -13.43,30 -30,30 l -30,0 z"
        stroke-miterlimit="10"
@@ -487,7 +486,6 @@
        id="g12256">
       <switch
          id="switch12258">
-
         <text
            style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
            x="22"
@@ -510,7 +508,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 30.056179,-31.57974 30,0 c 16.57,0 30,13.43 30,30 0,16.57 -13.43,30 -30,30 l -30,0 z"
        stroke-miterlimit="10"
@@ -551,7 +549,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 30.056179,68.42026 30,0 c 16.57,0 30,13.43 30,30 0,16.57 -13.43,30 -30,30 l -30,0 z"
        stroke-miterlimit="10"
@@ -592,7 +590,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 325.05618,-31.57974 25,0 c 17.44,0.54 33.03,12.23 40,30 -6.97,17.77 -22.56,29.46 -40,30 l -25,0 c 10.72,-18.56 10.72,-41.44 0,-60 z"
        stroke-miterlimit="10"
@@ -722,7 +720,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 50.056179,368.42026 30,0 c 16.57,0 30.000001,13.43 30.000001,30 0,16.57 -13.430001,30 -30.000001,30 l -30,0 z"
        stroke-miterlimit="10"
@@ -776,7 +774,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 50.056179,268.42026 30,0 c 16.57,0 30.000001,13.43 30.000001,30 0,16.57 -13.430001,30 -30.000001,30 l -30,0 z"
        stroke-miterlimit="10"
@@ -817,7 +815,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 50.056179,168.42026 30,0 c 16.57,0 30.000001,13.43 30.000001,30 0,16.57 -13.430001,30 -30.000001,30 l -30,0 z"
        stroke-miterlimit="10"
@@ -858,7 +856,7 @@
       </switch>
     </g>
     <path
-       style="fill:#ffffff;stroke:#000000;stroke-miterlimit:10"
+       style="fill:none;stroke:#000000;stroke-miterlimit:10"
        inkscape:connector-curvature="0"
        d="m 325.05618,268.42026 25,0 c 17.44,0.54 33.03,12.23 40,30 -6.97,17.77 -22.56,29.46 -40,30 l -25,0 c 10.72,-18.56 10.72,-41.44 0,-60 z"
        stroke-miterlimit="10"
@@ -964,6 +962,19 @@
            y="12"
            x="22"
            style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">Beta R1</text>
+      </switch>
+    </g>
+    <g
+       id="g4291"
+       transform="translate(-40.309055,171.92026)">
+      <switch
+         id="switch4293">
+        <text
+           id="text4295"
+           font-size="12px"
+           y="12"
+           x="33"
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">VANDLE L0</text>
       </switch>
     </g>
   </g>
