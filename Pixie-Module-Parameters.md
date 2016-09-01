@@ -1,13 +1,7 @@
 This page discusses some of the essential Pixie Parameters as outlined below.
 * [Filters](#filters)
  * [Trigger Filter](#trigger-filter)
-  * TRIGGER_THRESHOLD
-  * TRIGGER_RISETIME
-  * TRIGGER_FLATTOP
  * Energy Filter
-  * ENERGY_RISETIME
-  * ENERGY_FLATTOP
-  * TAU
 * Triggering
 * Timing
 
