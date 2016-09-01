@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="253.84108mm"
+   height="138.93999mm"
+   viewBox="0 0 899.43693 492.30704"
+   id="svg2"
+   version="1.1"
+   inkscape:version="0.91 r13725"
+   sodipodi:docname="trigger-type-b.svg"
+   inkscape:export-filename="/home/vincent/programs/sources/utk/paass.wiki/pics/vandle-setup/1.3/trigger-type-b.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.91588441"
+     inkscape:cx="477.76039"
+     inkscape:cy="212.61806"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:window-width="1920"
+     inkscape:window-height="1061"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:snap-bbox="true"
+     inkscape:bbox-paths="true"
+     inkscape:bbox-nodes="true"
+     inkscape:snap-bbox-edge-midpoints="true"
+     inkscape:snap-bbox-midpoints="true"
+     inkscape:object-paths="true"
+     inkscape:snap-intersection-paths="true"
+     inkscape:object-nodes="true"
+     inkscape:snap-smooth-nodes="true"
+     inkscape:snap-object-midpoints="true"
+     inkscape:snap-center="true"
+     showguides="false"
+     inkscape:guide-bbox="true"
+     inkscape:snap-nodes="true"
+     inkscape:snap-midpoints="true"
+     inkscape:snap-global="true">
+    <sodipodi:guide
+       position="96.474365,150.22948"
+       orientation="0,1"
+       id="guide4698" />
+    <sodipodi:guide
+       position="96.474365,192.41698"
+       orientation="0,1"
+       id="guide4700" />
+    <sodipodi:guide
+       position="96.474365,122.41698"
+       orientation="0,1"
+       id="guide4702" />
+    <sodipodi:guide
+       position="148.35946,262.33376"
+       orientation="0,1"
+       id="guide4704" />
+    <sodipodi:guide
+       position="143.85561,290.31218"
+       orientation="0,1"
+       id="guide4706" />
+    <sodipodi:guide
+       position="151.36202,276.52769"
+       orientation="0,1"
+       id="guide4708" />
+    <sodipodi:guide
+       position="159.38359,206.32323"
+       orientation="0,1"
+       id="guide4710" />
+    <sodipodi:guide
+       position="165.55595,136.36262"
+       orientation="0,1"
+       id="guide4712" />
+    <sodipodi:guide
+       position="96.474365,220.22948"
+       orientation="0,1"
+       id="guide4714" />
+    <sodipodi:guide
+       position="186.24986,59.571576"
+       orientation="0,1"
+       id="guide4808" />
+    <sodipodi:guide
+       position="185.2591,39.152835"
+       orientation="0,1"
+       id="guide4810" />
+    <sodipodi:guide
+       position="185.5583,5.8066445"
+       orientation="0,1"
+       id="guide4812" />
+    <sodipodi:guide
+       position="347.06257,33.284025"
+       orientation="0,1"
+       id="guide4818" />
+    <sodipodi:guide
+       position="296.98631,276.52769"
+       orientation="1,0"
+       id="guide4836" />
+    <sodipodi:guide
+       position="540.31204,150.26893"
+       orientation="1,0"
+       id="guide4866" />
+    <sodipodi:guide
+       position="389.22192,407.72722"
+       orientation="0,1"
+       id="guide4882" />
+  </sodipodi:namedview>
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(43.745949,123.98594)">
+    <g
+       transform="translate(-37.197121,300.06009)"
+       id="g12132">
+      <switch
+         id="switch12134">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="80"
+           y="12"
+           font-size="12px"
+           id="text12136">Single Channel Fast Trigger 0</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-37.197121,320.47883)"
+       id="g12138">
+      <switch
+         id="switch12140">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="80"
+           y="12"
+           font-size="12px"
+           id="text12142">Single Channel Fast Trigger 1</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-36.536965,353.82502)"
+       id="g12144">
+      <switch
+         id="switch12146">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="79"
+           y="12"
+           font-size="12px"
+           id="text12148">Single Channel Fast Trigger k</text>
+      </switch>
+    </g>
+    <g
+       id="g4814"
+       transform="translate(21.769249,-4.9251638)">
+      <circle
+         id="ellipse12150"
+         pointer-events="none"
+         cy="345.26654"
+         cx="20.872498"
+         r="2.5"
+         style="fill:#000000;stroke:#000000" />
+      <circle
+         id="ellipse12152"
+         pointer-events="none"
+         cy="356.26654"
+         cx="20.872498"
+         r="2.5"
+         style="fill:#000000;stroke:#000000" />
+    </g>
+    <g
+       transform="translate(309.94704,326.28547)"
+       id="g12170">
+      <switch
+         id="switch12172">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="66"
+           y="12"
+           font-size="12px"
+           id="text12174">Single_Channel_FT_OR</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(421.22585,153.03597)"
+       id="g12176">
+      <switch
+         id="switch12178">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="53"
+           y="12"
+           font-size="12px"
+           id="text12180">VANDLE_PWA_OR</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(657.39277,-1.6563249)"
+       id="g12182">
+      <switch
+         id="switch12184">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="-256.8175"
+           y="-34.790798"
+           font-size="12px"
+           id="text12186">BETA_VALID_AND</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(625.92914,222.99657)"
+       id="g12210">
+      <switch
+         id="switch12212">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="72"
+           y="12"
+           font-size="12px"
+           id="text12214">VANDLE_PWA_SCFT_OR</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(161.96966,82.83151)"
+       id="g12342">
+      <switch
+         id="switch12344">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="44"
+           y="12"
+           font-size="12px"
+           id="text12346">VANDLE_PWA0</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(161.95794,222.91748)"
+       id="g12348">
+      <switch
+         id="switch12350">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="44"
+           y="12"
+           font-size="12px"
+           id="text12352">VANDLE_PWAn</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(161.96966,152.95687)"
+       id="g12356">
+      <switch
+         id="switch12358">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="44"
+           y="12"
+           font-size="12px"
+           id="text12360">VANDLE_PWA1</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-40.305432,210.41155)"
+       id="g12372">
+      <switch
+         id="switch12374">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="32"
+           y="12"
+           font-size="12px"
+           id="text12376">VANDLE Ln</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-40.473401,238.11701)"
+       id="g12380">
+      <switch
+         id="switch12382">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="33"
+           y="12"
+           font-size="12px"
+           id="text12384">VANDLE Rn</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-40.293714,140.46566)"
+       id="g12396">
+      <switch
+         id="switch12398">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="32"
+           y="12"
+           font-size="12px"
+           id="text12400">VANDLE L1</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-40.461682,98.355518)"
+       id="g12420">
+      <switch
+         id="switch12422">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="33"
+           y="12"
+           font-size="12px"
+           id="text12424">VANDLE R0</text>
+      </switch>
+    </g>
+    <g
+       transform="translate(-40.461682,168.27816)"
+       id="g12438">
+      <switch
+         id="switch12440">
+        <text
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+           x="33"
+           y="12"
+           font-size="12px"
+           id="text12442">VANDLE R1</text>
+      </switch>
+    </g>
+    <g
+       id="layer1-2"
+       inkscape:label="Layer 1"
+       transform="matrix(1.390625,0,0,1.390625,23.775291,57.232261)">
+      <path
+         sodipodi:nodetypes="cc"
+         id="path3059"
+         d="m 70,25 c 20,0 25,0 25,0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path3061"
+         d="M 31,15 5,15"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path3944"
+         d="M 32,35 5,35"
+         style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         sodipodi:nodetypes="ccccccsccccsssssccc"
+         id="path2884"
+         d="M 30,5 30,6.4285714 30,43.571429 30,45 l 1.428571,0 19.047619,0 c 11.267908,0 20,-9.000045 20,-20 0,-10.999955 -8.732091,-19.9999998 -20,-20 0,0 0,0 -19.047619,0 L 30,5 Z m 2.857143,2.8571429 c 7.977121,0 13.061225,0 15.238095,0 1.190476,0 1.785714,0 2.083333,0 0.14881,0 0.230656,0 0.267858,0 0.0186,0 0.02511,0 0.02976,0 C 60.236853,7.857143 67.142857,15.497098 67.142857,25 67.142857,34.502902 59.760662,42.142857 50,42.142857 l -17.142857,0 0,-34.2857141 z"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:'Bitstream Vera Sans';-inkscape-font-specification:'Bitstream Vera Sans';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;display:inline;overflow:visible;visibility:visible;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3;marker:none;enable-background:accumulate"
+         inkscape:connector-curvature="0" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:28.25px;line-height:125%;font-family:'Bitstream Vera Serif';-inkscape-font-specification:'Bitstream Vera Serif';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:0px;word-spacing:0px;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;baseline-shift:baseline;text-anchor:start;white-space:normal;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+       x="113.27168"
+       y="99.13591"
+       id="text4476"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4478"
+         x="113.27168"
+         y="99.13591" /></text>
+    <g
+       id="g4606">
+      <g
+         id="g4486">
+        <g
+           transform="translate(-41.443821,-128.07969)"
+           id="g12256">
+          <switch
+             id="switch12258">
+            <text
+               style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+               x="22"
+               y="13"
+               font-size="12px"
+               id="text12260">Beta 0</text>
+          </switch>
+        </g>
+        <g
+           transform="translate(-41.443821,-104.93253)"
+           id="g12264">
+          <switch
+             id="switch12266">
+            <text
+               style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+               x="22"
+               y="12"
+               font-size="12px"
+               id="text12268">Beta 1</text>
+          </switch>
+        </g>
+        <g
+           transform="translate(-41.45554,-66.785256)"
+           id="g12312">
+          <switch
+             id="switch12314">
+            <text
+               style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000"
+               x="22"
+               y="12"
+               font-size="12px"
+               id="text12316">Beta n</text>
+          </switch>
+        </g>
+        <g
+           id="g4480"
+           transform="matrix(1.0590184,0,0,1.0590184,-73.446184,-122.04743)">
+          <circle
+             id="ellipse12332"
+             pointer-events="none"
+             cy="46.619652"
+             cx="51.023277"
+             r="2.5"
+             style="fill:#000000;stroke:#000000" />
+          <circle
+             id="ellipse12338"
+             pointer-events="none"
+             cy="36.286339"
+             cx="51.023277"
+             r="2.5"
+             style="fill:#000000;stroke:#000000" />
+        </g>
+      </g>
+      <g
+         transform="translate(4,0)"
+         id="g4588">
+        <g
+           id="layer1-0"
+           inkscape:label="Layer 1"
+           transform="matrix(1.3906227,0,0,1.3906227,41.77551,-124.06621)">
+          <path
+             sodipodi:nodetypes="cc"
+             id="path3059-2"
+             d="m 70,25 c 20,0 25,0 25,0"
+             style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             inkscape:connector-curvature="0" />
+          <path
+             id="path3061-3"
+             d="m 31,14.999947 -26,0"
+             style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             inkscape:connector-curvature="0" />
+          <path
+             id="path3944-7"
+             d="m 32,34.99998 -27,0"
+             style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             inkscape:connector-curvature="0" />
+          <g
+             transform="translate(26.5,-39.5)"
+             inkscape:label="Layer 1"
+             id="g2560">
+            <path
+               sodipodi:nodetypes="ccsccccscccccccccsccsc"
+               id="path4973"
+               d="m -2.40625,44.5 2,2.4375 c 0,0 5.65625,7.000049 5.65625,17.5625 0,10.562451 -5.65625,17.5625 -5.65625,17.5625 l -2,2.4375 3.15625,0 14,0 c 2.408076,10e-7 7.689699,0.02451 13.625,-2.40625 5.935301,-2.430764 12.536536,-7.343266 17.6875,-16.875 L 44.75,64.5 46.0625,63.78125 C 35.759387,44.71559 19.506574,44.5 14.75,44.5 l -14,0 -3.15625,0 z m 5.875,3 11.28125,0 c 4.684173,0 18.28685,-0.130207 27.96875,17 C 37.951964,72.929075 32.197469,77.18391 27,79.3125 21.639339,81.507924 17.158075,81.500001 14.75,81.5 l -11.25,0 c 1.8735884,-3.108434 4.75,-9.04935 4.75,-17 0,-7.973354 -2.9085314,-13.900185 -4.78125,-17 z"
+               style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+               inkscape:connector-curvature="0" />
+          </g>
+          <path
+             inkscape:connector-curvature="0"
+             style="fill:none;stroke:#000000;stroke-width:2.04803991;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             d="M 32.26404,24.999963 5,24.999963"
+             id="path4456" />
+        </g>
+        <path
+           style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           d="M 48.728627,-103.20694 1.903735,-119.73974"
+           id="path4500"
+           inkscape:connector-curvature="0" />
+        <path
+           style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           d="m 48.728627,-89.300694 -46.052844,-7.663623 0,0 0,0"
+           id="path4502"
+           inkscape:connector-curvature="0" />
+        <path
+           style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           d="m 48.728627,-75.394443 -46.052844,17.418556 0,0 0,0"
+           id="path4504"
+           inkscape:connector-curvature="0" />
+      </g>
+    </g>
+    <g
+       id="g4632">
+      <g
+         transform="translate(0,100)"
+         id="g4520">
+        <g
+           id="g4522"
+           transform="translate(-41.443821,-128.07969)">
+          <switch
+             id="switch4524">
+            <text
+               id="text4526"
+               font-size="12px"
+               y="13"
+               x="22"
+               style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">Valid 0</text>
+          </switch>
+        </g>
+        <g
+           id="g4528"
+           transform="translate(-41.443821,-104.93253)">
+          <switch
+             id="switch4530">
+            <text
+               id="text4532"
+               font-size="12px"
+               y="12"
+               x="22"
+               style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">Valid 1</text>
+          </switch>
+        </g>
+        <g
+           id="g4534"
+           transform="translate(-41.45554,-66.785256)">
+          <switch
+             id="switch4536">
+            <text
+               id="text4538"
+               font-size="12px"
+               y="12"
+               x="22"
+               style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">Valid n</text>
+          </switch>
+        </g>
+        <g
+           transform="matrix(1.0590184,0,0,1.0590184,-73.446184,-122.04743)"
+           id="g4540">
+          <circle
+             style="fill:#000000;stroke:#000000"
+             r="2.5"
+             cx="51.023277"
+             cy="46.619652"
+             pointer-events="none"
+             id="circle4542" />
+          <circle
+             style="fill:#000000;stroke:#000000"
+             r="2.5"
+             cx="51.023277"
+             cy="36.286339"
+             pointer-events="none"
+             id="circle4544" />
+        </g>
+      </g>
+      <path
+         style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         d="M 52.728627,-3.20694 5.903735,-19.73974"
+         id="path4546"
+         inkscape:connector-curvature="0" />
+      <path
+         style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         d="M 52.728627,10.699306 6.675783,3.035683 l 0,0 0,0"
+         id="path4548"
+         inkscape:connector-curvature="0" />
+      <path
+         style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         d="m 52.728627,24.605557 -46.052844,17.418556 0,0 0,0"
+         id="path4550"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="matrix(1.3906227,0,0,1.3906227,45.77551,-24.06621)"
+         inkscape:label="Layer 1"
+         id="g4552">
+        <path
+           inkscape:connector-curvature="0"
+           style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="m 70,25 c 20,0 25,0 25,0"
+           id="path4554"
+           sodipodi:nodetypes="cc" />
+        <path
+           inkscape:connector-curvature="0"
+           style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="m 31,14.999947 -26,0"
+           id="path4556" />
+        <path
+           inkscape:connector-curvature="0"
+           style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="m 32,34.99998 -27,0"
+           id="path4558" />
+        <g
+           id="g4560"
+           inkscape:label="Layer 1"
+           transform="translate(26.5,-39.5)">
+          <path
+             inkscape:connector-curvature="0"
+             style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             d="m -2.40625,44.5 2,2.4375 c 0,0 5.65625,7.000049 5.65625,17.5625 0,10.562451 -5.65625,17.5625 -5.65625,17.5625 l -2,2.4375 3.15625,0 14,0 c 2.408076,10e-7 7.689699,0.02451 13.625,-2.40625 5.935301,-2.430764 12.536536,-7.343266 17.6875,-16.875 L 44.75,64.5 46.0625,63.78125 C 35.759387,44.71559 19.506574,44.5 14.75,44.5 l -14,0 -3.15625,0 z m 5.875,3 11.28125,0 c 4.684173,0 18.28685,-0.130207 27.96875,17 C 37.951964,72.929075 32.197469,77.18391 27,79.3125 21.639339,81.507924 17.158075,81.500001 14.75,81.5 l -11.25,0 c 1.8735884,-3.108434 4.75,-9.04935 4.75,-17 0,-7.973354 -2.9085314,-13.900185 -4.78125,-17 z"
+             id="path4562"
+             sodipodi:nodetypes="ccsccccscccccccccsccsc" />
+        </g>
+        <path
+           id="path4564"
+           d="M 32.26404,24.999963 5,24.999963"
+           style="fill:none;stroke:#000000;stroke-width:2.04803991;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           inkscape:connector-curvature="0" />
+      </g>
+    </g>
+    <g
+       id="g4600"
+       transform="translate(-41.293714,70.377098)">
+      <switch
+         id="switch4602">
+        <text
+           id="text4604"
+           font-size="12px"
+           y="12"
+           x="33"
+           style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">VANDLE L0</text>
+      </switch>
+    </g>
+    <g
+       transform="matrix(1.0590184,0,0,1.0590184,-62.006037,153.07134)"
+       id="g4540-5">
+      <circle
+         style="fill:#000000;stroke:#000000"
+         r="2.5"
+         cx="51.023277"
+         cy="46.619652"
+         pointer-events="none"
+         id="circle4542-9" />
+      <circle
+         style="fill:#000000;stroke:#000000"
+         r="2.5"
+         cx="51.023277"
+         cy="36.286339"
+         pointer-events="none"
+         id="circle4544-2" />
+    </g>
+    <g
+       transform="matrix(1.390625,0,0,1.390625,23.775291,127.23226)"
+       inkscape:label="Layer 1"
+       id="g4678">
+      <path
+         inkscape:connector-curvature="0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="m 70,25 c 20,0 25,0 25,0"
+         id="path4680"
+         sodipodi:nodetypes="cc" />
+      <path
+         inkscape:connector-curvature="0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="M 31,15 5,15"
+         id="path4682" />
+      <path
+         inkscape:connector-curvature="0"
+         style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="M 32,35 5,35"
+         id="path4684" />
+      <path
+         inkscape:connector-curvature="0"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:'Bitstream Vera Sans';-inkscape-font-specification:'Bitstream Vera Sans';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;display:inline;overflow:visible;visibility:visible;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3;marker:none;enable-background:accumulate"
+         d="M 30,5 30,6.4285714 30,43.571429 30,45 l 1.428571,0 19.047619,0 c 11.267908,0 20,-9.000045 20,-20 0,-10.999955 -8.732091,-19.9999998 -20,-20 0,0 0,0 -19.047619,0 L 30,5 Z m 2.857143,2.8571429 c 7.977121,0 13.061225,0 15.238095,0 1.190476,0 1.785714,0 2.083333,0 0.14881,0 0.230656,0 0.267858,0 0.0186,0 0.02511,0 0.02976,0 C 60.236853,7.857143 67.142857,15.497098 67.142857,25 67.142857,34.502902 59.760662,42.142857 50,42.142857 l -17.142857,0 0,-34.2857141 z"
+         id="path4686"
+         sodipodi:nodetypes="ccccccsccccsssssccc" />
+    </g>
+    <g
+       id="g4688"
+       inkscape:label="Layer 1"
+       transform="matrix(1.390625,0,0,1.390625,23.775291,197.23226)">
+      <path
+         sodipodi:nodetypes="cc"
+         id="path4690"
+         d="m 70,25 c 20,0 25,0 25,0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path4692"
+         d="M 31,15 5,15"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path4694"
+         d="M 32,35 5,35"
+         style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         sodipodi:nodetypes="ccccccsccccsssssccc"
+         id="path4696"
+         d="M 30,5 30,6.4285714 30,43.571429 30,45 l 1.428571,0 19.047619,0 c 11.267908,0 20,-9.000045 20,-20 0,-10.999955 -8.732091,-19.9999998 -20,-20 0,0 0,0 -19.047619,0 L 30,5 Z m 2.857143,2.8571429 c 7.977121,0 13.061225,0 15.238095,0 1.190476,0 1.785714,0 2.083333,0 0.14881,0 0.230656,0 0.267858,0 0.0186,0 0.02511,0 0.02976,0 C 60.236853,7.857143 67.142857,15.497098 67.142857,25 67.142857,34.502902 59.760662,42.142857 50,42.142857 l -17.142857,0 0,-34.2857141 z"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:'Bitstream Vera Sans';-inkscape-font-specification:'Bitstream Vera Sans';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;display:inline;overflow:visible;visibility:visible;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3;marker:none;enable-background:accumulate"
+         inkscape:connector-curvature="0" />
+    </g>
+    <g
+       transform="translate(144.48687,423.17966)"
+       id="g4588-2">
+      <g
+         id="g4796"
+         transform="translate(-15.054937,1.1580721)">
+        <g
+           transform="matrix(1.3906227,0,0,1.3906227,41.77551,-124.06621)"
+           inkscape:label="Layer 1"
+           id="layer1-0-8">
+          <path
+             inkscape:connector-curvature="0"
+             style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             d="m 70,25 c 20,0 25,0 25,0"
+             id="path3059-2-9"
+             sodipodi:nodetypes="cc" />
+          <path
+             inkscape:connector-curvature="0"
+             style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             d="m 31,14.999947 -26,0"
+             id="path3061-3-7" />
+          <path
+             inkscape:connector-curvature="0"
+             style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             d="m 32,34.99998 -27,0"
+             id="path3944-7-3" />
+          <g
+             id="g2560-6"
+             inkscape:label="Layer 1"
+             transform="translate(26.5,-39.5)">
+            <path
+               inkscape:connector-curvature="0"
+               style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+               d="m -2.40625,44.5 2,2.4375 c 0,0 5.65625,7.000049 5.65625,17.5625 0,10.562451 -5.65625,17.5625 -5.65625,17.5625 l -2,2.4375 3.15625,0 14,0 c 2.408076,10e-7 7.689699,0.02451 13.625,-2.40625 5.935301,-2.430764 12.536536,-7.343266 17.6875,-16.875 L 44.75,64.5 46.0625,63.78125 C 35.759387,44.71559 19.506574,44.5 14.75,44.5 l -14,0 -3.15625,0 z m 5.875,3 11.28125,0 c 4.684173,0 18.28685,-0.130207 27.96875,17 C 37.951964,72.929075 32.197469,77.18391 27,79.3125 21.639339,81.507924 17.158075,81.500001 14.75,81.5 l -11.25,0 c 1.8735884,-3.108434 4.75,-9.04935 4.75,-17 0,-7.973354 -2.9085314,-13.900185 -4.78125,-17 z"
+               id="path4973-1"
+               sodipodi:nodetypes="ccsccccscccccccccsccsc" />
+          </g>
+          <path
+             id="path4456-2"
+             d="M 32.26404,24.999963 5,24.999963"
+             style="fill:none;stroke:#000000;stroke-width:2.04803991;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             inkscape:connector-curvature="0" />
+        </g>
+        <path
+           inkscape:connector-curvature="0"
+           id="path4500-9"
+           d="M 49.054912,-102.88343 13.071973,-115.58819"
+           style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+        <path
+           inkscape:connector-curvature="0"
+           id="path4502-3"
+           d="m 49.008046,-89.02448 -36.926834,-6.14497 0,0 0,0"
+           style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+        <path
+           inkscape:connector-curvature="0"
+           id="path4504-1"
+           d="m 49.016734,-75.680213 -36.636323,13.856948 0,0 0,0"
+           style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+      </g>
+    </g>
+    <g
+       id="g4820"
+       inkscape:label="Layer 1"
+       transform="matrix(1.3906227,0,0,1.3906227,282.13985,127.23231)">
+      <path
+         sodipodi:nodetypes="cc"
+         id="path4822"
+         d="m 70,25 c 20,0 25,0 25,0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path4824"
+         d="m 31,14.999947 -26,0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path4826"
+         d="m 32,34.99998 -27,0"
+         style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(26.5,-39.5)"
+         inkscape:label="Layer 1"
+         id="g4828">
+        <path
+           sodipodi:nodetypes="ccsccccscccccccccsccsc"
+           id="path4830"
+           d="m -2.40625,44.5 2,2.4375 c 0,0 5.65625,7.000049 5.65625,17.5625 0,10.562451 -5.65625,17.5625 -5.65625,17.5625 l -2,2.4375 3.15625,0 14,0 c 2.408076,10e-7 7.689699,0.02451 13.625,-2.40625 5.935301,-2.430764 12.536536,-7.343266 17.6875,-16.875 L 44.75,64.5 46.0625,63.78125 C 35.759387,44.71559 19.506574,44.5 14.75,44.5 l -14,0 -3.15625,0 z m 5.875,3 11.28125,0 c 4.684173,0 18.28685,-0.130207 27.96875,17 C 37.951964,72.929075 32.197469,77.18391 27,79.3125 21.639339,81.507924 17.158075,81.500001 14.75,81.5 l -11.25,0 c 1.8735884,-3.108434 4.75,-9.04935 4.75,-17 0,-7.973354 -2.9085314,-13.900185 -4.78125,-17 z"
+           style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           inkscape:connector-curvature="0" />
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         style="fill:none;stroke:#000000;stroke-width:2.04803991;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="M 32.26404,24.999963 5,24.999963"
+         id="path4832" />
+    </g>
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 289.09297,148.09158 253.24034,91.79342"
+       id="path4834"
+       inkscape:connector-curvature="0" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 289.09297,161.99783 -35.85262,6e-5"
+       id="path4838"
+       inkscape:connector-curvature="0" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 289.09297,175.90408 253.24035,231.9585"
+       id="path4840"
+       inkscape:connector-curvature="0" />
+    <g
+       id="g4842"
+       inkscape:label="Layer 1"
+       transform="matrix(1.3906227,0,0,1.3906227,489.61295,197.19292)">
+      <path
+         sodipodi:nodetypes="cc"
+         id="path4844"
+         d="m 70,25 c 20,0 25,0 25,0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path4846"
+         d="m 31,14.999947 -26,0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <path
+         id="path4848"
+         d="m 32,34.99998 -27,0"
+         style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         inkscape:connector-curvature="0" />
+      <g
+         transform="translate(26.5,-39.5)"
+         inkscape:label="Layer 1"
+         id="g4850">
+        <path
+           sodipodi:nodetypes="ccsccccscccccccccsccsc"
+           id="path4852"
+           d="m -2.40625,44.5 2,2.4375 c 0,0 5.65625,7.000049 5.65625,17.5625 0,10.562451 -5.65625,17.5625 -5.65625,17.5625 l -2,2.4375 3.15625,0 14,0 c 2.408076,10e-7 7.689699,0.02451 13.625,-2.40625 5.935301,-2.430764 12.536536,-7.343266 17.6875,-16.875 L 44.75,64.5 46.0625,63.78125 C 35.759387,44.71559 19.506574,44.5 14.75,44.5 l -14,0 -3.15625,0 z m 5.875,3 11.28125,0 c 4.684173,0 18.28685,-0.130207 27.96875,17 C 37.951964,72.929075 32.197469,77.18391 27,79.3125 21.639339,81.507924 17.158075,81.500001 14.75,81.5 l -11.25,0 c 1.8735884,-3.108434 4.75,-9.04935 4.75,-17 0,-7.973354 -2.9085314,-13.900185 -4.78125,-17 z"
+           style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           inkscape:connector-curvature="0" />
+      </g>
+    </g>
+    <g
+       transform="matrix(1.390625,0,0,1.390625,213.36657,-74.171731)"
+       inkscape:label="Layer 1"
+       id="g4856">
+      <path
+         inkscape:connector-curvature="0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="m 70,25 c 20,0 25,0 25,0"
+         id="path4858"
+         sodipodi:nodetypes="cc" />
+      <path
+         inkscape:connector-curvature="0"
+         style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="M 31,15 5,15"
+         id="path4860" />
+      <path
+         inkscape:connector-curvature="0"
+         style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="M 32,35 5,35"
+         id="path4862" />
+      <path
+         inkscape:connector-curvature="0"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:'Bitstream Vera Sans';-inkscape-font-specification:'Bitstream Vera Sans';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;display:inline;overflow:visible;visibility:visible;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3;marker:none;enable-background:accumulate"
+         d="M 30,5 30,6.4285714 30,43.571429 30,45 l 1.428571,0 19.047619,0 c 11.267908,0 20,-9.000045 20,-20 0,-10.999955 -8.732091,-19.9999998 -20,-20 0,0 0,0 -19.047619,0 L 30,5 Z m 2.857143,2.8571429 c 7.977121,0 13.061225,0 15.238095,0 1.190476,0 1.785714,0 2.083333,0 0.14881,0 0.230656,0 0.267858,0 0.0186,0 0.02511,0 0.02976,0 C 60.236853,7.857143 67.142857,15.497098 67.142857,25 67.142857,34.502902 59.760662,42.142857 50,42.142857 l -17.142857,0 0,-34.2857141 z"
+         id="path4864"
+         sodipodi:nodetypes="ccccccsccccsssssccc" />
+    </g>
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 530.94967,161.99789 -34.3836,56.09375"
+       id="path4870"
+       inkscape:connector-curvature="0" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 496.56607,245.90414 -47.83952,89.13295 0,0 0,0"
+       id="path4872"
+       inkscape:connector-curvature="0" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 220.3197,-53.312356 177.88467,-89.300643"
+       id="path4878"
+       inkscape:connector-curvature="0" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 220.3197,-25.49986 -42.43503,36.19922 0,0 0,0"
+       id="path4880"
+       inkscape:connector-curvature="0" />
+    <g
+       id="g4896"
+       transform="translate(-84.071744,-64.41861)">
+      <g
+         id="g12218"
+         transform="translate(754.45409,94.021952)">
+        <switch
+           id="switch12220">
+          <text
+             id="text12222"
+             font-size="12px"
+             y="12"
+             x="93"
+             style="font-size:12px;font-family:Helvetica;text-anchor:middle;fill:#000000">GLOBAL_VALIDATION_TRIGGER</text>
+        </switch>
+      </g>
+      <g
+         transform="matrix(1.390625,0,0,1.390625,617.35839,68.218241)"
+         inkscape:label="Layer 1"
+         id="g4884">
+        <path
+           inkscape:connector-curvature="0"
+           style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="m 70,25 c 20,0 25,0 25,0"
+           id="path4886"
+           sodipodi:nodetypes="cc" />
+        <path
+           inkscape:connector-curvature="0"
+           style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="M 31,15 5,15"
+           id="path4888" />
+        <path
+           inkscape:connector-curvature="0"
+           style="fill:none;stroke:#000000;stroke-width:1.99999988;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="M 32,35 5,35"
+           id="path4890" />
+        <path
+           inkscape:connector-curvature="0"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:'Bitstream Vera Sans';-inkscape-font-specification:'Bitstream Vera Sans';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;display:inline;overflow:visible;visibility:visible;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3;marker:none;enable-background:accumulate"
+           d="M 30,5 30,6.4285714 30,43.571429 30,45 l 1.428571,0 19.047619,0 c 11.267908,0 20,-9.000045 20,-20 0,-10.999955 -8.732091,-19.9999998 -20,-20 0,0 0,0 -19.047619,0 L 30,5 Z m 2.857143,2.8571429 c 7.977121,0 13.061225,0 15.238095,0 1.190476,0 1.785714,0 2.083333,0 0.14881,0 0.230656,0 0.267858,0 0.0186,0 0.02511,0 0.02976,0 C 60.236853,7.857143 67.142857,15.497098 67.142857,25 67.142857,34.502902 59.760662,42.142857 50,42.142857 l -17.142857,0 0,-34.2857141 z"
+           id="path4892"
+           sodipodi:nodetypes="ccccccsccccsssssccc" />
+      </g>
+    </g>
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 778.68875,231.9585 605.90739,101.9013 540.23977,52.47151"
+       id="path4906"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="ccc" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:2.7809999;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 540.23977,24.65901 459.87122,-39.406109"
+       id="path4908"
+       inkscape:connector-curvature="0" />
+  </g>
+</svg>
