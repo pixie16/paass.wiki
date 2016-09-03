@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Quick Start]]
-  * [UTKScan](Quick-Start-UTKScan)
+  * [utkscan](Quick-Start-UTKScan)
 * [[FAQ]]
 * [[Installation]]
 * [Third Party Packages](Third-Party-Packages)
