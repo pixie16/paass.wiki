@@ -28,7 +28,6 @@ module.
 * **BETA_VALIDATION_TRIG -** - Validation trigger of all Beta triggers
 
 #Sample Output from Front Panel
-**Note:** Signal #3 is only present when a data run is in progress.
 ##Simple Setup
 It shows a sample timing diagram of an event validated by validation 
 triggers, including both the global validation trigger and channel 
@@ -37,6 +36,9 @@ validated by the presence of both validation triggers (signal #4 and signal
 D0), as shown by the signal #3, i.e. the validated local fast trigger. Signal
 D1 shows the VANDLE pairwise coincidence trigger, whereas signal D2 shows the 
 global validation trigger.
+**Note:** Signal #3 is only present when a data run is in progress.
+
 ![Simple Pulser Setup](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/sample-timing.png)
+
 ##VANDLE Setup
 ![VANDLE Setup](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/sample-timing-vandle.png)
