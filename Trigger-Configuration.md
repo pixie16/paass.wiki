@@ -2,9 +2,18 @@
 This page will outline information that is obtained with the 
 `VANDLE_Pixie16_System_SetupGuide_1.3.pdf`. This document was produced at 
 XIA, LLC. by Hui Tan. All of the figures on this page come from the 
-aforementioned document. 
+aforementioned document. The information here is valid for the VANDLE 
+firmware released on 02/02/2016.
 
-Nearly all credit for information on this page should go to Hui. 
+**Nearly all credit for information on this page should go to Hui.** 
+
+#Firmware Files
+* **System FPGA File :** syspixie16_revfvandle_adc250mhz_r34301.bin
+* **Signal Processing FPGA File :** fippixie16_revfvandle_12b250m_r34302.bin
+* **DSP Code Files :**
+  * Pixie16DSP_revfvandle_12b250m_r34300.ldr
+  *  Pixie16DSP_revfvandle_12b250m_r34300.var
+  *  Pixie16DSP_revfvandle_12b250m_r34300.lst
 
 #Terminology
 * System Director Module - The module 0 in Crate 1, Slot 2.
@@ -61,6 +70,9 @@ to 1 while keeping all other bits at 0 for modules in either a single crate
 system or multi-crate system.
 
 ##Signal Generation on the FPGA
+The parameters described here are described in more detail in the 
+[Timing Adjustment](timing-adjustment) section.
+
 ![Signal generation on the FPGA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/RevF-250m_FiPPI_SignalFlow_with_parameters_annotation.jpg)
 
 ##Logic Diagrams
@@ -73,6 +85,7 @@ contributes to the VANDLE_PWA_OR.
 This type is an OR of beta detectors that are in coincidence with a VANDLE 
 module OR a single ended neutron detector (e.g. 6Li Glass). This triggering 
 mode was used at the ORNL 2016 VANDLE experiment. 
+
 ![LogicTypeA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigger-type-a.png)
 
 ###Type B
@@ -80,6 +93,7 @@ This trigger type uses an OR of single ended betas in coincidence with an OR of
 Valid triggers that are in coincidence an OR of VANDLE modules and an OR of 
 neutron detector triggers. This setup was used for the VANDLE-MONA-LISA 
 experiment e11027 at the NSCL.
+
 ![LogicTypeB](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigger-type-b.png)
 
 #Trigger Configurations
@@ -96,7 +110,23 @@ validation trigger source.
 The following chart demonstrates how to set the bits of TrigConfig1,2,3 
 appropriately for the desired detector type. Remember that the remaining bits
  of these configurations are either reserved, or used for other purposes.
+
 ![Detector type by trigger configuration](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/dettype-by-trigcfg.png)
+
+##TrigConfig1
+**Note: Do not modify bits [31:16] of TrigConfig1!**
+
+![Trig Config 1](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigcfg1.png)
+
+##TrigConfig2
+These 4 bits specify a channel number, 0 to 15. This channel's fast trigger 
+will then be used as the group trigger to trigger all 16 channels of the same
+module at the same time, i.e. the group trigger replaces the local fast 
+trigger of a channel. This is useful for the case where a snapshot of all 16
+channels' trace is recorded, regardless whether a given channel has a local 
+fast trigger or not.
+
+![Trig Config 2](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigcfg2.png)
 
 ##TrigConfig3
 The bits [30:29] of TrigConfig3 control the trigger logic. For example, to 
@@ -105,7 +135,80 @@ noted that options 00 and 11 are identical, and 00 is suggested for
 simplicity's sake. 
  
 Bit 31 controls what signals can be read out of the front panel of the module
-. You may read more about this in a [dedicated section](front-panel-output).
+. You may read more about this in a [dedicated section](front-panel-signals).
 
 ![Trig Config 3](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigcfg3.png)
 
+###Backplane Distribution
+For a given module bits [28:16] of TrigConfig[3] set **one and only one** bit 
+to 1 while keeping all other bits at 0. Please see the following table as an 
+example.
+
+![Backplane Distribution](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigcfg3-backplane.png)
+
+#Setup of Channel CSRA
+To require any Pixie-16 channel be gated with a pairwise coincidence trigger
+(either VANDLE detectors or beta detectors), set bit 13 of DSP parameter 
+ChanCSRA to 1 (i.e. require channel trigger for validation). To require any 
+Pixie-16 channel be gated with the global validation trigger, set bit 11 of 
+DSP parameter ChanCSRA to 1 (i.e. require global trigger for validation).
+
+**For beta channels, bit 13 of ChanCSRA should be set to 1 if beta channels 
+require pairwise coincidence, but should be set to 0 if no beta pairwise 
+coincidence is required.** For neutron channels, since they are single 
+channel detectors, bit 13 of ChanCSRA should be set to 0. For gamma channels,
+bit 13 of ChanCSRA should also be set to 0.
+
+**NOTE: Channel Control Resgister B (CSRB) is not currently used and should be 
+set to 0 for all modules.**
+
+![CHANNEL_CSRA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/csra.png)
+
+##Recording External Timestamps
+To enable recording of external clock timestamps in a channel’s event 
+header, set bit 21 of ChanCSRA to 1 in such a channel. This is required for 
+the MoNA experiments where an external ~20 MHz clock signal is input to the 
+System Director Module’s front panel. This can be done by setting bit 21 of 
+ChanCSRA of Channel #0 of the System Director Module to 1 while keeping all 
+other channels’ bit 21 of ChanCSRA to 0. Thus only Channel #0 of System 
+Director Module will record the external clock timestamps in its event header.
+
+#Setup System Director and Crate Master Modules
+##Single Crate System
+![CSRB 1 Crate](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/csrb-1crate.png)
+
+##Two-Crate System
+![CSRB 2 Crate](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/csrb-2crate.png)
+
+##Module CSRB
+**NOTE: Module CSRA is not currently used and should be set to 0 for all 
+modules.**
+![CSRB](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/csrb.png)
+
+#Timing Adjustment
+The following parameters can be adjusted by the user for achieving different 
+timing characteristics.
+## Fast trigger stretch length
+This is the user channel parameter FASTTRIGBACKLEN (DSP parameter 
+FastTrigBackLen). It can be adjusted between 8 ns and 32.76 us. It is used to
+stretch the fast trigger pulse before such trigger pulse is used to make 
+coincidence or multiplicity decisions. Thus, it is essentially the 
+coincidence window width.
+## Fast trigger delay length
+This is the user channel parameter FtrigoutDelay (DSP parameter 
+FtrigoutDelay). It can be adjusted between 0 ns and 1.016 us. It is used to 
+delay the fast trigger pulse before such trigger pulse is used to make 
+coincidence or multiplicity decisions.
+## Extern delay
+This is the user channel parameter ExternDelayLen (DSP parameter ExternDelayLen). 
+It can be adjusted between 0 ns and 2.040 us. It is used to delay the local 
+fast trigger in order to compensate for the delayed arrival of the channel or
+ global validation triggers.
+## External trigger stretch length
+This is the user channel parameter ExtTrigStretch (DSP parameter 
+ExtTrigStretch). It can be adjusted between 8 ns and 32.760 us. It is used to
+stretch the external global validation trigger pulse.
+## Channel trigger stretch length
+This is the user channel parameter ChanTrigStretch (DSP parameter 
+ChanTrigStretch). It can be adjusted between 8 ns and 32.760 us. It is used 
+to stretch the channel validation trigger pulse.
