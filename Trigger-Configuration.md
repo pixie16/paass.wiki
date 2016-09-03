@@ -71,7 +71,7 @@ system or multi-crate system.
 
 ##Signal Generation on the FPGA
 The parameters described here are described in more detail in the 
-[Timing Adjustment](timing-adjustment) section.
+[Timing Adjustment](#timing-adjustment) section.
 
 ![Signal generation on the FPGA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/RevF-250m_FiPPI_SignalFlow_with_parameters_annotation.jpg)
 
