@@ -8,6 +8,7 @@ firmware released on 02/02/2016.
 **Nearly all credit for information on this page should go to Hui.** 
 
 #Firmware Files
+This firmware is **only** compatible with the 12-bit 250 MS/s modules. 
 * **System FPGA File :** syspixie16_revfvandle_adc250mhz_r34301.bin
 * **Signal Processing FPGA File :** fippixie16_revfvandle_12b250m_r34302.bin
 * **DSP Code Files :**
