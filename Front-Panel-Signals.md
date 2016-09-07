@@ -19,6 +19,7 @@ module.
                      coincidence trigger) of channel 0 
 * **VANDLE_PWA[0] -** The VANDLE pairwise coincidence for channel 0/1
 * **GLOBAL_TRIG -** The global validation trigger
+
 ###Bit Set to 1
 * **FT[0] -** Fast trigger for channel 0
 * **FT[1] -** Fast trigger for channel 1
