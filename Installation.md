@@ -164,7 +164,7 @@ Finally, after configuration and installation is complete PAASS needs to be adde
 
 After compilation is completed a module file has been created in `/opt/paass/share/modulesfiles/pixieSuite` and we need to create a symbolic link to the module search path.
 ```
-ln -s /opt/paass/share/modulesfiles/pixieSuite ${MODULESHOME}/modulefiles
+ln -s /opt/paass/share/modulefiles/pixieSuite ${MODULESHOME}/modulefiles
 ```
 We can then use the following command to source the PAASS environment
 ```
