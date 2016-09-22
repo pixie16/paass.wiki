@@ -9,5 +9,4 @@
     * [Installation](Troubleshooting-Installation) 
     * [Booting](Troubleshooting-Pixie16msg)
     * [utkscan](Troubleshooting-Utkscan)
-    
 * [[How To]]
