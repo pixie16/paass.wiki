@@ -6,5 +6,8 @@
  * [Third Party Packages](Third-Party-Packages)
 * [Trigger Configuration](Trigger-Configuration)
 * [[Troubleshooting]]
-  * [Pixie16msg](Troubleshooting-Pixie16msg)
+    * [Installation](Troubleshooting-Installation) 
+    * [Booting](Troubleshooting-Pixie16msg)
+    * [utkscan](Troubleshooting-Utkscan)
+    
 * [[How To]]
