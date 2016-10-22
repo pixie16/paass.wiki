@@ -8,7 +8,7 @@ These assumptions will be valid for a majority of the experiments that are being
 
 #Prerequisites
 * [HRIBF/ORNL Libraries](ftp://ftp.phy.ornl.gov/pub/upak/Linux/)
-* [GNU Scientific Library](https://www.gnu.org/software/gsl/) - **Requires v1.13 or older**
+* [GNU Scientific Library](https://www.gnu.org/software/gsl/) 
 
 #Additional Recommended Programs
 * [ROOT] (https://root.cern.ch/)
@@ -16,19 +16,20 @@ These assumptions will be valid for a majority of the experiments that are being
 #Obtaining the Source Code
 You should obtain the most recent version of the software via git: 
 ```bash
-git clone https://github.com/pixie16/pixie_scan.git
+git clone https://github.com/pixie16/paass.git
 ```
 
 If you want to contribute to the software you should fork to your own github account, and then create merge requests. Please bear in mind that you are expected to conform to the [[Style Guidelines|Style-Guidelines]]. 
 
 #Setting up your Experiment Processor
 Before building or compiling  you should setup your experiment processor. As an example, take a look at the 
-Template experiment processor [header](https://github.com/pixie16/pixie_scan/blob/master/include/TemplateExpProcessor.hpp) and [source](https://github.com/pixie16/pixie_scan/blob/master/src/experiment/TemplateExpProcessor.cpp). 
+Template experiment processor [header](https://github.com/pixie16/paass/Scan/utkscan/experiment/include/TemplateExpProcessor.hpp) and [source](https://github.com/pixie16/paass/Scan/utkscan/experiment/source/TemplateExpProcessor.cpp). 
+
 
 See the separate page on [[creating an Experiment Processor|Create-An-Experiment-Processor]] on how to fully setup this processor.
 
 #Building
-See the [Cmake-Guide](https://github.com/pixie16/pixie_scan/wiki/Cmake-Guide) for instructions on how to build the software. 
+See the [Cmake-Guide](https://github.com/pixie16/paass/wiki/Cmake-Guide) for instructions on how to build the software. 
 
 #Compiling
 Once cmake has finished you are now ready to build and install the software. 
