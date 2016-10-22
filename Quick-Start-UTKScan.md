@@ -23,7 +23,7 @@ If you want to contribute to the software you should fork to your own github acc
 
 #Setting up your Experiment Processor
 Before building or compiling  you should setup your experiment processor. As an example, take a look at the 
-Template experiment processor [header](https://github.com/pixie16/paass/Scan/utkscan/experiment/include/TemplateExpProcessor.hpp) and [source](https://github.com/pixie16/paass/Scan/utkscan/experiment/source/TemplateExpProcessor.cpp). 
+Template experiment processor [header](https://github.com/pixie16/paass/blob/master/Scan/utkscan/experiment/include/TemplateExpProcessor.hpp) and [source](https://github.com/pixie16/paass/blob/master/Scan/utkscan/experiment/source/TemplateExpProcessor.cpp). 
 
 
 See the separate page on [[creating an Experiment Processor|Create-An-Experiment-Processor]] on how to fully setup this processor.
