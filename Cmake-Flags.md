@@ -6,6 +6,7 @@
 * `BUILD_SKELETON=OFF` - Builds the scan code skeleton.
 * `BUILD_SUITE=ON` - Build PixieSuite (DAQ related) programs. Should disable if PLX **AND** PXI missing.
 * `BUILD_UTKSCAN=OFF` - Builds the [utkscan](Quick-Start-UTKScan).
+* `BUILD_TESTS=OFF` - Build the UnitTest++ related tests.
 
 ## Use Flags
 * `USE_DAMM=ON` - Enables DAMM
