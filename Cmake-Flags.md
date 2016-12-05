@@ -5,9 +5,9 @@
 * `BUILD_SHARED_LIBS=ON` - Builds the scan code shared libraries.
 * `BUILD_SKELETON=OFF` - Builds the scan code skeleton.
 * `BUILD_SUITE=ON` - Build PixieSuite (DAQ related) programs. Should disable if PLX **AND** PXI missing.
-* `BUILD_UTKSCAN=OFF` - Builds the [utkscan](Quick-Start-UTKScan).
 * `BUILD_TESTS=OFF` - Builds tests for the software
-* `BUILD_UNITTESTS=OFF` - Builds unit tests for the UnitTest++ framework. 
+* `BUILD_UNITTESTS=OFF` - Builds unit tests for the UnitTest++ framework.
+* `BUILD_UTKSCAN=OFF` - Builds the [utkscan](Quick-Start-UTKScan).
 
 ## Use Flags
 * `USE_DAMM=ON` - Enables DAMM
