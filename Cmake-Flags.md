@@ -6,7 +6,8 @@
 * `BUILD_SKELETON=OFF` - Builds the scan code skeleton.
 * `BUILD_SUITE=ON` - Build PixieSuite (DAQ related) programs. Should disable if PLX **AND** PXI missing.
 * `BUILD_UTKSCAN=OFF` - Builds the [utkscan](Quick-Start-UTKScan).
-* `BUILD_TESTS=OFF` - Builds the UnitTest++ related tests.
+* `BUILD_TESTS=OFF` - Builds tests for the software
+* `BUILD_UNITTESTS=OFF` - Builds unit tests for the UnitTest++ framework. 
 
 ## Use Flags
 * `USE_DAMM=ON` - Enables DAMM
@@ -14,7 +15,7 @@
 * `USE_ROOT=ON` - Enables [ROOT](https://root.cern.ch/)
 
 ## UTKScan Flags
-* `UTKSCAN_GAMMA_GATES=OFF` - 
+* `UTKSCAN_GAMMA_GATES=OFF` - Adds flags for the GeProcessor to process gamma gates for analysis. 
 * `UTKSCAN_ONLINE=OFF` - This will create a much quieter scan code.
 * `UTKSCAN_TREE_DEBUG=OFF` - This will enable verbose debugging for the TreeCorrelator. 
 * `UTKSCAN_VERBOSE=OFF` - Makes the scan more verbose.
