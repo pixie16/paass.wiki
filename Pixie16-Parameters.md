@@ -1,16 +1,16 @@
 This page discusses some of the essential Pixie Parameters as outlined below.
 * Module Parameters
  * Module Control `MODULE_CSRB`
- * Trigger Control `TrigConfig#`
+ * [Trigger Control](#trigconfig#) `TrigConfig#`
  * Trigger Filter Decimation `FAST_FILTER_RANGE`
  * Energy Filter Decimation `SLOW_FILTER_RANGE`
 * Channel Parameters
- * Channel Control `CHANNEL_CSRA`
- * [Trigger Risetime](#trigger-risetime) `TRIGGER_RISETIME`
- * [Trigger Flattop](#trigger-flattop) `TRIGGER_FLATTOP`
- * [Trigger Threshold](#trigger-threshold) `TRIGGER_THRESHOLD`
- * [Energy Risetime](#energy-risetime) `TRIGGER_RISETIME`
- * [Energy Flattop](#energy-flattop) `TRIGGER_FLATTOP`
+ * [Channel Control](#channel_csra) `CHANNEL_CSRA`
+ * [Trigger Risetime](#trigger_risetime) `TRIGGER_RISETIME`
+ * [Trigger Flattop](#trigger_flattop) `TRIGGER_FLATTOP`
+ * [Trigger Threshold](#trigger_threshold) `TRIGGER_THRESHOLD`
+ * [Energy Risetime](#energy_risetime) `TRIGGER_RISETIME`
+ * [Energy Flattop](#energy_flattop) `TRIGGER_FLATTOP`
  * [Tau](#tau) `TAU`
 * Channel Timing Parameters
 
