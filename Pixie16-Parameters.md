@@ -1,7 +1,7 @@
 This page discusses some of the essential Pixie Parameters as outlined below.
 * Module Parameters
  * Module Control `MODULE_CSRB`
- * [Trigger Control](#trigconfig#) `TrigConfig#`
+ * [Trigger Control](#trigconfigx) `TrigConfigX`
  * Trigger Filter Decimation `FAST_FILTER_RANGE`
  * Energy Filter Decimation `SLOW_FILTER_RANGE`
 * Channel Parameters
@@ -16,7 +16,7 @@ This page discusses some of the essential Pixie Parameters as outlined below.
 
 
 # Module Parameters
-## TrigConfig#
+## TrigConfigX
 [TrigConfig Calculator](https://docs.google.com/spreadsheets/d/1rPuIo_CcfvD1I82NLoBM1_nSO9GL91o7DXInRkPl4po/edit?usp=sharing)
 
 # Channel Parameters
