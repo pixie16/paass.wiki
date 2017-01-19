@@ -84,59 +84,68 @@ yum install ccmake
 ## Cern ROOT (root)
 This package provides many physics libraries that are useful for data analysis. Although this package is not explicitly required it is highly recommended as many of the useful utilities and analysis packages are built around it. At the time of writing, and package root-6.06.06-4.el7, the root package has been found to be unreliable and we do not recommend using it. In addition, the precompiled binaries for CentOS 7 gcc v4.8 also appeared to have some issues.
 
-
-
-### ROOT Provided
+### ROOT Project Provided Package
 #### Source Distribution
-The preferred installation procedure requires downloading the ROOT source code and constructing manually. Visit the ROOT [download page](https://root.cern.ch/downloading-root) and pick the production version and download the source distribution. First, we will export an environment variable with the current ROOT version number. In this example the version is 6.06.06.
+The preferred installation procedure requires downloading the ROOT source code and constructing manually. Visit the ROOT [download page](https://root.cern.ch/downloading-root) and pick the production version and download the source distribution. 
+
+We suggest installing the source code and the build directories in `/root/programs/root`. We must be the root user to perform the following steps.
+```
+su
+mkdir /root/programs/root
+cd /root/programs/root
+```
+Then export an environment variable with the current ROOT version number, in this example the version is 6.06.06. We can then extract the compressed tar ball.
 ```
 export ROOT_VERSION=6.06.06
+tar xzf root_v${ROOT_VERSION}.source.tar.gz
 ```
-We can then extract the source code. We suggest extracting the gzipped tar ball in `/root/root/`.
+
+For the case of ROOT 5 source code the folder is called root, we suggest you move it to root-${VERSION}. This step can be ignored for ROOT 6.
 ```
-mkdir /root/root
-cd /root/root
-tar xzf root_v...source.tar.gz
-cd root-${ROOT_VERSION}
+mv root root-${ROOT_VERSION}
 ```
+
 We then need to download the required [prerequisites](https://root.cern.ch/build-prerequisites). As of this writing the following packages were required on a CentOS 7 machine to build ROOT v6.06.06.
 ```
 yum install libX11-devel libXpm-devel libXft-devel libXext-devel
 ```
 We then can configure and compile the binaries with the following commands.
 ```
-./configure --prefix=/opt/root/root_v${ROOT_VERSION}
+cd root-${ROOT_VERSION}
+mkdir install-build
+cd install-build
+cmake .. -DCMAKE_INSTALL_PREFIX=/opt/root/root-${ROOT_VERSION}
+make install
 ```
+You have successfully installed the ROOT package, you can now quit the super user session. See [Sourcing ROOT](#sourcing-root) for the next steps.
 
 #### Precompiled Binaries
 The ROOT package provides precompiled binaries. Choose the binary that matches your OS and gcc version. To determine the gcc version use the following command.
 ```
 gcc --version
 ```
-
-First, we will export an environment variable with the current ROOT version number. In this example the version is 6.06.06.
+We suggest installing the binaries in `/opt/root/`. We must be the root user to perform the following steps.
 ```
-export ROOT_VERSION=6.06.06
-```
-Once the correct package is downloaded we suggest to install it at `/opt/root`.
-```
+su
 mkdir /opt/root
 cd /opt/root
-tar xzf root_v...tar.gz
-mv root root_v${ROOT_VERSION}
 ```
+Then export an environment variable with the current ROOT version number, in this example the version is 6.06.06. We can then extract the compressed tar ball.
+```
+export ROOT_VERSION=6.06.06
+tar xzf root_v${ROOT_VERSION}...tar.gz
+mv root root-${ROOT_VERSION}
+```
+You have successfully installed the ROOT package, you can now quit the super user session. See [Sourcing ROOT](#sourcing-root) for the next steps.
 
 #### Sourcing ROOT
-To add ROOT to the environment you must source the root configuration file `thisroot.sh`.
+If making use of [environment modules](#environment-modules-environment-modules) the following instructions will produce and install a module. If you simply want to use the ROOT configuration script `thisroot.sh` see below.
 ```
-source /opt/root/root_v${ROOT_VERSION}/bin/thisroot.sh
-```
-If making use of [environment modules](#environment-modules-environment-modules) the following instructions will produce and install a module.
-```
+su
 mkdir ${MODULESHOME}/modulefiles/root
 cd ${MODULESHOME}/modulefiles/root
 ```
-Using any text editor create a file called `root-module` with the following content.
+Using any text editor create a file called `root-module` with the following content. Where VERSION will be changed to the version of ROOT this module is designed for, see below.
 ```
 #%Module1.0
 ##
@@ -154,15 +163,21 @@ module-whatis "Sets up the environment for ROOT VERSION"
 set topdir  /opt/root/root_vVERSION
 set version VERSION
 
+setenv ROOTSYS $topdir
 prepend-path PATH       $topdir/bin
 prepend-path LD_LIBRARY_PATH  $topdir/lib
 prepend-path MANPATH       $topdir/man
 ```
 
-We can then use the following commands to swap `VERSION` for the current version number and then rename the module to the current version number.
+We can then use the following commands to swap `VERSION` for the current version number and then rename the module to the current version number. This can also be replaced by hand.
 ```
 sed -i -e 's/VERSION/${ROOT_VERSION}/g' root-module
 mv root-module ${ROOT_VERSION}
+```
+
+We suggest creating and using an [environment module](#environment-modules-environment-modules), but the ROOT environment can be set up by sourcing the root configuration file `thisroot.sh`.
+```
+source /opt/root/root-${ROOT_VERSION}/bin/thisroot.sh
 ```
 
 ### Package Manager
