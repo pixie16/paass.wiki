@@ -1,13 +1,27 @@
 This page discusses some of the essential Pixie Parameters as outlined below.
-* [Filters](#filters)
- * [Trigger Filter](#trigger-filter)
- * Energy Filter
-* Triggering
-* Timing
+* Module Parameters
+ * Module Control `MODULE_CSRB`
+ * Trigger Control `TrigConfig#`
+ * Trigger Filter Decimation `FAST_FILTER_RANGE`
+ * Energy Filter Decimation `SLOW_FILTER_RANGE`
+* Channel Parameters
+ * Channel Control `CHANNEL_CSRA`
+ * [Trigger Risetime](#trigger-risetime) `TRIGGER_RISETIME`
+ * [Trigger Flattop](#trigger-flattop) `TRIGGER_FLATTOP`
+ * [Trigger Threshold](#trigger-threshold) `TRIGGER_THRESHOLD`
+ * [Energy Risetime](#energy-risetime) `TRIGGER_RISETIME`
+ * [Energy Flattop](#energy-flattop) `TRIGGER_FLATTOP`
+ * [Tau](#tau) `TAU`
+* Channel Timing Parameters
 
 
-# Filters
-This section describes the trigger (fast) and energy (slow) trapezoidal filters that do the inital processing of signals.
+# Module Parameters
+## TrigConfig#
+[TrigConfig Calculator](https://docs.google.com/spreadsheets/d/1rPuIo_CcfvD1I82NLoBM1_nSO9GL91o7DXInRkPl4po/edit?usp=sharing)
+
+# Channel Parameters
+This section describes the Pixie16 channel parameters including those related to the trigger (fast) and energy (slow) trapezoidal filters that do the initial processing of signals.
+## CHANNEL_CSRA
 ## Trigger Filter
 This trapezoidal filter is designed to trigger the system to perform further signal processing and possibly lead to data recording based on the triggering settings.
 ### TRIGGER_THRESHOLD
@@ -24,8 +38,5 @@ This is a channel parameter and sets the risetime of the trapazoidal filter. Thi
 This is a channel parameter and sets the flattop or gap of the trapezoidal filter. Its value should be roughly the same as the pulse rise time.
 ### TAU
 This parameter is the most critical for the energy computation. It compensates for the previous decaying pulse. It should be set roughly to the decay constant of the attached sginals.
-# Triggering
-## CHANNEL_CSRA
-## TrigConfig#
-[TrigConfig Calculator](https://docs.google.com/spreadsheets/d/1rPuIo_CcfvD1I82NLoBM1_nSO9GL91o7DXInRkPl4po/edit?usp=sharing)
+
 # Timing
