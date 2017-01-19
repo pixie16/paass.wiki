@@ -1,4 +1,4 @@
-The following page provides information about how to install PAASS on a new system. This guide will cover installation of the PLX SDK, XIA Pixie API, and the PAASS software itself. The system has been tested with CentOS 7 as the recommended operating system. Both the PLX SDK, simply called PLX from here onward, and the XIA Pixie API, simply called XIA from here onward, need to be provided as they are proprietary software. UT group members can find the PLX software at `kqxhc:/opt/plx` and the XIA software at `kqxhc:/opt/xia/firmwares`.
+The following page provides information about how to install PAASS on a new system. This guide will cover installation of the PLX SDK, XIA Pixie API, and the PAASS software itself. The system has been tested with CentOS 7 as the recommended operating system. Both the PLX SDK, simply called PLX from here onward, and the XIA Pixie API, simply called XIA from here onward, need to be provided as they are proprietary software. UT group members can find the PLX software at `kqxhc:/opt/plx` and the XIA software at `kqxhc:/opt/xia/firmwares`. If issues are encountered that are not explained here see [Installation Troubleshooting](Troubleshooting-Installation).
 
 The installation is broken down into the following sections
 * [Third Party Package Configuration](#third-party-package-configuration)
@@ -147,6 +147,8 @@ Alternatively, one can use `ccmake` as a GUI front end which indicates the chose
 ccmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
 ```
 
+If issues are encountered that are not explained here see [Installation Troubleshooting](Troubleshooting-Installation).
+
 ## Compiling PAASS
 After CMake has completed generating the make file used for compilation we simply need to compile the package using the command `make`. To speed things up we can specify to use multiple threads for compilation with the optional argument `-j [numberOfThreads]`. We indicate that we would like to install the package to the specified install prefix by adding the option `install`.
 ```
@@ -154,7 +156,7 @@ make install
 ```
 
 ## Autoconfigure PAASS
-The CMake files are capable of producing a guess at the configuration files need to run the `poll2` and associated programs. This can be created by typing the following in the `paass/build` directory.
+The CMake files are capable of producing a guess at the configuration files need to run the `poll2` and associated programs. These files are installed to `${CMAKE_INSTALL_PREFIX}/share/config` and can be created by typing the following in the `paass/build` directory.
 ```
 make config
 ```
