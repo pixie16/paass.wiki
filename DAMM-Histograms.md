@@ -6,3 +6,6 @@ DAMM requires two input files, and a third is often produced.
 * `.his` (Required) - Contains the data values for each histograms.
 * `.drr` (Required) - Provides the structure of the his file.
 * `.dir` (Optional) - Contains a listing of each histogram id, type, and name.
+
+There exist a number of utility programs to make modifications to DAMM files including:
+* hisadd
