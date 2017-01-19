@@ -109,7 +109,7 @@ The XIA Pixie16 API software and firmware typically comes packaged in a gzipped 
 mkdir /opt/xia
 cd /opt/xia
 tar xzf *-*-*-*b*m-*.tgz
-ln -s *-*-*-*b*m-*.tgz current
+ln -s *-*-*-*b*m-* current
 ```
 
 The software can now be built using the following:
