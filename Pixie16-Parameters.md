@@ -17,7 +17,7 @@ This page discusses some of the essential Pixie Parameters as outlined below.
 
 # Module Parameters
 ## TrigConfigX
-[TrigConfig Calculator](https://docs.google.com/spreadsheets/d/1rPuIo_CcfvD1I82NLoBM1_nSO9GL91o7DXInRkPl4po/edit?usp=sharing)
+[TrigConfig Calculator](https://docs.google.com/spreadsheets/d/1MBMPECTREcBBN0dOsv1T-JwnDB0fZFEa7NFZ1L5QsdE)
 
 # Channel Parameters
 This section describes the Pixie16 channel parameters including those related to the trigger (fast) and energy (slow) trapezoidal filters that do the initial processing of signals.
