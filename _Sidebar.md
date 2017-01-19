@@ -4,6 +4,7 @@
 * [[FAQ]]
 * [[Installation]]
  * [Third Party Packages](Third-Party-Packages)
+* [Pixie16 Parameters](Pixie16-Parameters)
 * [Trigger Configuration](Trigger-Configuration)
 * [[Troubleshooting]]
     * [Installation](Troubleshooting-Installation) 
