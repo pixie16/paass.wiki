@@ -12,6 +12,8 @@ This page discusses some of the essential Pixie Parameters as outlined below.
  * [Energy Risetime](#energy_risetime) `ENERGY_RISETIME`
  * [Energy Flattop](#energy_flattop) `ENERGY_FLATTOP`
  * [Tau](#tau) `TAU`
+ * Trace Length `TRACE_LENGTH`
+ * Trace Delay `TRACE_DELAY`
 * Channel Timing Parameters
 
 
