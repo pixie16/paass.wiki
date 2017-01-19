@@ -9,8 +9,8 @@ This page discusses some of the essential Pixie Parameters as outlined below.
  * [Trigger Risetime](#trigger_risetime) `TRIGGER_RISETIME`
  * [Trigger Flattop](#trigger_flattop) `TRIGGER_FLATTOP`
  * [Trigger Threshold](#trigger_threshold) `TRIGGER_THRESHOLD`
- * [Energy Risetime](#energy_risetime) `TRIGGER_RISETIME`
- * [Energy Flattop](#energy_flattop) `TRIGGER_FLATTOP`
+ * [Energy Risetime](#energy_risetime) `ENERGY_RISETIME`
+ * [Energy Flattop](#energy_flattop) `ENERGY_FLATTOP`
  * [Tau](#tau) `TAU`
 * Channel Timing Parameters
 
