@@ -5,6 +5,8 @@ The installation is broken down into the following sections
  * [Required Packages](#required-packages)
  * [Highly Recommended Packages](#highly-recommended-packages)
 * [PLX API](#plx-api)
+ * [Load / Unload the PLX Driver](#load-unload-the-plx-driver)
+ * [Startup Service](#startup-service)
 * [XIA Pixie16 API](#xia-pixie16-api)
 * [PAASS](#paass)
 
@@ -75,7 +77,7 @@ cd Driver
 ./builddriver 9054
 ```
 
-## Load / Unloading the PLX Driver.
+## Load / Unload the PLX Driver
 The following section describes how to load or unload the PLX driver. This does not need to be done during installation, but is required prior to attempting to communicate with a Pixie16 system. Instead of performing the following procedure we suggest you setup a [startup service](#startup-service) which will handle loading the driver at boot time as described in the next section.
 
 The PLX driver can be loaded / unloaded by using the `Bin/Plx_load` or `Bin/Plx_unload` commands. The `PLX_SDK_DIR` environment variable must be set. We can use the following command to set the variable for one time use and run the command.
