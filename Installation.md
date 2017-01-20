@@ -5,7 +5,7 @@ The installation is broken down into the following sections
  * [Required Packages](#required-packages)
  * [Highly Recommended Packages](#highly-recommended-packages)
 * [PLX API](#plx-api)
- * [Load / Unload the PLX Driver](#load-unload-the-plx-driver)
+ * [Load / Unload the PLX Driver](#load--unload-the-plx-driver)
  * [Startup Service](#startup-service)
 * [XIA Pixie16 API](#xia-pixie16-api)
 * [PAASS](#paass)
