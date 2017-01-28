@@ -1,13 +1,18 @@
 * [[Home]]
-* [[Quick Start]]
+* Quick Start
   * [utkscan](Quick-Start-UTKScan)
 * [[FAQ]]
 * [[Installation]]
- * [Third Party Packages](Third-Party-Packages)
-* [Pixie16 Parameters](Pixie16-Parameters)
-* [Trigger Configuration](Trigger-Configuration)
+    * [DAQ](Installation)
+    * [Scan](Installing-Utkscan)
+    * [Third Party Packages](Third-Party-Packages)
+* Pixie-16 Configuration
+    * [Firmware](Pixie-Firmware-Information)
+    * [Parameters](Pixie16-Parameters)
+    * [Trigger](Trigger-Configuration)
 * [[Troubleshooting]]
     * [Installation](Troubleshooting-Installation) 
     * [Booting](Troubleshooting-Pixie16msg)
     * [utkscan](Troubleshooting-Utkscan)
+* [[Developers]]
 * [[How To]]
