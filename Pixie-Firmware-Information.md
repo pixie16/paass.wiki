@@ -1,26 +1,44 @@
 #General Information
-The Pixie Firmware files consists of four files:
-* firmware/fippixie16...bin
-* firmware/syspixie16...bin
-* dsp/Pixie16DSP...var
-* sdp/Pixie16DSP...ldr
+We obtain the firmware for the Pixie16 modules directly from XIA. This 
+firmware contains proprietary information. If you are working with the UTK 
+group, you may be able to obtain a copy of the firmware from your contact. 
+Otherwise you will need to contact XIA directly. 
 
-These files are specific to a certain type of module (ADC resolution and clock speed). In addition, there are multiple types of triggering schemes. There is a general firmware as well as additional specialized firmware to do specific tasks, such as the VANDLE firmware.
+##Firmware Files
+###FPGA
+* firmware/fippixie16_XXXX.bin
+* firmware/syspixie16_XXXX.bin
+###DSP
+* dsp/Pixie16DSP_XXXX.var
+* sdp/Pixie16DSP_XXXX.ldr
 
-#Currently Recognized DSP Firmware
-* R17562 is valid from 12/15/2010 to 09/26/2011 (**ONLY Used with 100 MS/s**)
-* R20466 is valid from 09/26/2011 to 06/11/2013 (**ONLY Used with 250 MS/s**)
-* R27361 is valid from 06/11/2013 to 02/15/2014 (**ONLY Used with 250 MS/s**)
-* R29432 is valid from 02/15/2014 to 07/28/2014
-* R30474, R30980, R30981 is valid from 07/28/2014 to 03/08/2016
-* R29432 is valid from 03/08/2016
+These files are specific to a certain type of module (ADC resolution and 
+clock speed). The triggering schemes, list mode data formats, pile-up 
+rejection, etc. **XIA recommends alwyas using the most recent firmware 
+version.** Some detector systems (e.g. VANDLE) have specialized firmware. 
+These firmware are discussed below.  
 
-**These dates do not imply that the particular data set being analyzed was taken with the expected firmware. These dates are meant only to help guide the user if they do not know the particular firmware that was used to obtain their data set.**
+##Currently Recognized DSP Firmware
+Unless otherwise specified, each one of these releases marks a change in the 
+List Mode Data (LMD) format. These version numbers are used in conjunction 
+with  
 
-#Specific notes on Firmware
-We should update this section to include some of the information contained in the 
-##VANDLE Specific
+| Version Number | Release Date  | Sampling Frequencies | Bit Resolutions | 
+|:---:|:---:|:---:|:---:|
+| 17562 | 12/15/2010 | 100       | 12 |
+| 20466 | 09/26/2011 | 250       | 12 |
+| 27361 | 06/11/2013 | 250       | 12 |
+| 29432 | 02/15/2014 | 100, 250, 500 | 12, 14 |
+| 30474 | 07/28/2014 | 100, 250, 500 | 12, 14 |
+| 30980 | 10/01/2014 | 100, 250, 500 | 12, 14 |
+| 20981 | 10/01/2014 | 100, 250, 500 | 12, 14 |
+| 29432 | 03/08/2016 | 100, 250, 500 | 12, 14, 16 |
+**NOTE : 30474, 30980 and 30981 have identical data formats.**
 
+#Specific firmware versions
+These firmware revisions were developed specifically for an experiment or for
+ a detector system.
+##VANDLE
 * 2012-11-08
 * 2014-10-09 - VANDLE v1.2 - Released for ATLAS 2014 - Added double ended Beta detectors.
 * 2014-11-25 - VANDLE v1.2 - Released for 19F(a,n) at HRIBF - Extended timing windows to maximum memory sizes.
