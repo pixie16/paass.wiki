@@ -8,6 +8,7 @@ Otherwise you will need to contact XIA directly.
 ###FPGA
 * firmware/fippixie16_XXXX.bin
 * firmware/syspixie16_XXXX.bin
+
 ###DSP
 * dsp/Pixie16DSP_XXXX.var
 * sdp/Pixie16DSP_XXXX.ldr
