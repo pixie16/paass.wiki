@@ -43,5 +43,3 @@ These firmware revisions were developed specifically for an experiment or for
 * 2014-10-09 - VANDLE v1.2 - Released for ATLAS 2014 - Added double ended Beta detectors.
 * 2014-11-25 - VANDLE v1.2 - Released for 19F(a,n) at HRIBF - Extended timing windows to maximum memory sizes.
 * 2016-02-02 - VANDLE v1.3 - Released for HRIBF 2016 - Added single ended neutron detectors and gamma ray trace rejection.
-
-
