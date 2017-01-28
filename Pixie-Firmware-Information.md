@@ -22,8 +22,7 @@ These firmware are discussed below.
 ##Currently Recognized DSP Firmware
 Unless otherwise specified, each one of these releases marks a change in the 
 List Mode Data (LMD) format. These version numbers are used in conjunction 
-with the sampling frequency and the bit resolution to decode and analyze data
- taken with the firmware. 
+with the sampling frequency and the bit resolution to decode and analyze data. 
 
 | Version Number | Release Date  | Sampling Frequencies | Bit Resolutions | 
 |:---:|:---:|:---:|:---:|
