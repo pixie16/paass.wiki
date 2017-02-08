@@ -23,7 +23,7 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
 * Spectrum IDs use namespaces as appropriate and constant names like `D_ENERGY` (1D) or `DD_TIME_ENERGY` (2D, time (y) vs. energy (x))
 
 ##Includes
-* They take the following form `__FILENAME_HPP__` and **must** be in every header.
+* **Every** include file (.hpp) must have an include guard. Include guards take the following form: `__FILENAME_HPP__`.
 * Includes should be ordered by system wide and then code specific and be alphabetical. 
 * C include and C++ includes should be separated 
 
