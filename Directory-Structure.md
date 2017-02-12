@@ -1,7 +1,4 @@
 #Introduction
-This page outlines the directory structure new users encounter when they 
-clone the repository. This page may become stale from time to time. 
-
 **This information is valid for the dev branch only.** 
 
 #Files
