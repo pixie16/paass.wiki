@@ -15,4 +15,6 @@
     * [Booting](Troubleshooting-Pixie16msg)
     * [utkscan](Troubleshooting-Utkscan)
 * [[Developers]]
+    * [[Style-Guidelines]]
+    * [[Unit-Testing]]
 * [[How To]]
