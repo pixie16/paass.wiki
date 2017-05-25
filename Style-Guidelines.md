@@ -1,6 +1,6 @@
 Unfortunately, there is no one universal coding standard for C++. Depending on who you ask you will find different rules on how to style things. As a base for this discussion I refer you to [C++ Coding Standard](http://www.possibility.com/Cpp/CppCodingStandard.html). This guide has in general some of the more common style choices we have in this software. The list below details some of the exceptions and summaries to this style. 
 
-##Classes 
+## Classes 
 * Classes are things: `ExampleClass`
 * Methods/functions are actions : `DoSomething()`
 * Implementation of classes in files with the same name as the class: `VandleProcessor` defined in VandleProcessor.hpp/cpp
@@ -8,7 +8,7 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
 * Private class variables and members are appended with an underscore `myVariable_`
 * The order of class methods/variables will be public, protected, private
 
-##Naming Things
+## Naming Things
 * New Experiment Processors will be named after the experiment number, identifier, etc. Failing that use the facility and the date. Examples: IS600Processor, JaeaDec2015Processor, etc. 
 * New Detector Processors will be named after the type of detector that they are processing. Ex. VandleProcessor, DssdProcessor, etc. **make sure that you are not duplicating things that can be handled in other processors**
 * Variables have names like `myVariable`
@@ -22,7 +22,7 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
 * Typedefs with simple names like `word_t`
 * Spectrum IDs use namespaces as appropriate and constant names like `D_ENERGY` (1D) or `DD_TIME_ENERGY` (2D, time (y) vs. energy (x))
 
-##Includes
+## Includes
 * **Every** include file (.hpp) must have an include guard. Include guards take the following form: `_PAASS_FILENAME_HPP_`.
 * Includes should be ordered by system wide and then code specific and be alphabetical. 
 * C include and C++ includes should be separated 
@@ -34,7 +34,7 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
         
         #include "ChanEvent.hpp"
 
-##Formatting
+## Formatting
 * When using curly braces ({}) the opening brace will be on the same line as the call: 
         
         if(dosomething) {
@@ -43,4 +43,4 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
 
 * Indentation will be done with 4 spaces, do not use a tab character. Ensure that your editor is setup to replace 
 tabs with spaces!!
-* Lines are no more than 80 characters long, see [here](http://rdingwall.com/2008/05/31/is-the-80-character-line-limit-still-relevant/).
+* Lines are no more than 130 characters long.
