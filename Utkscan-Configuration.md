@@ -1,0 +1,397 @@
+#Utkscan Configuration 
+## Introduction
+Utkscan requires a configuration file. This guide will walk you through all of the
+various nodes that can be present in the file. 
+
+## Configuration Node
+This is the opening of the XML file. The configuration node is the root node for the 
+file. If the configuration node is missing, then the entire thing goes belly up.
+### Example
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+    <!-- All of the other nodes must go within this node -->
+</Configuration>
+```
+
+## Author Node
+This node is not used by the software in any way. This node simply serves as a record of who to ~~blame~~ contact in 
+the event that you want to use this configuration file. The date, if kept current, can serve as a fingerprint for how
+ out of date you might be. 
+ 
+### Example
+```xml
+<Author>
+<Name>S. V. Paulauskas</Name>
+<Email>stanpaulauskas AT gmail DOT com</Email>
+<Date>June 4, 2017</Date>
+</Author>
+```
+## Description Node
+This node contains a description of your experiment. You can add all kinds of information into this node that you may
+ want to keep associated with this configuration file. 
+ 
+### Example
+```xml
+<Description>
+A timing setup to measure time difference between two pulser signals
+</Description>
+```
+
+## Global Node
+The Global node contains only three options. The Revision and EventWidth nodes are both critical nodes, and the 
+program will throw an ```invalid_argument``` if they are missing. 
+
+### Fields
+#### Revision **REQUIRED**
+This node has an attribute called ```value``` that can take any value of A, D or F. This should match the format of the 
+data that you are attempting to analyze.
+
+#### EventWidth **REQUIRED**
+EventWidth has two attributes: ```unit``` and ```value```. The ```unit``` can be s, ms, us or ns. ```value``` can 
+take any positive floating point value. 
+
+#### HasRaw
+This will enable or disable plotting of the raw histograms 1-1900 in the DAMM histogram. You will still get most of 
+the 1800 IDs since they are always useful. It has a single attribute, ```value```, that is a boolean. 
+
+### Example
+```xml
+<Global>
+    <Revision version="F"/>
+    <EventWidth unit="s" value="1e-6"/>
+    <HasRaw value="true"/>
+</Global>
+```
+## Reject Node
+The Reject node sets rejection regions for the data. More than one rejection region can be defined. The values are 
+always provided in **seconds**. Any events that arrive within the specified time windows will be ignored and skipped 
+by the analysis. They will still be unpacked.
+
+### Example
+```xml
+<Reject>
+   <Time start="300" end="500"/>
+   <Time start="10000" end="16000"/>
+</Reject>
+```
+## DetectorDriver Node
+The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. 
+ Add
+``` xml
+    <Process name="SomethingProcessor"/>
+```
+and
+```xml
+    <Analyzer name="SomethingAnalyzer"/>
+```
+for each processor or analyzer you want to use.
+
+List of known Processors:
+* BetaScintProcessor
+* DoubleBetaProcessor
+* GeProcessor
+   * optional attributes and their default values:
+  * gamma_threshold="1.0"
+  * low_ratio="1.0"
+  * high_ratio="3.0"
+  * sub_event="100e-9"
+  * gamma_beta_limit="200e-9"
+  * gamma_gamma_limit="200e-9"
+  * cycle_gate1_min="0.0"
+  * cycle_gate1_max="0.0"
+  * cycle_gate2_min="0.0"
+  * cycle_gate2_max="0.0"
+* GeCalibProcessor
+   * optional attributes and their default values:
+  * gamma_threshold="1.0"
+  * low_ratio="1.0"
+  * high_ratio="3.0"
+* Hen3Processor
+* IonChamberProcessors
+* LiquidScintProcessor
+* LogicProcessor
+   * optional attributes and their default values:
+  * double_stop="False"
+  * double_start="False"
+* NeutronScintProcessor
+* PositionProcessor
+* SsdProcesssor
+* TeenyVandleProcessor
+* TemplateProcessor
+* VandleProcessor (if no types given defaults to small)
+* Mandatory attributes and their defaults:
+* types="small" (comma separated list of types)
+* small
+* medium
+* big
+With useroot compiler flag:
+* RootProcessor
+ List of known Analyzers:
+* CfdAnalyzer
+* FittingAnalyzer
+* Required Argument: type="XXX" (currently only gsl supported)
+* TraceFilterAnalyzer
+* TauAnalyzer
+* TracePlotter
+* TraceExtractor
+* WaaAnalyzer
+* WaveformAnalyzer
+
+``` xml
+<DetectorDriver>
+<Analyzer name="WaveformAnalyzer"/>
+<Analyzer name="FittingAnalyzer" type="gsl"/>
+<Processor name="TemplateProcessor"/>
+<Processor name="GeProcessor"/>
+<Processor name="TemplateExpProcessor"/>
+</DetectorDriver>
+```
+## Map Node
+ Channels map. This section replaces the map.txt (map2.txt) and cal.txt
+ files. For each channel in each module that you want to use in
+ analysis you must assign some physical detector type (and subtype)
+ which is known to the pixie_scan (see DetectorLibrary.cpp).
+ A channel may be also calibrated (by default a raw channel number
+ from adc is used) or corrected against walk (by default walk
+ correction is equal to 0).
+
+ The root element (<Map>) may have attributes changing the verbosity
+ level during loading of the configuration in this section. These are
+ * verbose_map - Loaded modules and channels
+ * verbose_calibration - Calibration
+ * verbose_walk - Walk correction
+ Each attribute default to False, if change to True will show more
+ messages concerning loaded parameters etc.
+
+The code recognizes the following calibrations:
+Energy:
+* raw - non-calibrated (also used when no calibration specified)
+* off - turn channel off (returns always 0)
+* linear - requires 2 parameters
+* quadratic - requires 3 parameters
+* cubic - requires 4 parameters
+* polynomial - more general but slightly slower then the
+two above - requires at least 1 parameter
+* hyplin - f(x) = a0/x + a1 + a2*x , suitable if problems with
+low channels are encountered - requires 3 parameters
+Time Walk:
+* None - returns always 0
+* A - f(x) = a0 + a1 / (a2 + x) + a3 * exp(-x/a4), derived for
+the ge detectors at 85-86Ga experiment - requires 5 parameters
+* B1 - f(x) = a0 + (a1 + a2 / (x + 1)) *  exp(-x / a4)
+This model was developed for the ge detectors at 93Br
+experiment. Use it for the low energy part of spectra. For
+the high energy part use B2 model.
+* B2 f(x) = a0 + a1 *  exp(-x / a2)
+This function is the second part of 'B' model developed
+for the 93Br experiment
+Note that walk models parameters are intended to operate on natural
+units i.e. raw channel numbers and pixie time tics.
+
+Both calibration and walk correction operate on some range and
+there might be any number of ranges defined for the channel.
+The code does not check if a range overlaps with another. For a given
+channel number the first (in order of appearance) matching range will be
+used.
+If no min/max is specified, a 0 to infinity range is assumed (where
+infinity is a largest double precision floating point number on a
+given machine).
+
+This node contains information necessary for the high resolution fitting of traces. 
+Recognized Parameters:
+* SigmaBaselineThresh - The maximum acceptable standard deviation of the trace baseline for the analysis.
+* SiPmtSigmaBaselineThresh - The maximum acceptable standard deviation of the trace baseline for SiPm fast signals.
+* Parameters - Fitting parameters for the standard VANDLE fitting function. The name should correspond to a detector 
+type:subtype combination defined in the map. 
+ NOTE: There is currently no error checking on the units for these
+ parameters. It up to the user to make sure they are correct!!
+ 
+This node contains information related to traces. All of the information
+input into this node related to times should be in nanoseconds (ns). 
+ 	 
+Recognized parameters: 
+* DiscriminationStart - The starting point referenced from the max value in trace for pulse shape discrimination sums. Default = 3;
+* TrapezoidalWalk - The "walk" of the trapezoidal filter in ns. This is 
+ 	 used when finding the waveform in the trace. It 
+ 	 accounts for the fact that low amplitude signals 
+ 	 come later in the trace. Default = 266
+* TraceDelay - The value of the trace delay from the set file used to 
+ 	take the data. No Default value
+* TraceLength - How long the traces are. Taken from the set file. No 
+ 	 Default value
+* QdcCompression - Compression value for the trace QDC used when 
+  	plotting into DAMM histograms. Can be used to make 
+ 	histograms smaller. Default value is 1.0
+* Waveform Range - The range that the waveform has in the trace. It is taken as [MaxPosition - Low, MaxPosition+High]. Default value is [5,10].
+* TrapFilters - Parameters for the two trapezoidal filters used in conjunction with TraceFilter. There is a trigger and energy filter. They work nearly identically to Pixie.
+
+An example below shows the main features of the Map node.
+
+```xml
+<Trigger l="125" g="125" t="10" unit="ns"/>
+<Energy l="300" g="300" t="50" unit="ns"/>
+
+<Map verbose_map="True" verbose_calibration="True" verbose_walk="True">
+
+<Module number="0">
+<Channel number="0" type="ge" subtype="clover_high">
+<Calibration model="quadratic" min="0" max="100">
+-0.912 0.625 1.2390e-5
+</Calibration>
+<Calibration model="linear" min="100">
+0.1 0.515
+</Calibration>
+<WalkCorrection model="A">
+2.322 12487.727 432.257 19.268 140.189
+</WalkCorrection>
+</Channel>
+
+<Channel number="1" type="beta_scint"
+ subtype="beta" location="5"
+ tag1="12" tag2="3">
+</Channel>
+
+...
+</Module>
+
+<Module number="1">
+...
+</Module>
+
+...
+</Map>
+
+<Map verbose_calibration="False" verbose_map="False" verbose_walk="False">
+<Module number="0">
+<Channel number="0" type="template" subtype="start"></Channel>
+<Channel number="1" type="template" subtype="stop"></Channel>
+</Module>
+<Module number="1">
+<Channel number="0" type="ge" subtype="clover_high"></Channel>
+<Channel number="1" type="ge" subtype="clover_high"></Channel>
+<Channel number="2" type="ge" subtype="clover_high"></Channel>
+<Channel number="3" type="ge" subtype="clover_high"></Channel>
+<Channel number="6" type="pulser" subtype="start"></Channel>
+<Channel number="7" type="pulser" subtype="stop"></Channel>
+</Module>
+<Module number="6">
+<Channel number="0" type="ignore" subtype="ignore"></Channel>
+</Module>
+</Map>
+```
+
+## TimeCalibration Node
+Information for time calibrations are set here. 
+	This includes all the VANDLE Bars, liquid scintillators,
+etc. Eventually, this will be updated and expanded based on
+different VANDLE orientations (i.e. parallel/perpendicular to beam)
+
+NOTE: We currently do no error checking to make sure that an equivalent
+bar is defined in the Map. This will be fixed in the future. For now,
+the user is expected to pay attention!
+
+```xml
+<TimeCalibration verbose_timing="False">
+<Vandle>
+<small>
+<Bar number="25" lroffset="8.28441" z0="100.2" xoffset="0"
+ zoffset="0">
+<TofOffset location="0" offset="121.61232"/>
+</Bar>
+</small>
+</Vandle>
+</TimeCalibration>
+```
+
+## Vandle Node
+This node contains a lot of physical information that will be useful 
+in the analysis. At the moment it mostly contains information that is
+used for timing analysis for VANDLE bars. 
+
+NOTE: There is currently no error checking on the units for these parameters. 
+It up to the user to make sure they are correct!!
+
+### Recognized parameters:
+* SpeedOfLightSmall - Speed of light in a small VANDLE module in cm/ns
+* SpeedOfLightMedium - Speed of light in a medium VANDLE module in cm/ns
+* SpeedOfLightBig - Speed of light in a big VANDLE module in cm/ns
+	 
+### Example
+```xml
+<Vandle>
+<SpeedOfLight unit="cm/ns" value="29.9792458"/>
+<SpeedOfLightSmall unit="cm/ns" value="12.65822"/>
+<SpeedOfLightBig unit="cm/ns" value="15.22998"/>
+</Vandle>
+```
+
+## TreeCorrelator Node
+Create here tree of "places" build of <Place> elements for
+your experiment. Basic places are created automatically from entries
+in the Map section using type_subtype_location pattern.
+
+Root element should be named <TreeCorrelator>.
+Each <Place> element has a following attributes:
+'name' - required, if last token in name
+(tokens are separated by '_')
+characters are in format X-Y,Z where X, Y and Z
+are integers, a whole range X to Y is assumed
+(e.g.  beta_0-1,5,9-10
+will create beta_0, beta_1, beta_5, beta_9 and beta_10 )
+
+Optional attributes:
+'type' - must be one of types defined in PlaceBuilder.cpp
+ (see there) currently available are:
+PlaceDetector, PlaceThreshold, PlaceThresholdOR,
+PlaceCounter, PlaceOR, PlaceAND
+if type is not used or empty (type="") it is assumed that
+place already exists. In particular this is true for all
+basic places created from channels as defined from Map
+'replace' - if set to 'true', will replace existing place with a
+one defined in this element.
+'fifo' - depth of FIFO of place
+'coincidence' - defines type of relation with parent (true of false)
+'low_limit', 'high_limit' - required for PlaceThreshold and
+PlaceThresholdOR defines threshold limits
+(calibrated energy).
+
+see PlaceBuilder for other type of places and attributes.
+
+```xml
+<TreeCorrelator name="root" verbose="False">
+<Place type="PlaceOR" name="Beta" fifo="10">
+<Place type="PlaceThreshold" name="template_start_0"
+   low_limit="10.0" high_limit="16382" fifo="5"
+   replace="true"/>
+</Place>
+
+<Place type="PlaceOR" name="Gamma">
+<Place type="PlaceOR" name="Clover0">
+<Place type="PlaceThreshold" name="ge_clover_high_0-3"
+   low_limit="20.0" high_limit="99999"
+   replace="true"/>
+</Place>
+</Place>
+
+<Place type="PlaceAND" name="GammaWOBeta">
+<Place type="" name="Gamma" coincidence="true"/>
+<Place type="" name="Beta" fifo="10" coincidence="false"/>
+</Place>
+
+<Place type="PlaceDetector" name="TapeMove" reset="false"/>
+<Place type="PlaceDetector" name="Beam" reset="false"/>
+<Place type="PlaceDetector" name="Cycle" reset="false"/>
+</TreeCorrelator>
+```
+
+## Notebook Node
+ Configuration of Notebook object that saves handy notes (things
+ that are not easy to present on graph e.g. single event details)
+ file - file in which the notes are saved
+ mode - 'a' for append, 'r' - for replace mode
+
+```xml
+<NoteBook file='notes.txt' mode='a'/>
+```
+</Configuration>
