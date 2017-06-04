@@ -6,10 +6,13 @@
     * [DAQ](Installation)
     * [Scan](Installing-Utkscan)
     * [Third Party Packages](Third-Party-Packages)
-* Pixie-16 Configuration
-    * [Firmware](Pixie-Firmware-Information)
-    * [Parameters](Pixie16-Parameters)
-    * [Trigger](Trigger-Configuration)
+* Configuration
+    * Acquisition
+        * [Firmware](Pixie-Firmware-Information)
+        * [Parameters](Pixie16-Parameters)
+        * [Trigger](Trigger-Configuration)
+    * Analysis
+        * [Utkscan](Utkscan-Configuration)
 * [[Troubleshooting]]
     * [Installation](Troubleshooting-Installation) 
     * [Booting](Troubleshooting-Pixie16msg)
