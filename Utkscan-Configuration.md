@@ -157,6 +157,13 @@ The Map node has one optional attribute, ```verbose```, which is a boolean. If t
 verbosity will default to ```false```. Setting ```verbose="true"``` will output all Modules/Channels defined in the 
 Map node along with their calibrations and settings.
 
+### Example
+```xml
+<Map verbose="true">
+ <!-- All of the Modules and channels will get defined in here. -->
+</Map>
+```
+
 ### Module Node
 There is one recognized child, ```Module```. The Module node has three attributes : ```number```, ```frequency```,
 and ```firmware```. ```Number``` represents the number of the module in the system (zero counting). For example, the 
@@ -166,43 +173,75 @@ MS/s for Rev F. Finally, ```firmware``` is the version of the firmware that was 
 line. To reiterate, you should either specify the ```firmware``` and ```frequency``` for **all** modules in the 
 configuration file or specify the values in the command line.
 
+### Example
+```xml
+<Module number="0" frequency="250" firmware="30474">
+ <!-- All of the channels will go here. -->
+</Module>
+```
+
 ### Channel Node
 ```Module``` has a single recognized child, ```Channel```. ```Channel``` has four attributes: ```number```, ```type```, 
 ```subtype```, and ```tags```. The first three attributes are required. ```tags``` is an optional attribute that can 
 be used to enable special behavior. You can use any combination of type/subtype in the channel specifications, there is 
 no restriction. Only certain types/subtypes are able to be processed by the predefined processors. Please see the 
-[Detector Driver](#DetectorDriver-Node) section for more information on the types of detectors that the Processors will 
+[Detector Driver](#detectordriver-node) section for more information on the types of detectors that the Processors will 
 process. 
 
 #### Energy Calibrations
 Energy calibrations are used to calibrate the on-board energy, which is stored in the private variable 
-XiaData::energy_. 
+XiaData::energy_. Omitting this node assumes no calibration, and the calibration will return 0. The function 
+coefficients **must** be input in ascending power order. 
 
-| Name       | Free Params | Equation | Notes |
-|------------|:-----------:|:--------:|-------|
-| linear     |      2      |          |       |
-| quadratic  |      3      |          |       |
-| cubic      |      4      |          |       |
-| polynomial |     > 1     |   ![f2]  | Generalized version of first 3; can be slowwww |
-| hyplin     |      3      | f(x) = a0/x + a1 + a2*x | Suitable for low energy calibrations  |
+This node has three attributes: ```model```, ```min```, and  ```max```. Min and max are optional attributes. If the 
+limits  are not provided a range of [0,inf] will be assumed. Multiple ranges can be defined, and they can overlap. If 
+ranges overlap then we use the first defined model. 
 
+| Name       | Free Params | Equation      | Notes |
+|------------|:-----------:|:-------------:|-------|
+| linear     |      2      | ![eqn:line]   |       |
+| quadratic  |      3      | ![eqn:quad]   |       |
+| cubic      |      4      | ![eqn:cube]   |       |
+| polynomial |      n      | ![eqn:poly]   | Generalized version of first 3; can be slowwww |
+| hyplin     |      3      | ![eqn:hyplin] | Suitable for low energy calibrations  |
+[eqn:line]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x
+[eqn:quad]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x+a_2*x^2
+[eqn:cube]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x+a_2*x^2+a_3*x^3
+[eqn:poly]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x...a_n*x^n
+[eqn:hyplin]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0/x+a_1+a_2*x
 
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=E_k=mc^2-m_0c^2
-
-* raw - non-calibrated (also used when no calibration specified)
-* off - turn channel off (returns always 0)
-* linear - requires 2 parameters
-* quadratic - requires 3 parameters
-* cubic - requires 4 parameters
-* polynomial - more general but slightly slower then the two above - requires at least 1 parameter
-* hyplin - f(x) = a0/x + a1 + a2*x , suitable if problems with low channels are encountered - requires 3 parameters
+##### Example
+```xml
+<Calibration model="quadratic" min="0" max="100">
+    -0.912 0.625 1.2390e-5
+</Calibration>
+```
 
 #### Walk Calibrations
+Walk calibrations adjust for time walk in the on-board trigger filter. If you are performing timing using the trigger 
+filter or the high resolution timing then you should consider a walk correction. Omitting this node assumes no 
+calibration, and the calibration will return 0. The function coefficients **must** be input in ascending power order. 
+
+This node has three attributes: ```model```, ```min```, and  ```max```. Min and max are optional attributes. If the 
+limits  are not provided a range of [0,inf] will be assumed. Multiple ranges can be defined, and they can overlap. If 
+ranges overlap then we use the first defined model. 
+
+| Name | Free Params | Equation      | Notes |
+|------|:-----------:|:-------------:|-------|
+| A    |      5      | ![eqn:line]   |       |
+| B1   |      4      | ![eqn:quad]   |       |
+| B2   |      2      | ![eqn:cube]   |       |
+| VS   |      0      | ![eqn:poly]   | Generalized version of first 3; can be slowwww |
+| VD   |      0      | ![eqn:hyplin] | Suitable for low energy calibrations  |
+[eqn:A]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1/(a_2+x)+a_3*exp(-x/a_4)
+[eqn:B1]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+(a_1+a_2/(x+1))*exp(-x/a_4)
+[eqn:B2]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*exp(-x/a_2)
+
 Time Walk:
 * None - returns always 0
-* A - f(x) = a0 + a1 / (a2 + x) + a3 * exp(-x/a4), derived for
+* A - , derived for
 the ge detectors at 85-86Ga experiment - requires 5 parameters
-* B1 - f(x) = a0 + (a1 + a2 / (x + 1)) *  exp(-x / a4)
+* B1 - 
 This model was developed for the ge detectors at 93Br
 experiment. Use it for the low energy part of spectra. For
 the high energy part use B2 model.
@@ -211,6 +250,15 @@ This function is the second part of 'B' model developed
 for the 93Br experiment
 Note that walk models parameters are intended to operate on natural
 units i.e. raw channel numbers and pixie time tics.
+
+##### Example
+```xml
+<Channel number="0" type="" subtype="" tags="">
+<WalkCorrection model="A">
+    2.322 12487.727 432.257 19.268 140.189
+</WalkCorrection>
+</Channel>
+```
 
 Both calibration and walk correction operate on some range and
 there might be any number of ranges defined for the channel.
@@ -221,6 +269,8 @@ If no min/max is specified, a 0 to infinity range is assumed (where
 infinity is a largest double precision floating point number on a
 given machine).
 
+#### Fit Node
+
 This node contains information necessary for the high resolution fitting of traces. 
 Recognized Parameters:
 * SigmaBaselineThresh - The maximum acceptable standard deviation of the trace baseline for the analysis.
@@ -230,6 +280,7 @@ type:subtype combination defined in the map.
  NOTE: There is currently no error checking on the units for these
  parameters. It up to the user to make sure they are correct!!
  
+#### Trace Node
 This node contains information related to traces. All of the information
 input into this node related to times should be in nanoseconds (ns). 
  	 
@@ -248,6 +299,17 @@ Recognized parameters:
  	histograms smaller. Default value is 1.0
 * Waveform Range - The range that the waveform has in the trace. It is taken as [MaxPosition - Low, MaxPosition+High]. Default value is [5,10].
 * TrapFilters - Parameters for the two trapezoidal filters used in conjunction with TraceFilter. There is a trigger and energy filter. They work nearly identically to Pixie.
+
+#### Cfd Node
+
+#### Filter Node
+
+#### Example
+```xml
+
+```
+
+
 
 An example below shows the main features of the Map node.
 
