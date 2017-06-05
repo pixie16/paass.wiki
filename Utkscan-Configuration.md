@@ -227,31 +227,19 @@ This node has three attributes: ```model```, ```min```, and  ```max```. Min and 
 limits  are not provided a range of [0,inf] will be assumed. Multiple ranges can be defined, and they can overlap. If 
 ranges overlap then we use the first defined model. 
 
+These models expect times to be in pixie "natural" units, i.e. clock-ticks. 
+
 | Name | Free Params | Equation      | Notes |
 |------|:-----------:|:-------------:|-------|
-| A    |      5      | ![eqn:A]  |       |
-| B1   |      4      | ![eqn:B1] |       |
-| B2   |      2      | ![eqn:B2] |       |
-| VS   |      0      |           | Generalized version of first 3; can be slowwww |
-| VD   |      0      |           | Suitable for low energy calibrations  |
+| A    |      5      | ![eqn:A]  | Derived for Clovers/Betas in ^85,86^Ga exp. |
+| B1   |      4      | ![eqn:B1] | For low energy Clovers/Beta in ^93^Br |
+| B2   |      2      | ![eqn:B2] | For mid-high energy Clovers/Beta in ^93^Br |
+| VS   |      0      |           | For use with vandle/small w/ "default" fit parameters, Rev F |
+| VD   |      0      |           | For use with vandle/small w/ "default" fit parameters, Rev D  |
 
 [eqn:A]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1/(a_2%2Bx)%2Ba_3*exp(-x/a_4)
 [eqn:B1]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2B(a_1%2Ba_2/(x%2B1))*exp(-x/a_4)
 [eqn:B2]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1*exp(-x/a_2)
-
-Time Walk:
-* None - returns always 0
-* A - , derived for
-the ge detectors at 85-86Ga experiment - requires 5 parameters
-* B1 - 
-This model was developed for the ge detectors at 93Br
-experiment. Use it for the low energy part of spectra. For
-the high energy part use B2 model.
-* B2 f(x) = a0 + a1 *  exp(-x / a2)
-This function is the second part of 'B' model developed
-for the 93Br experiment
-Note that walk models parameters are intended to operate on natural
-units i.e. raw channel numbers and pixie time tics.
 
 ##### Example
 ```xml
@@ -261,15 +249,6 @@ units i.e. raw channel numbers and pixie time tics.
 </WalkCorrection>
 </Channel>
 ```
-
-Both calibration and walk correction operate on some range and
-there might be any number of ranges defined for the channel.
-The code does not check if a range overlaps with another. For a given
-channel number the first (in order of appearance) matching range will be
-used.
-If no min/max is specified, a 0 to infinity range is assumed (where
-infinity is a largest double precision floating point number on a
-given machine).
 
 #### Fit Node
 
