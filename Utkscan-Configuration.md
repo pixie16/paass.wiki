@@ -1,11 +1,11 @@
-## Introduction
-Utkscan requires a configuration file. This guide will walk you through all of the
-various nodes that can be present in the file. 
+# Introduction
+Utkscan requires a configuration file. This guide will walk you through all of the various nodes that can be present 
+in the file. 
 
-## Configuration Node
-This is the opening of the XML file. The configuration node is the root node for the 
-file. If the configuration node is missing, then the entire thing goes belly up.
-### Example
+# Configuration Node
+This is the opening of the XML file. The configuration node is the root node for the file. If the configuration node 
+is missing, then the entire thing goes belly up.
+## Example
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Configuration>
@@ -13,12 +13,12 @@ file. If the configuration node is missing, then the entire thing goes belly up.
 </Configuration>
 ```
 
-## Author Node
+# Author Node
 This node is not used by the software in any way. This node simply serves as a record of who to ~~blame~~ contact in 
 the event that you want to use this configuration file. The date, if kept current, can serve as a fingerprint for how
  out of date you might be. 
  
-### Example
+## Example
 ```xml
 <Author>
     <Name>S. V. Paulauskas</Name>
@@ -26,35 +26,35 @@ the event that you want to use this configuration file. The date, if kept curren
     <Date>June 4, 2017</Date>
 </Author>
 ```
-## Description Node
+# Description Node
 This node contains a description of your experiment. You can add all kinds of information into this node that you may
  want to keep associated with this configuration file. 
  
-### Example
+## Example
 ```xml
 <Description>
 A timing setup to measure time difference between two pulser signals
 </Description>
 ```
 
-## Global Node
+# Global Node
 The Global node contains only three options. The Revision and EventWidth nodes are both critical nodes, and the 
-program will throw an ```invalid_argument``` if they are missing. 
+program will throw an `invalid_argument` if they are missing. 
 
-### Fields
-#### Revision **REQUIRED**
-This node has an attribute called ```value``` that can take any value of A, D or F. This should match the format of the 
+## Fields
+### Revision **REQUIRED**
+This node has an attribute called `value` that can take any value of A, D or F. This should match the format of the 
 data that you are attempting to analyze.
 
-#### EventWidth **REQUIRED**
-EventWidth has two attributes: ```unit``` and ```value```. The ```unit``` can be s, ms, us or ns. ```value``` can 
+### EventWidth **REQUIRED**
+EventWidth has two attributes: `unit` and `value`. The `unit` can be s, ms, us or ns. `value` can 
 take any positive floating point value. 
 
-#### HasRaw
+### HasRaw
 This will enable or disable plotting of the raw histograms 1-1900 in the DAMM histogram. You will still get most of 
 the 1800 IDs since they are always useful. It has a single attribute, ```value```, which is a boolean. 
 
-### Example
+## Example
 ```xml
 <Global>
     <Revision version="F"/>
@@ -62,25 +62,25 @@ the 1800 IDs since they are always useful. It has a single attribute, ```value``
     <HasRaw value="true"/>
 </Global>
 ```
-## Reject Node
+# Reject Node
 The Reject node sets rejection regions for the data. More than one rejection region can be defined. The values are 
 always provided in **seconds**. Any events that arrive within the specified time windows will be ignored and skipped 
 by the analysis. They will still be unpacked.
 
-### Example
+## Example
 ```xml
 <Reject>
    <Time start="300" end="500"/>
    <Time start="10000" end="16000"/>
 </Reject>
 ```
-## DetectorDriver Node
+# DetectorDriver Node
 The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. It 
-is one of the most important nodes if you want to do any complicated analysis. There are two children ```Processor```
- and ```Analyzer```. Analyzers are responsible for performing trace analysis. Processors perform detector specific 
+is one of the most important nodes if you want to do any complicated analysis. There are two children `Processor`
+ and `Analyzer`. Analyzers are responsible for performing trace analysis. Processors perform detector specific 
  analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis.
 
-### List of known Processors:
+## List of known Processors:
 * BetaScintProcessor
   * gamma_beta_limit = "200.e-9"
   * energy_contraction = "1.0"
@@ -124,7 +124,7 @@ is one of the most important nodes if you want to do any complicated analysis. T
     * compression="1." - Sets the compression factor for the QDC.
 * RootProcessor
 
-### List of known Analyzers:
+## List of known Analyzers:
 **Note: If the Cfd, Fitting or WaaAnalyzers are defined you must also include the WaveformAnalyzer.**
 
 * CfdAnalyzer
@@ -137,7 +137,7 @@ is one of the most important nodes if you want to do any complicated analysis. T
 * WaaAnalyzer
 * WaveformAnalyzer
 
-### Example
+## Example
 ``` xml
 <DetectorDriver>
     <Analyzer name="WaveformAnalyzer"/>
@@ -148,55 +148,83 @@ is one of the most important nodes if you want to do any complicated analysis. T
 </DetectorDriver>
 ```
 
-## Map Node
+# Map Node
 The map node is most likely the most important node contained in the configuration file. Use it to map Module/Channel 
 combinations to a specific type/subtype of detector. There are quite a number of options here and this can be the 
 biggest source of headaches for users. Read this section carefully and let us know if you find any errors.  
  
-The Map node has one optional attribute, ```verbose```, which is a boolean. If this attribute is omitted then the 
-verbosity will default to ```false```. Setting ```verbose="true"``` will output all Modules/Channels defined in the 
+The Map node has one optional attribute, `verbose`, which is a boolean. If this attribute is omitted then the 
+verbosity will default to `false`. Setting `verbose="true"` will output all Modules/Channels defined in the 
 Map node along with their calibrations and settings.
 
-### Example
+## Example
 ```xml
 <Map verbose="true">
  <!-- All of the Modules and channels will get defined in here. -->
 </Map>
 ```
 
-### Module Node
-There is one recognized child, ```Module```. The Module node has three attributes : ```number```, ```frequency```,
-and ```firmware```. ```Number``` represents the number of the module in the system (zero counting). For example, the 
-module in Slot 2 of the crate will be ```number="0"```. ```Frequency``` is the module's sampling frequency, i.e. 250 
-MS/s for Rev F. Finally, ```firmware``` is the version of the firmware that was loaded into the module, ex. 30474. If 
-```firmware``` and ```frequency``` are omitted. Then you **must** specify the firmware and frequency from the command 
-line. To reiterate, you should either specify the ```firmware``` and ```frequency``` for **all** modules in the 
+## Module Node
+There is one recognized child, `Module`. The Module node has three attributes : `number`, `frequency`,
+and `firmware`. `Number` represents the number of the module in the system (zero counting). For example, the 
+module in Slot 2 of the crate will be `number="0"`. `Frequency` is the module's sampling frequency, i.e. 250 
+MS/s for Rev F. Finally, `firmware` is the version of the firmware that was loaded into the module, ex. 30474. If 
+`firmware` and `frequency` are omitted. Then you **must** specify the firmware and frequency from the command 
+line. To reiterate, you should either specify the `firmware` and `frequency` for **all** modules in the 
 configuration file or specify the values in the command line.
 
-### Example
+### Attributes
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| number    |    None       |     Y     | Number of the module in the system. |
+| firmware  |    None       |     N     | Firmware loaded on the module |
+| frequency |    None       |     N     | Sampling ADC frequency of the module  |
+
+## Example
 ```xml
 <Module number="0" frequency="250" firmware="30474">
  <!-- All of the channels will go here. -->
 </Module>
 ```
 
-### Channel Node
-```Module``` has a single recognized child, ```Channel```. ```Channel``` has four attributes: ```number```, ```type```, 
-```subtype```, and ```tags```. The first three attributes are required. ```tags``` is an optional attribute that can 
+## Channel Node
+`Module` has a single recognized child, `Channel`. `Channel` has four attributes: `number`, `type`, 
+`subtype`, and `tags`. The first three attributes are required. `tags` is an optional attribute that can 
 be used to enable special behavior. You can use any combination of type/subtype in the channel specifications, there is 
 no restriction. Only certain types/subtypes are able to be processed by the predefined processors. Please see the 
-[Detector Driver](#detectordriver-node) section for more information on the types of detectors that the Processors will 
-process. 
+[Detector Driver](#detectordriver-node) section for more information on the types that the Processors can process.
 
-#### Energy Calibrations
+### Attributes 
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| number    |     --        |     Y     | The physical channel number. |
+| type      |     --        |     Y     | Detector type to use for analysis. |
+| subtype   |     --        |     Y     | Detector subtype to use for analysis. |
+| tags      |     --        |     N     | Tags for special processing. |
+
+**NOTE1: There is a special type/subtype combination ignore:ignore that will cause the channel to be ignored in the 
+analysis. **
+**NOTE2: The `start` tag notifies the VandleProcessor that this channel will be used for ToF analysis.**
+
+### Energy Calibrations
 Energy calibrations are used to calibrate the on-board energy, which is stored in the private variable 
 XiaData::energy_. Omitting this node assumes no calibration, and the calibration will return 0. The function 
 coefficients **must** be input in ascending power order. 
 
+#### Attributes
 This node has three attributes: ```model```, ```min```, and  ```max```. Min and max are optional attributes. If the 
 limits  are not provided a range of [0,inf] will be assumed. Multiple ranges can be defined, and they can overlap. If 
 ranges overlap then we use the first defined model. 
 
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
+
+#### Models
 | Name       | Free Params | Equation      | Notes |
 |------------|:-----------:|:-------------:|-------|
 | linear     |      2      | ![eqn:line]   |       |
@@ -211,29 +239,31 @@ ranges overlap then we use the first defined model.
 [eqn:poly]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1*x...a_n*x^n
 [eqn:hyplin]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0/x%2Ba_1%2Ba_2*x
 
-##### Example
+#### Example
 ```xml
 <Calibration model="quadratic" min="0" max="100">
     -0.912 0.625 1.2390e-5
 </Calibration>
 ```
 
-#### Walk Calibrations
+### Walk Calibrations
 Walk calibrations adjust for time walk in the on-board trigger filter. If you are performing timing using the trigger 
 filter or the high resolution timing then you should consider a walk correction. Omitting this node assumes no 
 calibration, and the calibration will return 0. The function coefficients **must** be input in ascending power order. 
 
+These models expect times to be in pixie "natural" units, i.e. clock-ticks. 
+
+#### Attributes
 This node has three attributes: ```model```, ```min```, and  ```max```. Min and max are optional attributes. If the 
 limits  are not provided a range of [0,inf] will be assumed. Multiple ranges can be defined, and they can overlap. If 
 ranges overlap then we use the first defined model. 
 
-These models expect times to be in pixie "natural" units, i.e. clock-ticks. 
-
+#### Models
 | Name | Free Params | Equation      | Notes |
 |------|:-----------:|:-------------:|-------|
-| A    |      5      | ![eqn:A]  | Derived for Clovers/Betas in ^85,86^Ga exp. |
-| B1   |      4      | ![eqn:B1] | For low energy Clovers/Beta in ^93^Br |
-| B2   |      2      | ![eqn:B2] | For mid-high energy Clovers/Beta in ^93^Br |
+| A    |      5      | ![eqn:A]  | Derived for Clovers/Betas in 85,86Ga exp. |
+| B1   |      4      | ![eqn:B1] | For low energy Clovers/Beta in 93Br |
+| B2   |      2      | ![eqn:B2] | For mid-high energy Clovers/Beta in 93Br |
 | VS   |      0      |           | For use with vandle/small w/ "default" fit parameters, Rev F |
 | VD   |      0      |           | For use with vandle/small w/ "default" fit parameters, Rev D  |
 
@@ -241,7 +271,7 @@ These models expect times to be in pixie "natural" units, i.e. clock-ticks.
 [eqn:B1]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2B(a_1%2Ba_2/(x%2B1))*exp(-x/a_4)
 [eqn:B2]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1*exp(-x/a_2)
 
-##### Example
+#### Example
 ```xml
 <Channel number="0" type="" subtype="" tags="">
 <WalkCorrection model="A">
@@ -250,8 +280,33 @@ These models expect times to be in pixie "natural" units, i.e. clock-ticks.
 </Channel>
 ```
 
-#### Fit Node
+### Trace Node
+This node contains information related to trace analysis. The WaveformAnalyzer uses this information to perform its 
+calculations. 
+ 	 
+#### Attributes
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
 
+* DiscriminationStart - The starting point referenced from the max value in trace for pulse shape discrimination 
+sums. Default = 3;
+* TraceDelay - The value of the trace delay from the set file used to 
+ 	take the data. No Default value
+* Waveform Range - The range that the waveform has in the trace. It is taken as [MaxPosition - Low, MaxPosition+High]. Default value is [5,10].
+
+### Example
+```xml
+<Channel number="0" type="" subtype="" tags="">
+    <Trace delay="" baselineThreshold="" RangeLow="" RangeHigh=""/>
+</Channel>
+```
+
+### Fit Node
 This node contains information necessary for the high resolution fitting of traces. 
 Recognized Parameters:
 * SigmaBaselineThresh - The maximum acceptable standard deviation of the trace baseline for the analysis.
@@ -260,94 +315,80 @@ Recognized Parameters:
 type:subtype combination defined in the map. 
  NOTE: There is currently no error checking on the units for these
  parameters. It up to the user to make sure they are correct!!
- 
-#### Trace Node
-This node contains information related to traces. All of the information
-input into this node related to times should be in nanoseconds (ns). 
- 	 
-Recognized parameters: 
-* DiscriminationStart - The starting point referenced from the max value in trace for pulse shape discrimination sums. Default = 3;
-* TrapezoidalWalk - The "walk" of the trapezoidal filter in ns. This is 
- 	 used when finding the waveform in the trace. It 
- 	 accounts for the fact that low amplitude signals 
- 	 come later in the trace. Default = 266
-* TraceDelay - The value of the trace delay from the set file used to 
- 	take the data. No Default value
-* TraceLength - How long the traces are. Taken from the set file. No 
- 	 Default value
-* QdcCompression - Compression value for the trace QDC used when 
-  	plotting into DAMM histograms. Can be used to make 
- 	histograms smaller. Default value is 1.0
-* Waveform Range - The range that the waveform has in the trace. It is taken as [MaxPosition - Low, MaxPosition+High]. Default value is [5,10].
-* TrapFilters - Parameters for the two trapezoidal filters used in conjunction with TraceFilter. There is a trigger and energy filter. They work nearly identically to Pixie.
 
-#### Cfd Node
+#### Attributes
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
+|           |               |           |             |
 
-#### Filter Node
+### Example
+```xml
+<Channel number="0" type="" subtype="" tags="">
+    <Fit beta="0.254373" gamma="0.208072"/>
+</Channel>
+```
+
+### Cfd Node
+This node provides the arguments necessary for CFD analysis of traces.
+
+#### Attributes
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| f         | 0.8           |     N     |             |
+| d         | 1             |     N     |             |
+| l         | 0             |     N     |             |
 
 #### Example
 ```xml
-
+<Channel number="0" type="" subtype="" tags="">
+    <Cfd f="125" d="125" l="10"/>
+</Channel>
 ```
 
+### Filter Node
+This node provides information necessary for trace filtering. The two children `Trigger` and `Energy` must be defined. 
+They each have the same arguments `l`, `g`, and `t`. These arguments must be provided in units of ns.   
 
+#### Attributes
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| l         | 100           |     Y     | Risetime to use for the filter. |
+| g         | 100           |     Y     | Flattop for the filter. |
+| t         | 1             |     Y     | Threshold (Trigger) or Tau (Energy) of the filter. |
+| unit      | ns            |     N     | Used just to remind the user of the units. |
 
-An example below shows the main features of the Map node.
-
+#### Example
 ```xml
-<Trigger l="125" g="125" t="10" unit="ns"/>
-<Energy l="300" g="300" t="50" unit="ns"/>
+<Channel number="0" type="" subtype="" tags="">
+    <Filter>
+        <Trigger l="125" g="125" t="10" unit="ns"/>
+        <Energy l="300" g="300" t="50" unit="ns"/>
+    </Filter>
+</Channel>
+```
 
+## Putting them all together
+```xml
 <Map verbose_map="True" verbose_calibration="True" verbose_walk="True">
-
-<Module number="0">
-<Channel number="0" type="ge" subtype="clover_high">
-<Calibration model="quadratic" min="0" max="100">
--0.912 0.625 1.2390e-5
-</Calibration>
-<Calibration model="linear" min="100">
-0.1 0.515
-</Calibration>
-<WalkCorrection model="A">
-2.322 12487.727 432.257 19.268 140.189
-</WalkCorrection>
-</Channel>
-
-<Channel number="1" type="beta_scint"
- subtype="beta" location="5"
- tag1="12" tag2="3">
-</Channel>
-
-...
-</Module>
-
-<Module number="1">
-...
-</Module>
-
-...
-</Map>
-
-<Map verbose_calibration="False" verbose_map="False" verbose_walk="False">
-<Module number="0">
-<Channel number="0" type="template" subtype="start"></Channel>
-<Channel number="1" type="template" subtype="stop"></Channel>
-</Module>
-<Module number="1">
-<Channel number="0" type="ge" subtype="clover_high"></Channel>
-<Channel number="1" type="ge" subtype="clover_high"></Channel>
-<Channel number="2" type="ge" subtype="clover_high"></Channel>
-<Channel number="3" type="ge" subtype="clover_high"></Channel>
-<Channel number="6" type="pulser" subtype="start"></Channel>
-<Channel number="7" type="pulser" subtype="stop"></Channel>
-</Module>
-<Module number="6">
-<Channel number="0" type="ignore" subtype="ignore"></Channel>
-</Module>
+    <Module number="0">
+        <Channel number="0" type="ge" subtype="clover_high">
+            <Calibration model="quadratic" min="0" max="100"> -0.912 0.625 1.2390e-5 </Calibration>
+            <Calibration model="linear" min="100"> 0.1 0.515 </Calibration>
+            <WalkCorrection model="A"> 2.322 12487.727 432.257 19.268 140.189 </WalkCorrection>
+        </Channel>
+        <Channel number="1" type="beta_scint" subtype="beta" tags="boffo"> </Channel>
+    </Module>
+    <Module number="1">
+    
+    </Module>
 </Map>
 ```
 
-## TimeCalibration Node
+# TimeCalibration Node
 Information for time calibrations are set here. 
 	This includes all the VANDLE Bars, liquid scintillators,
 etc. Eventually, this will be updated and expanded based on
@@ -370,7 +411,7 @@ the user is expected to pay attention!
 </TimeCalibration>
 ```
 
-## Vandle Node
+# Vandle Node
 This node contains a lot of physical information that will be useful 
 in the analysis. At the moment it mostly contains information that is
 used for timing analysis for VANDLE bars. 
@@ -378,12 +419,12 @@ used for timing analysis for VANDLE bars.
 NOTE: There is currently no error checking on the units for these parameters. 
 It up to the user to make sure they are correct!!
 
-### Recognized parameters:
+## Recognized parameters:
 * SpeedOfLightSmall - Speed of light in a small VANDLE module in cm/ns
 * SpeedOfLightMedium - Speed of light in a medium VANDLE module in cm/ns
 * SpeedOfLightBig - Speed of light in a big VANDLE module in cm/ns
 	 
-### Example
+## Example
 ```xml
 <Vandle>
 <SpeedOfLight unit="cm/ns" value="29.9792458"/>
@@ -392,7 +433,7 @@ It up to the user to make sure they are correct!!
 </Vandle>
 ```
 
-## TreeCorrelator Node
+# TreeCorrelator Node
 Create here tree of "places" build of <Place> elements for
 your experiment. Basic places are created automatically from entries
 in the Map section using type_subtype_location pattern.
@@ -451,7 +492,7 @@ see PlaceBuilder for other type of places and attributes.
 </TreeCorrelator>
 ```
 
-## Notebook Node
+# Notebook Node
  Configuration of Notebook object that saves handy notes (things
  that are not easy to present on graph e.g. single event details)
  file - file in which the notes are saved
@@ -460,4 +501,3 @@ see PlaceBuilder for other type of places and attributes.
 ```xml
 <NoteBook file='notes.txt' mode='a'/>
 ```
-</Configuration>
