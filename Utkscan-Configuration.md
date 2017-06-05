@@ -205,11 +205,11 @@ ranges overlap then we use the first defined model.
 | polynomial |      n      | ![eqn:poly]   | Generalized version of first 3; can be slowwww |
 | hyplin     |      3      | ![eqn:hyplin] | Suitable for low energy calibrations  |
 
-[eqn:line]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x
-[eqn:quad]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x+a_2*x^2
-[eqn:cube]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x+a_2*x^2+a_3*x^3
-[eqn:poly]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x...a_n*x^n
-[eqn:hyplin]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0/x+a_1+a_2*x
+[eqn:line]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1*x
+[eqn:quad]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1*x%2Ba_2*x^2
+[eqn:cube]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1*x%2Ba_2*x^2%2Ba_3*x^3
+[eqn:poly]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1*x...a_n*x^n
+[eqn:hyplin]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0/x%2Ba_1%2Ba_2*x
 
 ##### Example
 ```xml
@@ -235,9 +235,9 @@ ranges overlap then we use the first defined model.
 | VS   |      0      |           | Generalized version of first 3; can be slowwww |
 | VD   |      0      |           | Suitable for low energy calibrations  |
 
-[eqn:A]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1/(a_2+x)+a_3*exp(-x/a_4)
-[eqn:B1]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+(a_1+a_2/(x+1))*exp(-x/a_4)
-[eqn:B2]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*exp(-x/a_2)
+[eqn:A]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1/(a_2%2Bx)%2Ba_3*exp(-x/a_4)
+[eqn:B1]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2B(a_1%2Ba_2/(x%2B1))*exp(-x/a_4)
+[eqn:B2]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0%2Ba_1*exp(-x/a_2)
 
 Time Walk:
 * None - returns always 0
