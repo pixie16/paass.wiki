@@ -1,4 +1,3 @@
-#Utkscan Configuration 
 ## Introduction
 Utkscan requires a configuration file. This guide will walk you through all of the
 various nodes that can be present in the file. 
@@ -22,9 +21,9 @@ the event that you want to use this configuration file. The date, if kept curren
 ### Example
 ```xml
 <Author>
-<Name>S. V. Paulauskas</Name>
-<Email>stanpaulauskas AT gmail DOT com</Email>
-<Date>June 4, 2017</Date>
+    <Name>S. V. Paulauskas</Name>
+    <Email>stanpaulauskas AT gmail DOT com</Email>
+    <Date>June 4, 2017</Date>
 </Author>
 ```
 ## Description Node
@@ -53,7 +52,7 @@ take any positive floating point value.
 
 #### HasRaw
 This will enable or disable plotting of the raw histograms 1-1900 in the DAMM histogram. You will still get most of 
-the 1800 IDs since they are always useful. It has a single attribute, ```value```, that is a boolean. 
+the 1800 IDs since they are always useful. It has a single attribute, ```value```, which is a boolean. 
 
 ### Example
 ```xml
@@ -76,75 +75,72 @@ by the analysis. They will still be unpacked.
 </Reject>
 ```
 ## DetectorDriver Node
-The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. 
- Add
-``` xml
-    <Process name="SomethingProcessor"/>
-```
-and
-```xml
-    <Analyzer name="SomethingAnalyzer"/>
-```
-for each processor or analyzer you want to use.
+The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. It is one of the most important nodes if you want to do any complicated analysis. There are two children ```Processor``` and ```Analyzer```. Analyzers are responsible for performing trace analysis. Processors perform detector specific analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis.
 
-List of known Processors:
+### List of known Processors:
 * BetaScintProcessor
+  * gamma_beta_limit = "200.e-9"
+  * energy_contraction = "1.0"
+* CloverProcessor
+  * optional attributes and their default values:
+    * gamma_threshold="1.0"
+    * low_ratio="1.0"
+    * high_ratio="3.0"
+    * sub_event="100e-9"
+    * gamma_beta_limit="200e-9"
+    * gamma_gamma_limit="200e-9"
+    * cycle_gate1_min="0.0"
+    * cycle_gate1_max="0.0"
+    * cycle_gate2_min="0.0"
+    * cycle_gate2_max="0.0"
+* CloverCalibProcessor
+  * optional attributes and their default values:
+    * gamma_threshold="1.0"
+    * low_ratio="1.0"
+    * high_ratio="3.0"
 * DoubleBetaProcessor
 * GeProcessor
-   * optional attributes and their default values:
-  * gamma_threshold="1.0"
-  * low_ratio="1.0"
-  * high_ratio="3.0"
-  * sub_event="100e-9"
-  * gamma_beta_limit="200e-9"
-  * gamma_gamma_limit="200e-9"
-  * cycle_gate1_min="0.0"
-  * cycle_gate1_max="0.0"
-  * cycle_gate2_min="0.0"
-  * cycle_gate2_max="0.0"
-* GeCalibProcessor
-   * optional attributes and their default values:
-  * gamma_threshold="1.0"
-  * low_ratio="1.0"
-  * high_ratio="3.0"
 * Hen3Processor
 * IonChamberProcessors
 * LiquidScintProcessor
 * LogicProcessor
-   * optional attributes and their default values:
-  * double_stop="False"
-  * double_start="False"
+    * double_stop="False"
+    * double_start="False"
 * NeutronScintProcessor
 * PositionProcessor
 * SsdProcesssor
 * TeenyVandleProcessor
 * TemplateProcessor
 * VandleProcessor (if no types given defaults to small)
-* Mandatory attributes and their defaults:
-* types="small" (comma separated list of types)
-* small
-* medium
-* big
-With useroot compiler flag:
+  * Mandatory attributes and their defaults:
+    * types="small" (comma separated list containing small, medium, or large)
+  * Optional attributes
+    * offset="1000." - Sets the offset for DAMM histograms
+    * res="2." - Sets the resolution of DAMM histograms 
+    * NumStarts="1" - Sets the number of starts that are necessary to plot properly
+    * compression="1." - Sets the compression factor for the QDC.
 * RootProcessor
- List of known Analyzers:
+
+### List of known Analyzers:
 * CfdAnalyzer
 * FittingAnalyzer
-* Required Argument: type="XXX" (currently only gsl supported)
+  * Required Argument: type="XXX" where XXX = gsl or root
 * TraceFilterAnalyzer
 * TauAnalyzer
 * TracePlotter
 * TraceExtractor
 * WaaAnalyzer
 * WaveformAnalyzer
+If the Cfd, Fitting or WaaAnalyzers are defined you must also include the WaveformAnalyzer. 
 
+### Example
 ``` xml
 <DetectorDriver>
-<Analyzer name="WaveformAnalyzer"/>
-<Analyzer name="FittingAnalyzer" type="gsl"/>
-<Processor name="TemplateProcessor"/>
-<Processor name="GeProcessor"/>
-<Processor name="TemplateExpProcessor"/>
+    <Analyzer name="WaveformAnalyzer"/>
+    <Analyzer name="FittingAnalyzer" type="gsl"/>
+    <Processor name="TemplateProcessor"/>
+    <Processor name="GeProcessor"/>
+    <Processor name="TemplateExpProcessor"/>
 </DetectorDriver>
 ```
 ## Map Node
