@@ -75,7 +75,10 @@ by the analysis. They will still be unpacked.
 </Reject>
 ```
 ## DetectorDriver Node
-The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. It is one of the most important nodes if you want to do any complicated analysis. There are two children ```Processor``` and ```Analyzer```. Analyzers are responsible for performing trace analysis. Processors perform detector specific analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis.
+The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. It 
+is one of the most important nodes if you want to do any complicated analysis. There are two children ```Processor```
+ and ```Analyzer```. Analyzers are responsible for performing trace analysis. Processors perform detector specific 
+ analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis.
 
 ### List of known Processors:
 * BetaScintProcessor
@@ -122,6 +125,8 @@ The DetectorDriver node setups the main trace analysis, detector processing, and
 * RootProcessor
 
 ### List of known Analyzers:
+**Note: If the Cfd, Fitting or WaaAnalyzers are defined you must also include the WaveformAnalyzer.**
+
 * CfdAnalyzer
 * FittingAnalyzer
   * Required Argument: type="XXX" where XXX = gsl or root
@@ -131,7 +136,6 @@ The DetectorDriver node setups the main trace analysis, detector processing, and
 * TraceExtractor
 * WaaAnalyzer
 * WaveformAnalyzer
-If the Cfd, Fitting or WaaAnalyzers are defined you must also include the WaveformAnalyzer. 
 
 ### Example
 ``` xml
@@ -143,34 +147,57 @@ If the Cfd, Fitting or WaaAnalyzers are defined you must also include the Wavefo
     <Processor name="TemplateExpProcessor"/>
 </DetectorDriver>
 ```
+
 ## Map Node
- Channels map. This section replaces the map.txt (map2.txt) and cal.txt
- files. For each channel in each module that you want to use in
- analysis you must assign some physical detector type (and subtype)
- which is known to the pixie_scan (see DetectorLibrary.cpp).
- A channel may be also calibrated (by default a raw channel number
- from adc is used) or corrected against walk (by default walk
- correction is equal to 0).
+The map node is most likely the most important node contained in the configuration file. Use it to map Module/Channel 
+combinations to a specific type/subtype of detector. There are quite a number of options here and this can be the 
+biggest source of headaches for users. Read this section carefully and let us know if you find any errors.  
+ 
+The Map node has one optional attribute, ```verbose```, which is a boolean. If this attribute is omitted then the 
+verbosity will default to ```false```. Setting ```verbose="true"``` will output all Modules/Channels defined in the 
+Map node along with their calibrations and settings.
 
- The root element (<Map>) may have attributes changing the verbosity
- level during loading of the configuration in this section. These are
- * verbose_map - Loaded modules and channels
- * verbose_calibration - Calibration
- * verbose_walk - Walk correction
- Each attribute default to False, if change to True will show more
- messages concerning loaded parameters etc.
+### Module Node
+There is one recognized child, ```Module```. The Module node has three attributes : ```number```, ```frequency```,
+and ```firmware```. ```Number``` represents the number of the module in the system (zero counting). For example, the 
+module in Slot 2 of the crate will be ```number="0"```. ```Frequency``` is the module's sampling frequency, i.e. 250 
+MS/s for Rev F. Finally, ```firmware``` is the version of the firmware that was loaded into the module, ex. 30474. If 
+```firmware``` and ```frequency``` are omitted. Then you **must** specify the firmware and frequency from the command 
+line. To reiterate, you should either specify the ```firmware``` and ```frequency``` for **all** modules in the 
+configuration file or specify the values in the command line.
 
-The code recognizes the following calibrations:
-Energy:
+### Channel Node
+```Module``` has a single recognized child, ```Channel```. ```Channel``` has four attributes: ```number```, ```type```, 
+```subtype```, and ```tags```. The first three attributes are required. ```tags``` is an optional attribute that can 
+be used to enable special behavior. You can use any combination of type/subtype in the channel specifications, there is 
+no restriction. Only certain types/subtypes are able to be processed by the predefined processors. Please see the 
+[Detector Driver](#DetectorDriver-Node) section for more information on the types of detectors that the Processors will 
+process. 
+
+#### Energy Calibrations
+Energy calibrations are used to calibrate the on-board energy, which is stored in the private variable 
+XiaData::energy_. 
+
+| Name       | Free Params | Equation | Notes |
+|------------|:-----------:|:--------:|-------|
+| linear     |      2      |          |       |
+| quadratic  |      3      |          |       |
+| cubic      |      4      |          |       |
+| polynomial |     > 1     |   ![f2]  | Generalized version of first 3; can be slowwww |
+| hyplin     |      3      | f(x) = a0/x + a1 + a2*x | Suitable for low energy calibrations  |
+
+
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=E_k=mc^2-m_0c^2
+
 * raw - non-calibrated (also used when no calibration specified)
 * off - turn channel off (returns always 0)
 * linear - requires 2 parameters
 * quadratic - requires 3 parameters
 * cubic - requires 4 parameters
-* polynomial - more general but slightly slower then the
-two above - requires at least 1 parameter
-* hyplin - f(x) = a0/x + a1 + a2*x , suitable if problems with
-low channels are encountered - requires 3 parameters
+* polynomial - more general but slightly slower then the two above - requires at least 1 parameter
+* hyplin - f(x) = a0/x + a1 + a2*x , suitable if problems with low channels are encountered - requires 3 parameters
+
+#### Walk Calibrations
 Time Walk:
 * None - returns always 0
 * A - f(x) = a0 + a1 / (a2 + x) + a3 * exp(-x/a4), derived for
