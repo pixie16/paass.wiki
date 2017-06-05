@@ -204,6 +204,7 @@ ranges overlap then we use the first defined model.
 | cubic      |      4      | ![eqn:cube]   |       |
 | polynomial |      n      | ![eqn:poly]   | Generalized version of first 3; can be slowwww |
 | hyplin     |      3      | ![eqn:hyplin] | Suitable for low energy calibrations  |
+
 [eqn:line]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x
 [eqn:quad]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x+a_2*x^2
 [eqn:cube]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*x+a_2*x^2+a_3*x^3
@@ -228,11 +229,12 @@ ranges overlap then we use the first defined model.
 
 | Name | Free Params | Equation      | Notes |
 |------|:-----------:|:-------------:|-------|
-| A    |      5      | ![eqn:line]   |       |
-| B1   |      4      | ![eqn:quad]   |       |
-| B2   |      2      | ![eqn:cube]   |       |
-| VS   |      0      | ![eqn:poly]   | Generalized version of first 3; can be slowwww |
-| VD   |      0      | ![eqn:hyplin] | Suitable for low energy calibrations  |
+| A    |      5      | ![eqn:A]  |       |
+| B1   |      4      | ![eqn:B1] |       |
+| B2   |      2      | ![eqn:B2] |       |
+| VS   |      0      |           | Generalized version of first 3; can be slowwww |
+| VD   |      0      |           | Suitable for low energy calibrations  |
+
 [eqn:A]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1/(a_2+x)+a_3*exp(-x/a_4)
 [eqn:B1]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+(a_1+a_2/(x+1))*exp(-x/a_4)
 [eqn:B2]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=a_0+a_1*exp(-x/a_2)
