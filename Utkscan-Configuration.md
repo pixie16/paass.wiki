@@ -151,9 +151,9 @@ beta detectors that used one channel.
 This processor is used to calibrate clovers. It only operates on the `clover` type. 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-| gamma_threshold |    1.0       |     N     |  |
-| low_ratio       |    1.0       |     N     |  |
-| high_ratio      |    3.0       |     N     |  |
+| gamma_threshold |    1.0       |     N     | Sets the threshold for the plots  |
+| low_ratio       |    1.0       |     N     | Sets the low ratio for low and high gain matching |
+| high_ratio      |    3.0       |     N     | Sets the high ratio for low and high gain matching |
 
 ### CloverProcessor
 This processor is heavily modified for LeRIBSS style experiments. It will operate only on the `clover` type. It will 
