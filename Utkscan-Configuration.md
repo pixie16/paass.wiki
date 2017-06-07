@@ -171,7 +171,8 @@ module in Slot 2 of the crate will be `number="0"`. `Frequency` is the module's 
 MS/s for Rev F. Finally, `firmware` is the version of the firmware that was loaded into the module, ex. 30474. If 
 `firmware` and `frequency` are omitted. Then you **must** specify the firmware and frequency from the command 
 line. To reiterate, you should either specify the `firmware` and `frequency` for **all** modules in the 
-configuration file or specify the values in the command line.
+configuration file or specify the values in the command line. For known values of the Frequency and Firmware please 
+see [this page](pixie-firmware-information)
 
 ### Attributes
 | Attribute | Default Value | Required? | Description |
@@ -182,7 +183,7 @@ configuration file or specify the values in the command line.
 
 ## Example
 ```xml
-<Module number="0" frequency="250" firmware="30474">
+<Module number="0" frequency="" firmware="">
  <!-- All of the channels will go here. -->
 </Module>
 ```
@@ -197,10 +198,10 @@ no restriction. Only certain types/subtypes are able to be processed by the pred
 ### Attributes 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-| number    |     --        |     Y     | The physical channel number. |
-| type      |     --        |     Y     | Detector type to use for analysis. |
-| subtype   |     --        |     Y     | Detector subtype to use for analysis. |
-| tags      |     --        |     N     | Tags for special processing. |
+| number    |     None      |     Y     | The physical channel number. |
+| type      |     None      |     Y     | Detector type to use for analysis. |
+| subtype   |     None      |     Y     | Detector subtype to use for analysis. |
+| tags      |     None      |     N     | Tags for special processing. |
 
 **NOTE1: There is a special type/subtype combination ignore:ignore that will cause the channel to be ignored in the 
 analysis. **
@@ -218,11 +219,9 @@ ranges overlap then we use the first defined model.
 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
+|  model    |      None     |     Y     | The calibration model that you want. Choose from the list below. |
+|  min      |       0       |     N     | The low bound for the calibration. |
+|  max      |      inf      |     N     | The upper bound for the calculation. |
 
 #### Models
 | Name       | Free Params | Equation      | Notes |
@@ -258,6 +257,12 @@ This node has three attributes: ```model```, ```min```, and  ```max```. Min and 
 limits  are not provided a range of [0,inf] will be assumed. Multiple ranges can be defined, and they can overlap. If 
 ranges overlap then we use the first defined model. 
 
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+|  model    |      None     |     Y     | The calibration model that you want. Choose from the list below. |
+|  min      |       0       |     N     | The low bound for the calibration. |
+|  max      |      inf      |     N     | The upper bound for the calculation. |
+
 #### Models
 | Name | Free Params | Equation      | Notes |
 |------|:-----------:|:-------------:|-------|
@@ -287,17 +292,13 @@ calculations.
 #### Attributes
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
+| delay               | None | Y | Tells us where we should start looking for the waveform. **Units are Samples.** |
+| DiscriminationStart |  3   | N | Where we should start our secondary sum of the waveform for discrimination. |
+| baselineThreshold   |  3   | N | The threshold for the standard deviation of the baseline for trace rejection. |
+| RangeLow            |  5   | N | This is the low range for the waveform measured from the maximum. |
+| RangeHigh           | 10   | N | This is the high range for the waveform measured from the maximum. |
 
-* DiscriminationStart - The starting point referenced from the max value in trace for pulse shape discrimination 
-sums. Default = 3;
-* TraceDelay - The value of the trace delay from the set file used to 
- 	take the data. No Default value
-* Waveform Range - The range that the waveform has in the trace. It is taken as [MaxPosition - Low, MaxPosition+High]. Default value is [5,10].
+**NOTE : The waveform range is defined as [MaxPosition - Low, MaxPosition + High].**
 
 ### Example
 ```xml
@@ -307,23 +308,18 @@ sums. Default = 3;
 ```
 
 ### Fit Node
-This node contains information necessary for the high resolution fitting of traces. 
-Recognized Parameters:
-* SigmaBaselineThresh - The maximum acceptable standard deviation of the trace baseline for the analysis.
-* SiPmtSigmaBaselineThresh - The maximum acceptable standard deviation of the trace baseline for SiPm fast signals.
-* Parameters - Fitting parameters for the standard VANDLE fitting function. The name should correspond to a detector 
-type:subtype combination defined in the map. 
- NOTE: There is currently no error checking on the units for these
- parameters. It up to the user to make sure they are correct!!
+This node contains information necessary for the high resolution fitting of traces. I recommend only the 
+[Vandle Timing Function](http://www.sciencedirect.com/science/article/pii/S0168900213015672). Be warned that the 
+paper has a typo and the actual function is as follows. 
+![func:vandletiming]
 
+[func:vandletiming]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=
+ 
 #### Attributes
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
-|           |               |           |             |
+| beta      | 0.254373      |     N     | The first parameter for the fitting function. |
+| gamma     | 0.208072      |     N     | The second parameter for the fitting function. |
 
 ### Example
 ```xml
@@ -333,14 +329,15 @@ type:subtype combination defined in the map.
 ```
 
 ### Cfd Node
-This node provides the arguments necessary for CFD analysis of traces.
+This node provides the arguments necessary for CFD analysis of traces. You can learn more about how CFDs work 
+[here](https://jrm.phys.ksu.edu/Resource/Pubs/CFD/CFD.html).
 
 #### Attributes
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-| f         | 0.8           |     N     |             |
-| d         | 1             |     N     |             |
-| l         | 0             |     N     |             |
+| f         | 0.8           |     N     | The fraction for scaling the CFD. |
+| d         | 1             |     N     | The delay of the CFD |
+| l         | 0             |     N     | Not currently used. |
 
 #### Example
 ```xml
@@ -374,129 +371,135 @@ They each have the same arguments `l`, `g`, and `t`. These arguments must be pro
 ## Putting them all together
 ```xml
 <Map verbose_map="True" verbose_calibration="True" verbose_walk="True">
-    <Module number="0">
+    <Module number="0" frequency="250" firmware="30474">
         <Channel number="0" type="ge" subtype="clover_high">
             <Calibration model="quadratic" min="0" max="100"> -0.912 0.625 1.2390e-5 </Calibration>
             <Calibration model="linear" min="100"> 0.1 0.515 </Calibration>
             <WalkCorrection model="A"> 2.322 12487.727 432.257 19.268 140.189 </WalkCorrection>
+            <Filter>
+                <Trigger l="125" g="125" t="10" unit="ns"/>
+                <Energy l="300" g="300" t="50" unit="ns"/>
+            </Filter>
         </Channel>
-        <Channel number="1" type="beta_scint" subtype="beta" tags="boffo"> </Channel>
-    </Module>
-    <Module number="1">
-    
+        <Channel number="1" type="beta_scint" subtype="beta" tags="start"> 
+            <Trace delay="85" baselineThreshold="3.0" RangeLow="5" RangeHigh="10"/>
+            <Cfd f="0.8" d="1" l="0"/>    
+        </Channel>
+        <Channel number="2" type="vandle" subtype="medium" tags="left"> 
+            <Trace delay="85" baselineThreshold="3.0" RangeLow="5" RangeHigh="10"/>
+            <Fit beta="0.254373" gamma="0.208072"/>
+        </Channel>
+        <Channel number="3" type="vandle" subtype="medium" tags="right"> 
+           <Trace delay="85" baselineThreshold="3.0" RangeLow="5" RangeHigh="10"/>
+           <Fit beta="0.254373" gamma="0.208072"/>
+           You can also add notes like this, that the program will ignore. 
+        </Channel>
     </Module>
 </Map>
 ```
 
 # TimeCalibration Node
-Information for time calibrations are set here. 
-	This includes all the VANDLE Bars, liquid scintillators,
-etc. Eventually, this will be updated and expanded based on
-different VANDLE orientations (i.e. parallel/perpendicular to beam)
-
-NOTE: We currently do no error checking to make sure that an equivalent
-bar is defined in the Map. This will be fixed in the future. For now,
-the user is expected to pay attention!
+We use time calibrations to calibrate the VANDLE ToF spectra. These calibrations are discussed in more detail on the 
+[[Time Calibrations]] page. If there is a request for a bar that doesn't have a calibration the calibration will 
+return 0. 
 
 ```xml
 <TimeCalibration verbose_timing="False">
-<Vandle>
-<small>
-<Bar number="25" lroffset="8.28441" z0="100.2" xoffset="0"
- zoffset="0">
-<TofOffset location="0" offset="121.61232"/>
-</Bar>
-</small>
-</Vandle>
+    <Vandle>
+        <small>
+            <Bar number="25" lroffset="" z0="" xoffset="" zoffset="">
+                <TofOffset location="" offset=""/>
+            </Bar>
+        </small>
+    </Vandle>
 </TimeCalibration>
 ```
 
 # Vandle Node
-This node contains a lot of physical information that will be useful 
-in the analysis. At the moment it mostly contains information that is
-used for timing analysis for VANDLE bars. 
+This node contains information that's only useful to the VandleProcessor.
 
-NOTE: There is currently no error checking on the units for these parameters. 
-It up to the user to make sure they are correct!!
+**NOTE: There is currently no error checking on the units for these parameters.** 
 
-## Recognized parameters:
-* SpeedOfLightSmall - Speed of light in a small VANDLE module in cm/ns
-* SpeedOfLightMedium - Speed of light in a medium VANDLE module in cm/ns
-* SpeedOfLightBig - Speed of light in a big VANDLE module in cm/ns
+## Children:
+* **SpeedOfLightSmall** - Speed of light in a small VANDLE module in cm/ns
+* **SpeedOfLightMedium** - Speed of light in a medium VANDLE module in cm/ns
+* **SpeedOfLightBig** - Speed of light in a big VANDLE module in cm/ns
 	 
 ## Example
 ```xml
 <Vandle>
-<SpeedOfLight unit="cm/ns" value="29.9792458"/>
-<SpeedOfLightSmall unit="cm/ns" value="12.65822"/>
-<SpeedOfLightBig unit="cm/ns" value="15.22998"/>
+    <SpeedOfLightBig unit="cm/ns" value="15.22998"/>
+    <SpeedOfLightMedium unit="cm/ns" value="15.5"/>
+    <SpeedOfLightSmall unit="cm/ns" value="12.65822"/>
 </Vandle>
 ```
 
 # TreeCorrelator Node
-Create here tree of "places" build of <Place> elements for
-your experiment. Basic places are created automatically from entries
-in the Map section using type_subtype_location pattern.
+Editor's note: This section needs to be updated and expanded for clarity.
 
-Root element should be named <TreeCorrelator>.
+Create here tree of correlations for the experiment. The root element of . Basic places are created automatically 
+from entries in the Map section using type_subtype_location pattern.
+
 Each <Place> element has a following attributes:
-'name' - required, if last token in name
-(tokens are separated by '_')
-characters are in format X-Y,Z where X, Y and Z
-are integers, a whole range X to Y is assumed
-(e.g.  beta_0-1,5,9-10
-will create beta_0, beta_1, beta_5, beta_9 and beta_10 )
 
-Optional attributes:
-'type' - must be one of types defined in PlaceBuilder.cpp
- (see there) currently available are:
-PlaceDetector, PlaceThreshold, PlaceThresholdOR,
-PlaceCounter, PlaceOR, PlaceAND
-if type is not used or empty (type="") it is assumed that
-place already exists. In particular this is true for all
-basic places created from channels as defined from Map
-'replace' - if set to 'true', will replace existing place with a
-one defined in this element.
-'fifo' - depth of FIFO of place
-'coincidence' - defines type of relation with parent (true of false)
-'low_limit', 'high_limit' - required for PlaceThreshold and
-PlaceThresholdOR defines threshold limits
-(calibrated energy).
+## Attributes
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| name        | None        |     Y     | Tokens are separated by '_'. The last token is an int (X)  or a range (Y-Z) |
+| type        | See Notes   |     N     | A type from the following table. Missing or empty ("") type assumes it exists. |
+| replace     | false       |     N     | Will replace an existing place with the one defined here. |
+| fifo        | 2           |     N     | Depth of the place's FIFO. |
+| low_limit   | ns          |     N     | Required for PlaceThreshold and PlaceThresholdOR, defines lower threshold limit. |
+| high_limit  | ns          |     N     | Required for PlaceThreshold and PlaceThresholdOR, defines upper threshold limit. |
+| coincidence | true        |     N     | Defines what type of relationship with the parent node.  |
+| init        | false       |     N     |  |
+| coincidence | true        |     N     |  |
+| reset       | true        |     N     |  |
 
-see PlaceBuilder for other type of places and attributes.
+## Known Types
+| Type | Description | 
+|------|-------------|
+| PlaceDetector | A place that defines either a physical or virtual detector type. |
+| PlaceThreshold | A place whose children are only added to the FIFO if they fall in the threshold range. |
+| PlaceOR | A place that is a logical OR between all children. |
+| PlaceAND | A place that is a logical AND between all children. |
+| PlacePlaceThresholdOR | A place that is a combination of an OR and Threshold. |
+| PlaceCounter | A place that simply counts when the children are present. |
+
+**NOTE: There may be places missing from this list.**
 
 ```xml
 <TreeCorrelator name="root" verbose="False">
-<Place type="PlaceOR" name="Beta" fifo="10">
-<Place type="PlaceThreshold" name="template_start_0"
-   low_limit="10.0" high_limit="16382" fifo="5"
-   replace="true"/>
-</Place>
+    <Place type="PlaceOR" name="Beta" fifo="10">
+        <Place type="PlaceThreshold" name="template_start_0" low_limit="10.0" high_limit="16382" fifo="5" replace="true"/>
+    </Place>
 
-<Place type="PlaceOR" name="Gamma">
-<Place type="PlaceOR" name="Clover0">
-<Place type="PlaceThreshold" name="ge_clover_high_0-3"
-   low_limit="20.0" high_limit="99999"
-   replace="true"/>
-</Place>
-</Place>
+    <Place type="PlaceOR" name="Gamma">
+        <Place type="PlaceOR" name="Clover0">
+            <Place type="PlaceThreshold" name="ge_clover_high_0-3" low_limit="20.0" high_limit="99999" replace="true"/>
+        </Place>
+    </Place>
 
-<Place type="PlaceAND" name="GammaWOBeta">
-<Place type="" name="Gamma" coincidence="true"/>
-<Place type="" name="Beta" fifo="10" coincidence="false"/>
-</Place>
+    <Place type="PlaceAND" name="GammaWOBeta">
+        <Place type="" name="Gamma" coincidence="true"/>
+        <Place type="" name="Beta" fifo="10" coincidence="false"/>
+    </Place>
 
-<Place type="PlaceDetector" name="TapeMove" reset="false"/>
-<Place type="PlaceDetector" name="Beam" reset="false"/>
-<Place type="PlaceDetector" name="Cycle" reset="false"/>
+    <Place type="PlaceDetector" name="TapeMove" reset="false"/>
+    <Place type="PlaceDetector" name="Beam" reset="false"/>
+    <Place type="PlaceDetector" name="Cycle" reset="false"/>
 </TreeCorrelator>
 ```
 
 # Notebook Node
- Configuration of Notebook object that saves handy notes (things
- that are not easy to present on graph e.g. single event details)
- file - file in which the notes are saved
- mode - 'a' for append, 'r' - for replace mode
+Configuration of Notebook object that saves handy notes (things that are not easy to present on graph e.g. single 
+event details). 
+
+## Attributes
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| file      |    None       |     Y     | File name that you want to write to. |
+| mode      |    a          |     N     | 'a' for append, 'r' for replace |
 
 ```xml
 <NoteBook file='notes.txt' mode='a'/>
