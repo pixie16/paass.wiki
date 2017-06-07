@@ -41,7 +41,7 @@ A timing setup to measure time difference between two pulser signals
 The Global node contains only three options. The Revision and EventWidth nodes are both critical nodes, and the 
 program will throw an `invalid_argument` if they are missing. 
 
-## Fields
+## Children
 ### Revision **REQUIRED**
 This node has an attribute called `value` that can take any value of A, D or F. This should match the format of the 
 data that you are attempting to analyze.
@@ -76,66 +76,188 @@ by the analysis. They will still be unpacked.
 ```
 # DetectorDriver Node
 The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. It 
-is one of the most important nodes if you want to do any complicated analysis. There are two children `Processor`
- and `Analyzer`. Analyzers are responsible for performing trace analysis. Processors perform detector specific 
- analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis.
-
-## List of known Processors:
-* BetaScintProcessor
-  * gamma_beta_limit = "200.e-9"
-  * energy_contraction = "1.0"
-* CloverProcessor
-  * optional attributes and their default values:
-    * gamma_threshold="1.0"
-    * low_ratio="1.0"
-    * high_ratio="3.0"
-    * sub_event="100e-9"
-    * gamma_beta_limit="200e-9"
-    * gamma_gamma_limit="200e-9"
-    * cycle_gate1_min="0.0"
-    * cycle_gate1_max="0.0"
-    * cycle_gate2_min="0.0"
-    * cycle_gate2_max="0.0"
-* CloverCalibProcessor
-  * optional attributes and their default values:
-    * gamma_threshold="1.0"
-    * low_ratio="1.0"
-    * high_ratio="3.0"
-* DoubleBetaProcessor
-* GeProcessor
-* Hen3Processor
-* IonChamberProcessors
-* LiquidScintProcessor
-* LogicProcessor
-    * double_stop="False"
-    * double_start="False"
-* NeutronScintProcessor
-* PositionProcessor
-* SsdProcesssor
-* TeenyVandleProcessor
-* TemplateProcessor
-* VandleProcessor (if no types given defaults to small)
-  * Mandatory attributes and their defaults:
-    * types="small" (comma separated list containing small, medium, or large)
-  * Optional attributes
-    * offset="1000." - Sets the offset for DAMM histograms
-    * res="2." - Sets the resolution of DAMM histograms 
-    * NumStarts="1" - Sets the number of starts that are necessary to plot properly
-    * compression="1." - Sets the compression factor for the QDC.
-* RootProcessor
+is one of the most important nodes if you want to do any complicated analysis. There are two children `Processor` 
+and `Analyzer`. Analyzers are responsible for performing trace analysis. Processors perform detector specific  
+analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis.
 
 ## List of known Analyzers:
-**Note: If the Cfd, Fitting or WaaAnalyzers are defined you must also include the WaveformAnalyzer.**
+### CfdAnalyzer
+This analyzer performs a CFD on the trace. Care should be taken when using this for timing since the CFD doesn't 
+explicitly take into account non-linearities in the leading edge of the waveform. 
 
-* CfdAnalyzer
-* FittingAnalyzer
-  * Required Argument: type="XXX" where XXX = gsl or root
-* TraceFilterAnalyzer
-* TauAnalyzer
-* TracePlotter
-* TraceExtractor
-* WaaAnalyzer
-* WaveformAnalyzer
+If this analyzer is defined the **WaveformAnalyzer must be declared before it**. 
+
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| type      |    poly       |     Y     | The type of Cfd analysis : polynomial or traditional |
+
+### FittingAnalyzer
+This is the main workhorse for the High Resolution Timing analysis. The recommended driver is `gsl`. The `root` based
+ driver tends to be slow since there's a lot more complexity involved.  
+
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| type      |    gsl        |     Y     | The fitting driver : gsl or root |
+
+If this analyzer is defined the **WaveformAnalyzer must be declared before it**.
+
+### TauAnalyzer
+This analyzer finds the decay constant of the trace. It may or may not work right. 
+
+### TraceExtractor
+This is a simple class that will plot traces as they are defined by the attributes listed below. Useful is you want 
+to plot traces from only a specific type of detector. 
+
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| type    |    None         |     N     |  |
+| subtype |    None         |     N     |  |
+| tag     |    trace        |     N     |  |
+
+### TraceFilterAnalyzer
+This analyzer provides an interface to the TraceFilter class, which performs trapezoidal filtering on the traces. 
+It calculates both a trigger and energy filter. The method of this filter is identical to that on-board the Pixie-16 
+modules. Note that the energy calculated here will never match the on-board energy.  
+
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| FinePileup |    false     |     N     | Tells the analyzer to look for pileups in the filters. |
+
+### WaaAnalyzer
+This is a quick analyzer that simply finds the maximum based on a weighted average. This method is not recommended 
+for signals that are not approximately Gaussian. 
+
+If this analyzer is defined the **WaveformAnalyzer must be declared before it**.
+
+### WaveformAnalyzer
+This is the main analyzer for any trace analysis. It finds the waveform, calculates QDCs, averages the baseline, 
+calculates the standard deviation of the baseline, etc. **Define this before any other analyzer.** 
+
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| ignored   |    None       |     N     | A CSV containing types to ignore in the analyzer. |
+
+## List of known Processors:
+### BetaScintProcessor
+This processor analyzes the `beta_scint` type. It is primarily used in LeRIBSS style experiments when we only had 
+beta detectors that used one channel. 
+
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| gamma_beta_limit   |    200.e-9 |     N     | Defines the limit of time between coincident betas and gammas |
+| energy_contraction |    1.0     |     N     | Defines the energy contraction used to plot |
+
+### CloverCalibProcessor
+This processor is used to calibrate clovers. It only operates on the `clover` type. 
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| gamma_threshold |    1.0       |     N     |  |
+| low_ratio       |    1.0       |     N     |  |
+| high_ratio      |    3.0       |     N     |  |
+
+### CloverProcessor
+This processor is heavily modified for LeRIBSS style experiments. It will operate only on the `clover` type. It will 
+provide addback spectra, and allow for gamma-gamma coincidences. 
+ 
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| gamma_threshold   |    1.0      |     N     | Sets the threshold for the plots |
+| low_ratio         |    1.0      |     N     | Sets the low ratio for low and high gain matching |
+| high_ratio        |    3.0      |     N     | Sets the high ratio for low and high gain matching |
+| sub_event         |    100e-9   |     N     | Sets the width of the sub event for narrowing correlations. |
+| gamma_beta_limit  |    200e-9   |     N     | Sets the time limit for beta-gamma coincidences |
+| gamma_gamma_limit |    200e-9   |     N     | Sets the time limit for gamma-gamma coincidences |
+| cycle_gate1_min   |    0.0      |     N     | Sets the lower limit for cycle time plots.  |
+| cycle_gate1_max   |    0.0      |     N     | Sets the upper limit for cycle time plots. |
+| cycle_gate2_min   |    0.0      |     N     | Sets the lower limit for cycle time plots. |
+| cycle_gate2_max   |    0.0      |     N     | Sets the upper limit for cycle time plots. |
+
+### DoubleBetaProcessor
+This only analyzes the `beta:double` type/subtype. These types of beta detectors were implemented for use with VANDLE
+. This class can provide a relatively simple way to look at any detector that has two signals. 
+
+### DssdProcessor 
+Designed for DSSD detectors. Only works on the `dssd_front` and `dssd_back` types. 
+
+### GeProcessor
+A simple processor that handles only the `ge` type and plots only the calibrated energies. 
+
+### Hen3Processor
+A processor designed to work with detectors like 3Hen. Only works with the `3hen` type. 
+
+### ImplantSsdProcessor
+Designed for the SHE experiments.  Works on the `ssd` type. 
+
+### IonChamberProcessors
+Analyzes ion chambers. Works with the `ion_chamber` type
+
+### LiquidScintProcessor
+Processes data for liquid scintillators. Does some basic discrimination between particle types. Works with the 
+`liquid_scint` type.
+
+### LitePositionProcessor
+Works with the `ssd` type and provides some basic position functionality.
+
+### LogicProcessor
+While this processor's constructor can take arguments we do not currently use them for anything.  Use this to handle 
+beam pulsing, tape moves, and things like that. Works with the `logic`, `timeclass`, and `mtc` types. 
+
+### McpProcessor
+Works with the `mcp` class. Performs analysis on MCP signals. 
+
+### NeutronScintProcessor
+Does some analysis of neutron detectors. Works with the `neutron_scint` type.
+
+### PositionProcessor
+Works with the `ssd` type. Provides some pretty intensive position information for the SHE experiments. 
+
+### PspmtProcessor
+Works with the `pspmt` type. Provides position information, for the PSPMT along with a hit pattern. 
+
+### RootProcessor
+This processor doesn't analyze any specific detector types. It was originally designed to provide some rudimentary 
+ROOT output for the processors. This class will eventually be replaced. 
+
+### TeenyVandleProcessor
+Works with the `tvandle` class. Doesn't really do anything additional to the VANDLE processor. 
+
+### TemplateProcessor
+Works with the `template` type. 
+
+### VandleProcessor
+This is the main processor for VANDLE analysis. Works on the `vandle` type. Detectors such as `beta_scint` or 
+`beta:double` that have the `start` tag will act as "start" signals for the ToF analysis.  
+
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+| types       |    medium   |     N     | CSV telling the processor what types of VANDLE to expect. |
+| res         |    2.0      |     N     | Sets the offset for DAMM histograms |
+| offset      |    1000     |     N     | Sets the resolution of DAMM histograms  |
+| NumStarts   |    1        |     N     | Sets the number of starts to expect |
+| compression |    1.0      |     N     | Sets the compression factor for the QDC plots. |
+  
+
+## Experiment Processors
+These processors are specific to experiments. They often have several associated types depending on what needed to be 
+accomplished.   
+### Anl1471Processor
+This processor is for the ANL 1471 experiment conducted at Argonne National Lab in the beginning of 2015. Those data 
+serve as the basis for the thesis of S. Z. Taylor. 
+
+### E11027Processor
+This is the experiment processor for the (d,n) studies using MoNA-LISA and VANDLE that was headed up by W. A. Peters.
+
+### IS600Processor
+This experiment was carried out at ISOLDE in the summer of 2016. The spokesperson for that experiment was A. Gottardo
+ and R. Grzywacz. 
+
+### TwoChanTimingProcessor
+This is a basic processor written by S. V. Paulauskas that can be used to do some basic timing analysis of just two 
+channels. 
+
+### VandleOrnl2012Processor
+This processor is used to analyze data from the VANDLE 2012 commissioning experiment at LeRIBSS in the HRIBF at ORNL.
+ These data served as the thesis for S. V. Paulauskas 
 
 ## Example
 ``` xml
@@ -204,8 +326,10 @@ no restriction. Only certain types/subtypes are able to be processed by the pred
 | tags      |     None      |     N     | Tags for special processing. |
 
 **NOTE1: There is a special type/subtype combination ignore:ignore that will cause the channel to be ignored in the 
-analysis. **
+analysis.**
 **NOTE2: The `start` tag notifies the VandleProcessor that this channel will be used for ToF analysis.**
+**NOTE3: There is an additional type called `generic` that provides a way to access information for detectors that 
+may not fall into a specific processor category.**
 
 ### Energy Calibrations
 Energy calibrations are used to calibrate the on-board energy, which is stored in the private variable 
