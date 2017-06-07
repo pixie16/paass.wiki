@@ -149,6 +149,7 @@ beta detectors that used one channel.
 
 ### CloverCalibProcessor
 This processor is used to calibrate clovers. It only operates on the `clover` type. 
+
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
 | gamma_threshold |    1.0       |     N     | Sets the threshold for the plots  |
