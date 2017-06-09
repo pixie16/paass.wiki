@@ -18,4 +18,4 @@ types, and has a modular format to handle a variety of experimental setups.
 
 This code is the work of many people, their names are (hopefully) documented 
 in the codes they wrote. If your name is missing or you have a contribution, 
-please contact [@spaulaus](https://github.com/spaulaus). 
+please contact [R. Grzywacz](mailto:rgrzywac@utk.edu). 
