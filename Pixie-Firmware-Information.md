@@ -34,6 +34,7 @@ with the sampling frequency and the bit resolution to decode and analyze data.
 | 30980 | 01 Oct 2014 | 100, 250, 500 | 12, 14 |
 | 30981 | 01 Oct 2014 | 100, 250, 500 | 12, 14 |
 | 39432 | 08 Mar 2016 | 100, 250, 500 | 12, 14, 16 |
+
 **NOTE : 30474, 30980 and 30981 have identical data formats.**
 
 #Specific firmware versions
