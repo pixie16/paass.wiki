@@ -4,7 +4,7 @@ There are two categories of packages those required to install PAASS and those t
  * [gcc-c++](#gnu-compiler-collection-gcc-c)
  * [kernel-devel](#kernel-development-package-kernel-devel)
  * [git](#git-version control-git)
- * [cmake](#cmake-cmake)
+ * [cmake3](#cmake-cmake)
  * [ncurses-devel](#new-curses-ncurses-devel)
 * [Highly Recommended Packages](#highly-recommended-packages)
  * [ccmake](#cmake-curses-interface-ccmake)
@@ -17,7 +17,7 @@ Some standard packages that are not installed by default but that are required i
 * [gcc-c++](#gnu-compiler-collection-gcc-c)
 * [kernel-devel](#kernel-development-package-kernel-devel)
 * [git](#git-version control-git)
-* [cmake](#cmake-cmake)
+* [cmake3](#cmake-cmake)
 * [ncurses-devel](#new-curses-ncurses-devel)
 
 These can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install all of the required packages at once with the following command:
@@ -63,10 +63,10 @@ git config --global user.name "Your Name"
 git config --global user.email "YourName@email.com"
 ```
 
-## CMake (cmake)
-This package is a cross-platform software managing the a compiler independent build environment. It is used to build the paass software.
+## CMake3 (cmake)
+This package is a cross-platform software managing the a compiler independent build environment. It is used to build the paass software. (cmake3 is needed for the dev branch and newer)
 ```
-yum install cmake
+yum install cmake3
 ```
 
 ## New Curses (ncurses-devel)
