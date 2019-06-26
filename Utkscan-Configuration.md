@@ -1,10 +1,8 @@
 # Introduction
-Utkscan requires a configuration file. This guide will walk you through all of the various nodes that can be present 
-in the file. 
+Utkscan requires a configuration file. This guide will walk you through all of the various nodes that can be present in the file. 
 
 # Configuration Node
-This is the opening of the XML file. The configuration node is the root node for the file. If the configuration node 
-is missing, then the entire thing goes belly up.
+This is the opening of the XML file. The configuration node is the root node for the file. If the configuration node is missing, then the entire thing goes belly up.
 ## Example
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -21,9 +19,9 @@ the event that you want to use this configuration file. The date, if kept curren
 ## Example
 ```xml
 <Author>
-    <Name>S. V. Paulauskas</Name>
-    <Email>stanpaulauskas AT gmail DOT com</Email>
-    <Date>June 4, 2017</Date>
+    <Name>T. T. King</Name>
+    <Email> email AT example DOT com </Email>
+    <Date>June 26, 2019</Date>
 </Author>
 ```
 # Description Node
@@ -43,8 +41,7 @@ program will throw an `invalid_argument` if they are missing.
 
 ## Children
 ### Revision **REQUIRED**
-This node has an attribute called `value` that can take any value of A, D or F. This should match the format of the 
-data that you are attempting to analyze.
+This node has an attribute called `value` that can take any value of A, D or F. This should match the format of the data that you are attempting to analyze. This is mainly used to populate the various `GetClockInSeconds()` fields. If you are using Rev F then you should pass the module's frequency to the function to ensure that get the correct conversion factor (See the [RootDevProcessor.cpp](https://github.com/pixie16/paass/blob/dev/Analysis/Utkscan/processors/source/RootDevProcessor.cpp) for an example of this). 
 
 ### EventWidth **REQUIRED**
 EventWidth has two attributes: `unit` and `value`. The `unit` can be s, ms, us or ns. `value` can 
@@ -77,9 +74,12 @@ by the analysis. They will still be unpacked.
 # DetectorDriver Node
 The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. It 
 is one of the most important nodes if you want to do any complicated analysis. There are two children `Processor` 
-and `Analyzer`. Analyzers are responsible for performing trace analysis. Processors perform detector specific  
-analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis.
+and `Analyzer`. Analyzers are responsible for performing trace analysis. Processors perform detector specific analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis. This node is where we enable the System Wide ROOT output if applicable. This is currently only supported on branches at or ahead of the `dev` branch.
 
+## Example
+```xml
+<DetectorDriver SysRoot="true">
+```
 ## List of known Analyzers:
 ### CfdAnalyzer
 This analyzer performs a CFD on the trace. Care should be taken when using this for timing since the CFD doesn't 
@@ -98,6 +98,7 @@ This is the main workhorse for the High Resolution Timing analysis. The recommen
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
 | type      |    gsl        |     Y     | The fitting driver : gsl or root |
+| ignore    | "    "        |     N     | A CSV containing types, subtypes, groups to ignore in the analyzer
 
 If this analyzer is defined the **WaveformAnalyzer must be declared before it**.
 
@@ -121,7 +122,7 @@ modules. Note that the energy calculated here will never match the on-board ener
 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-| FinePileup |    false     |     N     | Tells the analyzer to look for pileups in the filters. |
+| FindPileup |    false     |     N     | Tells the analyzer to look for pileups in the filters. |
 
 ### WaaAnalyzer
 This is a quick analyzer that simply finds the maximum based on a weighted average. This method is not recommended 
@@ -135,12 +136,11 @@ calculates the standard deviation of the baseline, etc. **Define this before any
 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-| ignored   |    None       |     N     | A CSV containing types to ignore in the analyzer. |
+| ignored   |    None       |     N     | A CSV containing types, subtypes, groups to ignore in the analyzer. |
 
 ## List of known Processors:
 ### BetaScintProcessor
-This processor analyzes the `beta_scint` type. It is primarily used in LeRIBSS style experiments when we only had 
-beta detectors that used one channel. 
+This processor analyzes the `beta_scint` type. It is primarily used in LeRIBSS style experiments when we only had beta detectors that used one channel. This processor will be replaced by the SingleBetaProcessor.
 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
@@ -156,9 +156,14 @@ This processor is used to calibrate clovers. It only operates on the `clover` ty
 | low_ratio       |    1.0       |     N     | Sets the low ratio for low and high gain matching |
 | high_ratio      |    3.0       |     N     | Sets the high ratio for low and high gain matching |
 
+
+### CloverFragProcessor
+This processor is a slimmed down version of the CloverProcessor, intended for experiments at Fragmentation facilities where we do not have specific logic signals needed by the CloverProcessor. However, if the user is only interested in the Root Output of PAASS then the CloverProcessor and this processor are identical. Furthermore, this processor should be more efficient due to the significantly fewer DAMM histograms. The CloverFragProcessor and the CloverProcessor share a DAMM plot id range, and there for are mutually exclusive. This processor operates only on the `clover` type.
+*This processor is supported by the System Wide ROOT output.*
+
 ### CloverProcessor
-This processor is heavily modified for LeRIBSS style experiments. It will operate only on the `clover` type. It will 
-provide addback spectra, and allow for gamma-gamma coincidences. 
+This processor is heavily modified for LeRIBSS style experiments. It will operate only on the `clover` type. It will provide addback spectra, and allow for gamma-gamma coincidences. 
+*This processor is supported by the System Wide ROOT output.*
  
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
@@ -174,11 +179,48 @@ provide addback spectra, and allow for gamma-gamma coincidences.
 | cycle_gate2_max   |    0.0      |     N     | Sets the upper limit for cycle time plots. |
 
 ### DoubleBetaProcessor
-This only analyzes the `beta:double` type/subtype. These types of beta detectors were implemented for use with VANDLE
+This only analyzes the `beta:double` type/subtype. These types of beta detectors were implemented for use with VANDLE. *This processor is supported by the System Wide ROOT output.*
 . This class can provide a relatively simple way to look at any detector that has two signals. 
 
 ### DssdProcessor 
 Designed for DSSD detectors. Only works on the `dssd_front` and `dssd_back` types. 
+
+### ExtTSSenderProcessor
+This processor is used for RIKEN experiments to check the timestamp synchronization between BigRIPS and Pixie. It broadcasts the current external timestamp over the network for difference plotting by the BigRIPS DAQ.
+
+| Attribute | Default Value | Required? | Description |
+|-----------|---------------|-----------|-------------|
+|  type     |    none       |    Yes    | Channel Type which has the External Timestamp we want to broadcast  |
+|  host     |   localhost   |    Yes    | Hostname of BigRIPS DAQ to send the ExtTS to |
+|  slot     |    0          |    No     | Module corresponding to the channel with the ExtTs          |
+|  channel  |    0          |    No     | Channel corresponding to the channel with the ExtTs            |   
+|  port     |    12345      |    No     | Port to send the packets to           |
+|  buffSize |     64        |    No     | Packet buffer size            |    
+
+
+### GammaScintProcessor
+Processor for handling the high-efficency gamma-ray detectors used with VANDLE. It operates on the `gscint` type. This processor tries to replicate as much of the CloverProcessor as possible, while still remaining usable for Fragmentation type experiments. It does decay curves and addback spectra for each of the specified subtypes. The known subtypes are "smallhag", "bighag", "nai"; these correspond to the 2" HAGRiD, 3" HAGRiD, and the large volume NaI used at ORNl and the NSCL in 2016. Root ouput does NOT include the addback. In addition to the decay curves this processor creates spectra for monitoring drift in the scintillators. Thes plots use either the `BunchingTime` or the TreeCorelator's `Cycle` as the binning, and have a maximum of 2048 time bins; i.e. 2048 tape cycles, or ~17 hours with a 30 second `BunchingTime`. This processor also has medium resolution beta gating. The idea was to reduce the internal background from the HAGRiD by introducing a tighter gate on the beta; this is done on the level of the Pixie Event Time so trace fitting is not required. 
+
+Eventually a GammaScintFragProcessor will be written for the same reasons as the CloverFragProcessor, as certain functions of this processor do not apply or work at fragmentation facilities.
+
+*This processor is supported by the System Wide ROOT output.*
+
+
+| Attribute        | Default Value                    | Required? | Description |
+|------------------|----------------------------------|-----------|-------------|
+| types            |  smallhag                        |   No      | CSV of used subtypes ("smallhag","bighag", or "nai") |
+| timeScales       |  none                            |   No      | CSV of time binning for decay curve plots ( ** NOTE needs EvsT==true, also 10ms is always plotted if EvsT is enabled.)** |
+| groot            |  DetectorDriver's SysRoot Option |   No      |   Override PixieTree filling if DD SysRoot is enabled. if it is disabled this option does nothing|
+| BunchingTime     |  30                              |   No      |Time in seconds for "fake" cycles at fragmentation facilities          |
+| EvsT             |   true                           |  No       |  Bool, Do you want the Scint Energy vs time plots (both decay curve style and drift tracking style) These add a lot of bulk to the .his file      |
+|MRBWin            |  0.5e-6                          |  No       | Time in seconds for the medium resolution beta gating.|
+|FacilityType      |    frag                          |   No      | "frag" or "ISOL" use the bunching time or the "Cycle" to mark the start of the EvsT plots.           |
+|NaIThresh         |    10                            |   No      | Addback Threshold for NaI     |
+|NaISubEvtWin      |    0.5e-6                        |   No      | Addback Sub Event Window for NaI    |
+|SmallHagThresh    |    10                            |   No      | Addback Threshold for SmallHag     |
+|SmallHagSubEvtWin |    0.5e-6                        |   No      | Addback Sub Event Window for SmallHag    |
+|BigHagThresh      |    10                            |   No      | Addback Threshold for BigHag     |
+|BigHagSubEvtWin   |    0.5e-6                        |   No      | Addback Sub Event Window for BigHag    |
 
 ### GeProcessor
 A simple processor that handles only the `ge` type and plots only the calibrated energies. 
@@ -193,8 +235,9 @@ Designed for the SHE experiments.  Works on the `ssd` type.
 Analyzes ion chambers. Works with the `ion_chamber` type
 
 ### LiquidScintProcessor
-Processes data for liquid scintillators. Does some basic discrimination between particle types. Works with the 
-`liquid_scint` type.
+Processes data for liquid scintillators. Does some basic discrimination between particle types. Works with the `liquid_scint` type.
+
+*This processor is supported by the System Wide ROOT output.* **It should be noted that this processor uses the vandle_vec_ for its ROOT output. The structures are appended so the VandleProcessor and this processor can be run at the same time.**
 
 ### LitePositionProcessor
 Works with the `ssd` type and provides some basic position functionality.
@@ -202,6 +245,8 @@ Works with the `ssd` type and provides some basic position functionality.
 ### LogicProcessor
 While this processor's constructor can take arguments we do not currently use them for anything.  Use this to handle 
 beam pulsing, tape moves, and things like that. Works with the `logic`, `timeclass`, and `mtc` types. 
+
+*This processor is supported by the System Wide ROOT output. Additionally, the status of the various Logic signals is filled into the TTree for each Pixie Event.* 
 
 ### McpProcessor
 Works with the `mcp` class. Performs analysis on MCP signals. 
@@ -213,11 +258,30 @@ Does some analysis of neutron detectors. Works with the `neutron_scint` type.
 Works with the `ssd` type. Provides some pretty intensive position information for the SHE experiments. 
 
 ### PspmtProcessor
-Works with the `pspmt` type. Provides position information, for the PSPMT along with a hit pattern. 
+Works with the `pspmt` type. Provides position information, for the PSPMT along with a hit pattern. The 1018 and 1730 Voltage Dividers use the corner type Anger Logic while the 0926 utilizes the side version. 1018 and 1730 are the square boards used for the JAEA and RIKEN experiments, and 0296 is the round boards used in the E14060 experiment at the NSCL in 2016. This processor also handles the light ion veto as well as the ion trigger (used in RIBF136) via the **veto** and **ion** subtypes. Due to RIBF136, it also takes some inbeam detectors (**desi** and **f11**) which are used for implant decay tagging. Eventually every detector that is not a true PSPMT implant detector will be removed and incorporated into a beamline/auxiliary implant detector processor. 
+
+*This processor is supported by the System Wide ROOT output.*
+
+| Attribute     | Default Value | Required? | Description                                               |
+|---------------|---------------|-----------|-----------------------------------------------------------|
+|    vd         |  "SIB062_026" |  No       |  Can be "SIB064_1018" or "SIB064_1730" or  "SIB064_0926". |
+|  yso_scale    |   500.0       |  No       | Scale for DAMM anode position plots                       |
+| yso_offset    |   500         |  No       | Offet to center for DAMM anode position plots             |
+|yso_threshold  |   50          |  No       | Threshold on the high gain ("beta") anode energy          |
+|  front_scale  |   500.0       |  No       | Scale for DAMM ion trigger position plots                 |
+| front_offset  |   500         |  No       | Offet to center for DAMM ion trigger position plots       |
+|front_threshold|   50          |  No       | Threshold on the ion trigger energy                       |
+|rotation       |   0           |  No       | Rotate the DAMM anode position plot (in degrees)          |
+
+### RootDevProcessor 
+This processor is intended to be used in the development of new detectors. It operates on the `RD` type, and outputs as much as possible from the ChanEvent into the standard ROOT output. This list includes `energy`, `rawEnergy`, `timeSansCfd`, `time`, `detNum`, `modNum`, `chanNum`, `subtype`, `group`, `pileup`, `saturation`, `trace`, `tqdc`, `maxPos`, `maxVal`, `highResTime`, `qdcSums`. Some of these options require certain Analyzers or certain options to be enabled during acquisition. Users are encouraged to look at the [ProcessorRootStruc.hpp](https://github.com/pixie16/paass/blob/dev/Analysis/Utkscan/processors/include/ProcessorRootStruc.hpp#L78-L96) for more information.
 
 ### RootProcessor
-This processor doesn't analyze any specific detector types. It was originally designed to provide some rudimentary 
-ROOT output for the processors. This class will eventually be replaced. 
+This processor doesn't analyze any specific detector types. It was originally designed to provide some rudimentary ROOT output for the processors. This class has been replaced by the RootDevProcessor.  
+
+### SingleBetaProcessor
+This processor operates on the `beta:single` type:subtype, for single ended beta detectors. It is a simple processor to provide a `start` for VANDLE. It has a few diagnostic DAMM plots, but thats about it. It is closely based on the DoubleBetaProcessor. 
+**This Processor is currently undergoing final testing and will be merged in to the `dev` branch soon**
 
 ### TeenyVandleProcessor
 Works with the `tvandle` class. Doesn't really do anything additional to the VANDLE processor. 
@@ -226,8 +290,9 @@ Works with the `tvandle` class. Doesn't really do anything additional to the VAN
 Works with the `template` type. 
 
 ### VandleProcessor
-This is the main processor for VANDLE analysis. Works on the `vandle` type. Detectors such as `beta_scint` or 
-`beta:double` that have the `start` tag will act as "start" signals for the ToF analysis.  
+This is the main processor for VANDLE analysis. Works on the `vandle` type. Detectors such as `beta_scint` or `beta:double` or `beta:single` that have the `start` tag will act as "start" signals for the ToF analysis.  
+
+*This processor is supported by the System Wide ROOT output.*
 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
@@ -236,7 +301,9 @@ This is the main processor for VANDLE analysis. Works on the `vandle` type. Dete
 | offset      |    1000     |     N     | Sets the resolution of DAMM histograms  |
 | NumStarts   |    1        |     N     | Sets the number of starts to expect |
 | compression |    1.0      |     N     | Sets the compression factor for the QDC plots. |
-  
+| idealfp     |   100       |     N     | Ideal Flight Path in cm for CorTof (Geometry corrected ToF) |
+| qdcmin      |    0        |     N     | QDC cut for the root output (Does Not affect DAMM plotting). It was used to speed up near-line data merging for the RIBF136 experiment, by removing low QDC events.  | 
+| tofcut      |    -1000    |     N     | Low ToF cut for the ROOT output (Does Not affect DAMM plotting). It was used to speed up near-line data merging for the RIBF136 experiment, by removing the gamma flash.  |
 
 ## Experiment Processors
 These processors are specific to experiments. They often have several associated types depending on what needed to be 
@@ -272,51 +339,45 @@ This processor is used to analyze data from the VANDLE 2012 commissioning experi
 ```
 
 # Map Node
-The map node is most likely the most important node contained in the configuration file. Use it to map Module/Channel 
-combinations to a specific type/subtype of detector. There are quite a number of options here and this can be the 
-biggest source of headaches for users. Read this section carefully and let us know if you find any errors.  
- 
-The Map node has one optional attribute, `verbose`, which is a boolean. If this attribute is omitted then the 
-verbosity will default to `false`. Setting `verbose="true"` will output all Modules/Channels defined in the 
-Map node along with their calibrations and settings.
+The map node is most likely the most important node contained in the configuration file. Use it to map Module/Channel combinations to a specific type/subtype of detector. There are quite a number of options here and this can be the biggest source of headaches for users. Read this section carefully and let us know if you find any errors. The Map node has three required and one optional attributes. For the three required attributes Module and Channel specific overrides are allowed (see the Module and Channel sections below) but we must still set a default. `frequency` is the module's sampling frequency, i.e. 250 MS/s; and `firmware` is the version of the firmware that was loaded into the module during acquisition, ex. 30474.  **We are in the process of deprecating the option of setting these via the command line as we move towards full support of mixed systems (i.e. Rev F and Rev D or 250 MS/s and 500 MS/s in the same crate).**
+
+| Attribute  | Default Value | Required? | Description |
+|------------|---------------|-----------|-------------|
+| verbose    |    false      |   No      |  If "true" it will output all Modules/Channels defined in the Map node along with their calibrations and settings. |
+| TraceDelay |    None       |   Yes     | This is the default Trace Delay. **Units are ns**.|
+| firmware   |    None       |   Yes     |  This is the default firmware to be used. |
+| frequency  |    None       |   Yes     | This is the default frequency of the modules.|
+
 
 ## Example
 ```xml
-<Map verbose="true">
+<Map verbose="true" TraceDelay="248" firmware="34300" frequency="250">
  <!-- All of the Modules and channels will get defined in here. -->
 </Map>
 ```
 
 ## Module Node
 There is one recognized child, `Module`. The Module node has three attributes : `number`, `frequency`,
-and `firmware`. `Number` represents the number of the module in the system (zero counting). For example, the 
-module in Slot 2 of the crate will be `number="0"`. `Frequency` is the module's sampling frequency, i.e. 250 
-MS/s for Rev F. Finally, `firmware` is the version of the firmware that was loaded into the module, ex. 30474. If 
-`firmware` and `frequency` are omitted. Then you **must** specify the firmware and frequency from the command 
-line. To reiterate, you should either specify the `firmware` and `frequency` for **all** modules in the 
-configuration file or specify the values in the command line. For known values of the Frequency and Firmware please 
-see [this page](pixie-firmware-information)
+and `firmware`. `Number` represents the number of the module in the system (zero counting). For example, the module in Slot 2 of the crate will be `number="0"`. If `firmware` and `frequency` are omitted then the defaults from the `<Map>` parent are used. Every Module that was in the crate for acquisition must be defined with at least one channel; the `ignore:ignore` type:subtype combination is useful for this. 
 
 ### Attributes
-| Attribute | Default Value | Required? | Description |
-|-----------|---------------|-----------|-------------|
-| number    |    None       |     Y     | Number of the module in the system. |
-| firmware  |    None       |     N     | Firmware loaded on the module |
-| frequency |    None       |     N     | Sampling ADC frequency of the module  |
+| Attribute  | Default Value      | Required? | Description |
+|------------|--------------------|-----------|-------------|
+| number     |    None            |     Y     | Number of the module in the system. |
+| firmware   |    None            |     N     | Firmware loaded on the module |
+| frequency  |    None            |     N     | Sampling ADC frequency of the module  |
+| TraceDelay | Global Trace Delay |     N     | This is the Trace Delay override for this module. **Units are ns**.|
 
 ## Example
 ```xml
-<Module number="0" frequency="" firmware="">
+<Module number="0" frequency="" firmware="" TraceDelay="">
  <!-- All of the channels will go here. -->
 </Module>
 ```
 
 ## Channel Node
-`Module` has a single recognized child, `Channel`. `Channel` has four attributes: `number`, `type`, 
-`subtype`, and `tags`. The first three attributes are required. `tags` is an optional attribute that can 
-be used to enable special behavior. You can use any combination of type/subtype in the channel specifications, there is 
-no restriction. Only certain types/subtypes are able to be processed by the predefined processors. Please see the 
-[Detector Driver](#detectordriver-node) section for more information on the types that the Processors can process.
+`Module` has a single recognized child, `Channel`. `Channel` has five attributes: `number`, `type`, 
+`subtype`, `group` and `tags`. The first three attributes are required. `tags` is an optional attribute that can be used to enable special behavior. You can use any combination of type/subtype in the channel specifications, there is no restriction. Only certain types/subtypes are able to be processed by the predefined processors. Please see the [Detector Driver](#detectordriver-node) section for more information on the types that the Processors can process. The `group` is intended to be a 3rd tier of specificity for a given channel. A clearer name for this option is being considered and user input is welcome. This wiki will be updated when/if a new name is chosen.  
 
 ### Attributes 
 | Attribute | Default Value | Required? | Description |
@@ -324,13 +385,13 @@ no restriction. Only certain types/subtypes are able to be processed by the pred
 | number    |     None      |     Y     | The physical channel number. |
 | type      |     None      |     Y     | Detector type to use for analysis. |
 | subtype   |     None      |     Y     | Detector subtype to use for analysis. |
+| group     |     None      |     N     | Detector group to use for analysis. |
 | tags      |     None      |     N     | Tags for special processing. |
 
 **NOTE1: There is a special type/subtype combination ignore:ignore that will cause the channel to be ignored in the 
 analysis.**
 **NOTE2: The `start` tag notifies the VandleProcessor that this channel will be used for ToF analysis.**
-**NOTE3: There is an additional type called `generic` that provides a way to access information for detectors that 
-may not fall into a specific processor category.**
+**NOTE3: There is an additional type called `generic` that provides a way to access information for detectors that may not fall into a specific processor category.**
 
 ### Energy Calibrations
 Energy calibrations are used to calibrate the on-board energy, which is stored in the private variable 
@@ -411,13 +472,12 @@ ranges overlap then we use the first defined model.
 ```
 
 ### Trace Node
-This node contains information related to trace analysis. The WaveformAnalyzer uses this information to perform its 
-calculations. 
+This node contains information related to trace analysis. The WaveformAnalyzer uses this information to perform its calculations. This node is always parsed for the `vandle` type and the values are set to the `vandle:medium` by default. So even if it is not here we set the correct values for VANDLE.
  	 
 #### Attributes
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-| delay               | None | Y | Tells us where we should start looking for the waveform. **Units are Samples.** |
+| delay     | Module specific or Default| No       | Tells us where we should start looking for the waveform. **Units are ns.** |
 | DiscriminationStart |  3   | N | Where we should start our secondary sum of the waveform for discrimination. |
 | baselineThreshold   |  3   | N | The threshold for the standard deviation of the baseline for trace rejection. |
 | RangeLow            |  5   | N | This is the low range for the waveform measured from the maximum. |
@@ -433,12 +493,7 @@ calculations.
 ```
 
 ### Fit Node
-This node contains information necessary for the high resolution fitting of traces. I recommend only the 
-[Vandle Timing Function](http://www.sciencedirect.com/science/article/pii/S0168900213015672). Be warned that the 
-paper has a typo and the actual function is as follows. 
-![func:vandletiming]
-
-[func:vandletiming]: http://chart.apis.google.com/chart?cht=tx&chl=f(x)=
+This node contains information necessary for the high resolution fitting of traces. This node is always parsed for the `vandle` type and the values are set to the `vandle:medium` by default. So even if it is not here we set the correct values for VANDLE. I recommend only the [Vandle Timing Function](http://www.sciencedirect.com/science/article/pii/S0168900213015672). 
  
 #### Attributes
 | Attribute | Default Value | Required? | Description |
@@ -541,7 +596,7 @@ return 0.
 ```
 
 # Vandle Node
-This node contains information that's only useful to the VandleProcessor.
+This node contains information that's only useful to the VandleProcessor. These values are always set weather or not the node exists in the xml. This node is there for used to override one or more of the parameters if necessary.
 
 **NOTE: There is currently no error checking on the units for these parameters.** 
 
