@@ -72,13 +72,19 @@ by the analysis. They will still be unpacked.
 </Reject>
 ```
 # DetectorDriver Node
-The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. It 
-is one of the most important nodes if you want to do any complicated analysis. There are two children `Processor` 
-and `Analyzer`. Analyzers are responsible for performing trace analysis. Processors perform detector specific analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis. This node is where we enable the System Wide ROOT output if applicable. This is currently only supported on branches at or ahead of the `dev` branch.
+The DetectorDriver node setups the main trace analysis, detector processing, and experiment specific processing. It is one of the most important nodes if you want to do any complicated analysis. There are two children `Processor` and `Analyzer`. Analyzers are responsible for performing trace analysis. Processors perform detector specific analysis (ex. VANDLE or DSSD). A subset of processors are dedicated to experiment specific analysis.
+
+This node is where we enable the system wide ROOT output, and set the maximum ROOT file size if applicable. The ROOT output is currently only supported on branches at or ahead of the `dev` branch. More information on the system wide ROOT output framework is [[here|System Wide Root Output Framework]].
+
+| Attribute   | Default Value   | Required?   | Description  |
+|:-----------:|:---------------:|:-----------:|:-------------|
+| SysRoot     | false           | No          | Enables the ROOT output|
+| rFileSize   | 20              | No          | Sets the ROOT file rollover size in GB. Similar to the -1,-2, etc. mechanism in the ldfs|
+
 
 ## Example
 ```xml
-<DetectorDriver SysRoot="true">
+<DetectorDriver SysRoot="false" rFileSize="20">
 ```
 ## List of known Analyzers:
 ### CfdAnalyzer
@@ -92,8 +98,7 @@ If this analyzer is defined the **WaveformAnalyzer must be declared before it**.
 | type      |    poly       |     Y     | The type of Cfd analysis : polynomial or traditional |
 
 ### FittingAnalyzer
-This is the main workhorse for the High Resolution Timing analysis. The recommended driver is `gsl`. The `root` based
- driver tends to be slow since there's a lot more complexity involved.  
+This is the main workhorse for the High Resolution Timing analysis. The recommended driver is `gsl`. The `root` based  driver tends to be slow since there's a lot more complexity involved.  The `ignore` list only supports increasing specificity, i.e. `vandle:medium` not just `medium`.
 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
@@ -131,8 +136,8 @@ for signals that are not approximately Gaussian.
 If this analyzer is defined the **WaveformAnalyzer must be declared before it**.
 
 ### WaveformAnalyzer
-This is the main analyzer for any trace analysis. It finds the waveform, calculates QDCs, averages the baseline, 
-calculates the standard deviation of the baseline, etc. **Define this before any other analyzer.** 
+This is the main analyzer for any trace analysis. It finds the waveform, calculates QDCs, averages the baseline, calculates the standard deviation of the baseline, etc.  The `ignore` list only supports increasing specificity, i.e. `vandle:medium` not just `medium`.
+**Define this before any other analyzer.** 
 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
@@ -179,8 +184,7 @@ This processor is heavily modified for LeRIBSS style experiments. It will operat
 | cycle_gate2_max   |    0.0      |     N     | Sets the upper limit for cycle time plots. |
 
 ### DoubleBetaProcessor
-This only analyzes the `beta:double` type/subtype. These types of beta detectors were implemented for use with VANDLE. *This processor is supported by the System Wide ROOT output.*
-. This class can provide a relatively simple way to look at any detector that has two signals. 
+This only analyzes the `beta:double` type/subtype. These types of beta detectors were implemented for use with VANDLE. This class can provide a relatively simple way to look at any detector that has two signals.  *This processor is supported by the System Wide ROOT output.*
 
 ### DssdProcessor 
 Designed for DSSD detectors. Only works on the `dssd_front` and `dssd_back` types. 
@@ -216,11 +220,11 @@ Eventually a GammaScintFragProcessor will be written for the same reasons as the
 |MRBWin            |  0.5e-6                          |  No       | Time in seconds for the medium resolution beta gating.|
 |FacilityType      |    frag                          |   No      | "frag" or "ISOL" use the bunching time or the "Cycle" to mark the start of the EvsT plots.           |
 |NaIThresh         |    10                            |   No      | Addback Threshold for NaI     |
-|NaISubEvtWin      |    0.5e-6                        |   No      | Addback Sub Event Window for NaI    |
+|NaISubEvtWin      |    0.5e-6                        |   No      | Addback Sub Event Window in seconds for NaI    |
 |SmallHagThresh    |    10                            |   No      | Addback Threshold for SmallHag     |
-|SmallHagSubEvtWin |    0.5e-6                        |   No      | Addback Sub Event Window for SmallHag    |
+|SmallHagSubEvtWin |    0.5e-6                        |   No      | Addback Sub Event Window in seconds for SmallHag    |
 |BigHagThresh      |    10                            |   No      | Addback Threshold for BigHag     |
-|BigHagSubEvtWin   |    0.5e-6                        |   No      | Addback Sub Event Window for BigHag    |
+|BigHagSubEvtWin   |    0.5e-6                        |   No      | Addback Sub Event Window in seconds for BigHag    |
 
 ### GeProcessor
 A simple processor that handles only the `ge` type and plots only the calibrated energies. 
