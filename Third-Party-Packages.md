@@ -180,6 +180,7 @@ yum install root root-physics root-multiproc
 These are packages that are not explicitly necessary to build and run PAASS, but provided a significant reduction in difficulty or provide enhanced features.
 * [ccmake](#cmake-curses-interface-ccmake)
 * [environment-modules](#environment-modules-environment-modules)
+* [postfix](#postfix)
 
 As for the required packages, these recommended packages can be installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the examples below as it is the default manager in CentOS 7. You can install most of the recommended packages (except for ROOT) at once with the following command. 
 ```
@@ -198,6 +199,12 @@ This package provides a modular way to load various packages into and out of the
 ```
 yum install environment-modules
 ``` 
+## Postfix
+The acquisition side of PAASS (poll2) has the ability to send emails if it enters an error state. **This is currently being revived from the original `poll`, and is still under redevelopment.**  This functionality needs an MTA (Mail Transfer Agent), and we are currently working with [postfix](https://en.wikipedia.org/wiki/Postfix_(software)). 
+```
+yum install postfix
+```
+
 
 # Package Configuration
 In addition, some of the packages installed by default are not necessarily configured as one would like for a DAQ computer. 
@@ -209,3 +216,28 @@ The sshd is installed by default, but is inactive. The respective commands to st
 systemctl enable sshd
 systemctl start sshd
 ```
+
+## Postfix
+How you configure `postfix` depends on how you want to route your emails. Since we plan on utilizing gmail. I will include that as an example, but google is your friend if you want/need a different configuration. These settings were collected from a [HowToForge](https://www.howtoforge.com/tutorial/configure-postfix-to-use-gmail-as-a-mail-relay/) page.
+
+You should add the following to the `main.cf` file in `/etc/postfix`. Anywhere seems to be ok. 
+```
+relayhost = [smtp.gmail.com]:587    #address and port of the outgoing mail server
+smtp_sasl_auth_enable = yes         #enable internet smtp (vs "same network") 
+smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd  #Location of authentication information (username password etc)  
+smtp_sasl_security_options = noanonymous   #disable anonymous login
+smtp_tls_CAfile = /etc/ssl/certs/ca-bundle.crt  #tls certificate location
+smtp_tls_security_level = encrypt              #tls encryption (required by gmail)
+smtp_use_tls = yes                             #use tls (required by gmail)
+```
+
+The password map file should be of the form `relayhost  USER@domain.com:PASSWORD`. 
+You should then compile and hash the password map with 
+```
+postmap <Path/to>/sasl_passwd
+```
+ You can now remove the uncompiled version, and then restart `postfix` with 
+```
+systemctl restart postfix.service
+```
+
