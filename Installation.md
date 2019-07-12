@@ -45,7 +45,7 @@ You can install all of the required packages at once with the following command:
 ```
 yum install git ccmake environment-modules postfix
 ```
-`postfix` requires some extra setup, but is only used with the alarm mode in poll2 ( `-a / --alarm` ) 
+`postfix` requires some extra setup, but is only used with the alarm mode in poll2 ( `-a / --alarm` ) as such it can be omitted.
 
 
 ***
