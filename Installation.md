@@ -39,11 +39,14 @@ Users are encouraged to compile root from source or use the CERN provided packag
 These are packages that are not explicitly necessary to build and run PAASS, but provided a significant reduction in difficulty or provide enhanced features.
 * [ccmake](Third-Party-Packages#cmake-curses-interface-ccmake)
 * [environment-modules](Third-Party-Packages#environment-modules-environment-modules)
+* [postfix](Third-Party-Packages#postfix)
 
 You can install all of the required packages at once with the following command:
 ```
-yum install git ccmake environment-modules
+yum install git ccmake environment-modules postfix
 ```
+`postfix` requires some extra setup, but is only used with the alarm mode in poll2 ( `-a / --alarm` ) 
+
 
 ***
 # PLX SDK
