@@ -164,11 +164,17 @@ This processor is used to calibrate clovers. It only operates on the `clover` ty
 
 ### CloverFragProcessor
 This processor is a slimmed down version of the CloverProcessor, intended for experiments at Fragmentation facilities where we do not have specific logic signals needed by the CloverProcessor. However, if the user is only interested in the Root Output of PAASS then the CloverProcessor and this processor are identical. Furthermore, this processor should be more efficient due to the significantly fewer DAMM histograms. The CloverFragProcessor and the CloverProcessor share a DAMM plot id range, and there for are mutually exclusive. This processor operates only on the `clover` type.
+
 *This processor is supported by the System Wide ROOT output.*
+
+*This processor is exclusive with the CloverProcessor due to a shared DAMMID namespace*
 
 ### CloverProcessor
 This processor is heavily modified for LeRIBSS style experiments. It will operate only on the `clover` type. It will provide addback spectra, and allow for gamma-gamma coincidences. 
+
 *This processor is supported by the System Wide ROOT output.*
+
+*This processor is exclusive with the CloverProcessor due to a shared DAMMID namespace*
  
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
@@ -203,18 +209,18 @@ This processor is used for RIKEN experiments to check the timestamp synchronizat
 
 
 ### GammaScintProcessor
-Processor for handling the high-efficency gamma-ray detectors used with VANDLE. It operates on the `gscint` type. This processor tries to replicate as much of the CloverProcessor as possible, while still remaining usable for Fragmentation type experiments. It does decay curves and addback spectra for each of the specified subtypes. The known subtypes are "smallhag", "bighag", "nai"; these correspond to the 2" HAGRiD, 3" HAGRiD, and the large volume NaI used at ORNl and the NSCL in 2016. Root ouput does NOT include the addback. In addition to the decay curves this processor creates spectra for monitoring drift in the scintillators. Thes plots use either the `BunchingTime` or the TreeCorelator's `Cycle` as the binning, and have a maximum of 2048 time bins; i.e. 2048 tape cycles, or ~17 hours with a 30 second `BunchingTime`. This processor also has medium resolution beta gating. The idea was to reduce the internal background from the HAGRiD by introducing a tighter gate on the beta; this is done on the level of the Pixie Event Time so trace fitting is not required. 
-
-Eventually a GammaScintFragProcessor will be written for the same reasons as the CloverFragProcessor, as certain functions of this processor do not apply or work at fragmentation facilities.
+Processor for handling the high-efficency gamma-ray detectors used with VANDLE. It operates on the `gscint` type. This processor tries to replicate as much of the CloverProcessor as possible, while still remaining usable for Fragmentation type experiments. It does decay curves and addback spectra for each of the specified subtypes. The known subtypes are "smallhag", "bighag", "nai"; these correspond to the 2" HAGRiD, 3" HAGRiD, and the large volume NaI used at ORNl and the NSCL in 2016. Root ouput does NOT include the addback. In addition to the decay curves this processor creates spectra for monitoring drift in the scintillators. These plots use either the `BunchingTime` or the TreeCorelator's `Cycle` as the binning, and have a maximum of 2048 time bins; i.e. 2048 tape cycles, or ~17 hours with a 30 second `BunchingTime`. This processor also has medium resolution beta gating. The idea was to reduce the internal background from the HAGRiD by introducing a tighter gate on the beta; this is done on the level of the Pixie Event Time so trace fitting is not required. 
 
 *This processor is supported by the System Wide ROOT output.*
+
+*This processor is exclusive with the GammaScintFragProcessor, due to a shared DAMMID namespace*
 
 
 | Attribute        | Default Value                    | Required? | Description |
 |------------------|----------------------------------|-----------|-------------|
 | types            |  smallhag                        |   No      | CSV of used subtypes ("smallhag","bighag", or "nai") |
 | timeScales       |  none                            |   No      | CSV of time binning for decay curve plots ( ** NOTE needs EvsT==true, also 10ms is always plotted if EvsT is enabled.)** |
-| groot            |  DetectorDriver's SysRoot Option |   No      |   Override PixieTree filling if DD SysRoot is enabled. if it is disabled this option does nothing|
+| gsroot            |  DetectorDriver's SysRoot Option |   No      |   Override PixieTree filling if DD SysRoot is enabled. if it is disabled this option does nothing|
 | BunchingTime     |  30                              |   No      |Time in seconds for "fake" cycles at fragmentation facilities          |
 | EvsT             |   true                           |  No       |  Bool, Do you want the Scint Energy vs time plots (both decay curve style and drift tracking style) These add a lot of bulk to the .his file      |
 |MRBWin            |  0.5e-6                          |  No       | Time in seconds for the medium resolution beta gating.|
@@ -225,6 +231,23 @@ Eventually a GammaScintFragProcessor will be written for the same reasons as the
 |SmallHagSubEvtWin |    0.5e-6                        |   No      | Addback Sub Event Window in seconds for SmallHag    |
 |BigHagThresh      |    10                            |   No      | Addback Threshold for BigHag     |
 |BigHagSubEvtWin   |    0.5e-6                        |   No      | Addback Sub Event Window in seconds for BigHag    |
+
+### GammaScintFragProcessor
+This is a new, faster processor for the `gscint` type gamma-ray detectors. This version of the processor is the simplier version of the GammaScintProcessor. It does not do much in the way of DAMM plotting, as it is more geared towards speed and ROOT based post-analysis. It makes totals, BG totals, dynode totals (for the HAGRiDs, and if the channel is tagged with "dy"), dynode BG totals, and the long time scale drift tracking (See the GammaScintProcessor description for specifics). 
+
+*This processor is supported by the System Wide ROOT output.*
+
+*This processor is exclusive with the GammaScintProcessor, due to a shared DAMMID namespace*
+
+
+| Attribute        | Default Value                    | Required? | Description |
+|------------------|----------------------------------|-----------|-------------|
+| types            |  smallhag                        |   No      | CSV of used subtypes ("smallhag","bighag", or "nai") |
+| gsroot            |  DetectorDriver's SysRoot Option |   No      |   Override PixieTree filling if DD SysRoot is enabled. If it is disabled, this option does nothing|
+| BunchingTime     |  30                              |   No      |Time in seconds for "fake" cycles at fragmentation facilities          |
+|FacilityType      |    frag                          |   No      | "frag" or "ISOL" use the bunching time or the "Cycle" to mark the start of the EvsT plots.           |
+
+
 
 ### GeProcessor
 A simple processor that handles only the `ge` type and plots only the calibrated energies. 
