@@ -51,12 +51,16 @@ take any positive floating point value.
 This will enable or disable plotting of the raw histograms 1-1900 in the DAMM histogram. You will still get most of 
 the 1800 IDs since they are always useful. It has a single attribute, ```value```, which is a boolean. 
 
+### DammPlots
+This will enable or disable declaration and plotting of the DAMM histograms. This value will override the `HasRaw`. If using `utkscan` the histogram(`.his`) file will be size = 0; and if using `utkscanor` it will make a single small histogram to satisfy a sanity check in the FORTRAN code. For `utkscan`, setting this flag as `false` will result in an greatly improved scanning efficiency (i.e. it will scan the files faster); while for `utkscanor` this effect is smaller but still noticeable. It has a single attribute, ```value```, which is a boolean. 
+
 ## Example
 ```xml
 <Global>
     <Revision version="F"/>
     <EventWidth unit="s" value="1e-6"/>
     <HasRaw value="true"/>
+    <DammPlots value="true"/>
 </Global>
 ```
 # Reject Node
