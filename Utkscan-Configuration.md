@@ -100,6 +100,7 @@ If this analyzer is defined the **WaveformAnalyzer must be declared before it**.
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
 | type      |    poly       |     Y     | The type of Cfd analysis : polynomial or traditional |
+| ignored    | "    "        |     N     | A CSV containing types, types:subtypes, types:subtypes:groups to ignore in the analyzer
 
 ### FittingAnalyzer
 This is the main workhorse for the High Resolution Timing analysis. The recommended driver is `gsl`. The `root` based  driver tends to be slow since there's a lot more complexity involved.  The `ignore` list only supports increasing specificity, i.e. `vandle:medium` not just `medium`.
@@ -107,7 +108,7 @@ This is the main workhorse for the High Resolution Timing analysis. The recommen
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
 | type      |    gsl        |     Y     | The fitting driver : gsl or root |
-| ignore    | "    "        |     N     | A CSV containing types, subtypes, groups to ignore in the analyzer
+| ignored    | "    "        |     N     | A CSV containing types, types:subtypes, types:subtypes:groups to ignore in the analyzer
 
 If this analyzer is defined the **WaveformAnalyzer must be declared before it**.
 
@@ -145,7 +146,7 @@ This is the main analyzer for any trace analysis. It finds the waveform, calcula
 
 | Attribute | Default Value | Required? | Description |
 |-----------|---------------|-----------|-------------|
-| ignored   |    None       |     N     | A CSV containing types, subtypes, groups to ignore in the analyzer. |
+| ignored    | "    "        |     N     | A CSV containing types, types:subtypes, types:subtypes:groups to ignore in the analyzer
 
 ## List of known Processors:
 ### BetaScintProcessor
