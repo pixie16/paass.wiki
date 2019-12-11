@@ -497,9 +497,9 @@ ranges overlap then we use the first defined model.
 #### Example
 ```xml
 <Channel number="0" type="" subtype="" tags="">
-<WalkCorrection model="A">
+<Walk model="A">
     2.322 12487.727 432.257 19.268 140.189
-</WalkCorrection>
+</Walk>
 </Channel>
 ```
 
@@ -587,7 +587,7 @@ They each have the same arguments `l`, `g`, and `t`. These arguments must be pro
         <Channel number="0" type="ge" subtype="clover_high">
             <Calibration model="quadratic" min="0" max="100"> -0.912 0.625 1.2390e-5 </Calibration>
             <Calibration model="linear" min="100"> 0.1 0.515 </Calibration>
-            <WalkCorrection model="A"> 2.322 12487.727 432.257 19.268 140.189 </WalkCorrection>
+            <Walk model="A"> 2.322 12487.727 432.257 19.268 140.189 </Walk>
             <Filter>
                 <Trigger l="125" g="125" t="10" unit="ns"/>
                 <Energy l="300" g="300" t="50" unit="ns"/>
