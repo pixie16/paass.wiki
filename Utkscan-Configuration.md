@@ -486,7 +486,7 @@ ranges overlap then we use the first defined model.
 |------|:-----------:|:-------------:|-------|
 | A    |      5      | ![eqn:A]  | Derived for Clovers/Betas in 85,86Ga exp. |
 | B1   |      4      | ![eqn:B1] | For low energy Clovers/Beta in 93Br |
-| B2   |      2      | ![eqn:B2] | For mid-high energy Clovers/Beta in 93Br |
+| B2   |      3      | ![eqn:B2] | For mid-high energy Clovers/Beta in 93Br |
 | VS   |      0      |           | For use with vandle/small w/ "default" fit parameters, Rev F |
 | VD   |      0      |           | For use with vandle/small w/ "default" fit parameters, Rev D  |
 
