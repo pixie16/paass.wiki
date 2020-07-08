@@ -65,7 +65,8 @@ This is a list of processors that currently support the system wide ROOT output 
 * DoubleBetaProcessor 
 * GammaScintProcessor
 * GammaScintFragProcessor
-* LiquidScintProcessor (via the `VANDLES` struc)
+* GeProcessor (via the `CLOVERS` struct)
+* LiquidScintProcessor (via the `VANDLES` struct)
 * LogicProcessor 
 * PspmtProcessor
 * RootDevProcessor
