@@ -86,22 +86,22 @@ The following section describes how to load or unload the PLX driver. This does 
 
 The PLX driver can be loaded / unloaded by using the `Bin/Plx_load` or `Bin/Plx_unload` commands. The `PLX_SDK_DIR` environment variable must be set. We can use the following command to set the variable for one time use and run the command.
 ```
-PLX_SDK_DIR=/opt/plx/current/PlxSdk /opt/plx/current/PlxSdk/Bin/Plx_load 9054
+PLX_SDK_DIR=/opt/plx/current/ /opt/plx/current/Bin/Plx_load 9054
 ```
 
 ## Startup Service
 It is suggested that loading of the driver is installed as a service that runs at boot. There are two options for a boot time installation, init.d and systemd, only one is necessary. We currently support either, but recommend systemd.
-**Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to guarantee proper communication. Users have reported that due to changes in the order by which systemd loads targets that this script does not work on certain computers. We are investigating but in the mean time, we are providing for your convenience two bash aliases which will load or unload the PLX driver. These aliases go into the .bashrc of the root user. 
+**Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to guarantee proper communication. Users have reported that due to changes in the order by which systemd loads targets that this script does not work on certain computers. As of dev branch commit [9f7314](https://github.com/pixie16/paass/commit/9f73141e5f68e55c4a8aab5915681c0c00d024cb) we believe that this has been fixed. We are providing, for your convenience, two bash aliases which will load or unload the PLX driver. These aliases go into the .bashrc of the root user. The paths might need to be updated if your plx install dir is different.
 
 ```
-alias ,PLX_LOAD='export PLX_SDK_DIR=/opt/plx/current/PlxSdk && /opt/plx/current/PlxSdk/Bin/Plx_load 9054'
-alias ,PLX_UNLOAD='export PLX_SDK_DIR=/opt/plx/current/PlxSdk && /opt/plx/current/PlxSdk/Bin/Plx_unload 9054'
+alias ,PLX_LOAD='export PLX_SDK_DIR=/opt/plx/current && /opt/plx/current/Bin/Plx_load 9054'
+alias ,PLX_UNLOAD='export PLX_SDK_DIR=/opt/plx/current && /opt/plx/current/Bin/Plx_unload 9054'
 ```
 ### systemd
-We have provided a short boot time [systemd script](https://raw.githubusercontent.com/pixie16/paass/master/share/plx/systemd/plx.service). To use this script simply follow the steps below to install the file to `/etc/systemd/system` and enable it for use at boot. 
+We have provided a short boot time [systemd script](https://raw.githubusercontent.com/pixie16/paass/dev/Share/plx/systemd/plx.service). To use this script simply follow the steps below to install the file to `/etc/systemd/system` and enable it for use at boot. 
 ```
 cd /etc/systemd/system
-wget https://raw.githubusercontent.com/pixie16/paass/master/share/plx/systemd/plx.service
+wget https://raw.githubusercontent.com/pixie16/paass/dev/Share/plx/systemd/plx.service
 systemctl enable plx
 ```
 
