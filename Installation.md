@@ -50,7 +50,7 @@ yum install git ccmake environment-modules postfix
 
 ***
 # PLX SDK
-The Pixie16 system makes use of PLX 9054 chips for communication. A driver and SDK need to be built and installed for PAASS implementation. The current version of the PLX SDK as of this writing is 7.1.1.
+The Pixie16 system makes use of PLX 9054 chips for communication. A driver and SDK need to be built and installed for PAASS implementation. The current version of the PLX SDK as of this writing is 8.2.3. If using a 3.x.x series kernel then 7.1.1 will work, otherwise grab the 8.x.x source from the Downloads tab on the manufacturer's website (https://www.broadcom.com/products/pcie-switches-bridges/software-dev-kits).
 
 First we need to install the PlxSdk assuming that the `PLX_SDK_Linux_v7_11_final_2014-03-04.zip` has been provided.
 ```
