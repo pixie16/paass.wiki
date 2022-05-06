@@ -195,7 +195,7 @@ This processor is heavily modified for LeRIBSS style experiments. It will operat
 | cycle_gate2_max   |    0.0      |     N     | Sets the upper limit for cycle time plots. |
 
 ### DoubleBetaProcessor
-This only analyzes the `beta:double` type/subtype. These types of beta detectors were implemented for use with VANDLE. This class can provide a relatively simple way to look at any detector that has two signals.  *This processor is supported by the System Wide ROOT output.*
+This only analyzes the `beta:double` type/subtype. The corresponding channels must be tagged `left` or `right`. Additionally, if there is more than one DoubleBeta detector in the setup, they MUST be mapped for each detector in order. This order is either `left/right` or `right/left` and is the same as for the `vandle` type. These types of beta detectors were implemented for use with VANDLE. This class can provide a relatively simple way to look at any detector that has two signals.  *This processor is supported by the System Wide ROOT output.*
 
 ### DssdProcessor 
 Designed for DSSD detectors. Only works on the `dssd_front` and `dssd_back` types. 
