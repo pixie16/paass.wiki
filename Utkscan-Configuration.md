@@ -284,13 +284,25 @@ Works with the `mcp` class. Performs analysis on MCP signals.
 ### NeutronScintProcessor
 Does some analysis of neutron detectors. Works with the `neutron_scint` type.
 
+### PidProcessor
+This processor operates on the `pid` type and is used with the Particle Identification detectors for FRIB where the full PID stack is in the Pixie Data stream. This is unlike at RIKEN, for example, where we only have a partial stack of the PID processors, and require data stream merging. *This processor might be renamed to the "FribPidProcessor" given how specialized it is for FRIB, but this is to be decided*
+
+*This processor is supported by the System Wide ROOT output.*
+
+| Attribute     | Default Value | Required? | Description                                               |
+|---------------|---------------|-----------|-----------------------------------------------------------|
+| yso_thresh    |   10          |   No      | Threshold for the implant detector, low gain dynode to count as an Implant. (incase of overlap between the low and high gain branches)
+|  fit_thresh   |   10          |   No      | Threshold for the "Front Ion Trigger" to count as an implant in this detector. |
+|  rit_thresh   |   10          |   No      | Threshold for the "Rear Ion Trigger" to count as an implant in this detector. |
+|  tofflip      |   false       |   No      | Invert the time of flight (tof) calculation for PID plots.  |
+
 ### PositionProcessor
 Works with the `ssd` type. Provides some pretty intensive position information for the SHE experiments. 
 
 ### PspmtProcessor
 Works with the `pspmt` type. Provides position information, for the PSPMT along with a hit pattern. The 1018 and 1730 Voltage Dividers use the corner type Anger Logic while the 0926 utilizes the side version. 1018 and 1730 are the square boards used for the JAEA and RIKEN experiments, and 0296 is the round boards used in the E14060 experiment at the NSCL in 2016. This processor also handles the light ion veto as well as the ion trigger (used in RIBF136) via the **veto** and **ion** subtypes. Due to RIBF136, it also takes some inbeam detectors (**desi** and **f11**) which are used for implant decay tagging. Eventually every detector that is not a true PSPMT implant detector will be removed and incorporated into a beamline/auxiliary implant detector processor. 
 
-*This processor is supported by the System Wide ROOT output.*
+*This processor is supported by the System Wide ROOT output. With both a "Summary" and the standard PSPMT output*
 
 | Attribute     | Default Value | Required? | Description                                               |
 |---------------|---------------|-----------|-----------------------------------------------------------|
@@ -304,7 +316,14 @@ Works with the `pspmt` type. Provides position information, for the PSPMT along 
 |rotation       |   0           |  No       | Rotate the DAMM anode position plot (in degrees)          |
 
 ### RootDevProcessor 
-This processor is intended to be used in the development of new detectors. It operates on the `RD` type, and outputs as much as possible from the ChanEvent into the standard ROOT output. This list includes `energy`, `rawEnergy`, `timeSansCfd`, `time`, `detNum`, `modNum`, `chanNum`, `subtype`, `group`, `pileup`, `saturation`, `trace`, `tqdc`, `maxPos`, `maxVal`, `highResTime`, `qdcSums`. Some of these options require certain Analyzers or certain options to be enabled during acquisition. Users are encouraged to look at the [ProcessorRootStruc.hpp](https://github.com/pixie16/paass/blob/dev/Analysis/Utkscan/processors/include/ProcessorRootStruc.hpp#L78-L96) for more information.
+This processor is intended to be used in the development of new detectors. It operates on the `RD` type, and outputs as much as possible from the ChanEvent into the standard ROOT output. This processor has one attribute "include" which is a comma separated list of extra "type" and / or "type:subtype" combinations to add to the root output. This minimizes the changes needed to swap to the "rootdev_vec_" output or if supplemental information about a channel is needed in addition to the standard output if any exists. 
+
+ This list includes `energy`, `rawEnergy`, `timeSansCfd`, `time`, `detNum`, `modNum`, `chanNum`, `subtype`, `group`, `pileup`, `saturation`, `trace`, `tqdc`, `maxPos`, `maxVal`, `highResTime`, `qdcSums`. Some of these options require certain Analyzers or certain options to be enabled during acquisition. Users are encouraged to look at the [ProcessorRootStruc.hpp](https://github.com/pixie16/paass/blob/dev/Analysis/Utkscan/core/include/PaassRootStruct.hpp#L267-L304) for more information.
+
+| Attribute     | Default Value | Required? | Description                                               |
+|---------------|---------------|-----------|-----------------------------------------------------------|
+|    include    |  None         |  No       |  Extra type / type:subtype to include in the "rootdev_vec_" output      |
+
 
 ### RootProcessor
 This processor doesn't analyze any specific detector types. It was originally designed to provide some rudimentary ROOT output for the processors. This class has been replaced by the RootDevProcessor.  
@@ -348,6 +367,20 @@ This is the experiment processor for the (d,n) studies using MoNA-LISA and VANDL
 ### IS600Processor
 This experiment was carried out at ISOLDE in the summer of 2016. The spokesperson for that experiment was A. Gottardo
  and R. Grzywacz. 
+
+### RikenPidProcessor
+PidProcessor for RIBF168. Heavily based on the PidProcessor, but stripped down and specialized for the things we had for RIBF168.
+
+*This processor is supported by the System Wide ROOT output.*
+
+| Attribute     | Default Value | Required? | Description                                               |
+|---------------|---------------|-----------|-----------------------------------------------------------|
+| yso_thresh    |   10          |   No      | Threshold for the implant detector, low gain dynode to count as an Implant. (incase of overlap between the low and high gain branches)
+|  fit_thresh   |   10          |   No      | Threshold for the "Front Ion Trigger" to count as an implant in this detector. |
+|  rit_thresh   |   10          |   No      | Threshold for the "Rear Ion Trigger" to count as an implant in this detector. |
+|  tofflip      |   false       |   No      | Invert the time of flight (tof) calculation for PID plots.  |
+
+
 
 ### TwoChanTimingProcessor
 This is a basic processor written by S. V. Paulauskas that can be used to do some basic timing analysis of just two 
