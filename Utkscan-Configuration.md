@@ -55,7 +55,6 @@ This will enable or disable declaration and plotting of the DAMM histograms. Thi
 ## Example
 ```xml
 <Global>
-    <Revision version="F"/>
     <EventWidth unit="s" value="1e-6"/>
     <HasRaw value="true"/>
     <DammPlots value="true"/>
