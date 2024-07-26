@@ -36,12 +36,10 @@ A timing setup to measure time difference between two pulser signals
 ```
 
 # Global Node
-The Global node contains only three options. The Revision and EventWidth nodes are both critical nodes, and the 
-program will throw an `invalid_argument` if they are missing. 
+The Global node contains only three options. The EventWidth nodes is the critical node, and the 
+program will throw an `invalid_argument` if it is are missing. 
 
 ## Children
-### Revision **REQUIRED**
-This node has an attribute called `value` that can take any value of A, D or F. This should match the format of the data that you are attempting to analyze. This is mainly used to populate the various `GetClockInSeconds()` fields. If you are using Rev F then you should pass the module's frequency to the function to ensure that get the correct conversion factor (See the [RootDevProcessor.cpp](https://github.com/pixie16/paass/blob/dev/Analysis/Utkscan/processors/source/RootDevProcessor.cpp) for an example of this). 
 
 ### EventWidth **REQUIRED**
 EventWidth has two attributes: `unit` and `value`. The `unit` can be s, ms, us or ns. `value` can 
@@ -371,7 +369,14 @@ This processor is used to analyze data from the VANDLE 2012 commissioning experi
 ```
 
 # Map Node
-The map node is most likely the most important node contained in the configuration file. Use it to map Module/Channel combinations to a specific type/subtype of detector. There are quite a number of options here and this can be the biggest source of headaches for users. Read this section carefully and let us know if you find any errors. The Map node has three required and one optional attributes. For the three required attributes Module and Channel specific overrides are allowed (see the Module and Channel sections below) but we must still set a default. `frequency` is the module's sampling frequency, i.e. 250 MS/s; and `firmware` is the version of the firmware that was loaded into the module during acquisition, ex. 30474.  **We are in the process of deprecating the option of setting these via the command line as we move towards full support of mixed systems (i.e. Rev F and Rev D or 250 MS/s and 500 MS/s in the same crate).**
+The map node is most likely the most important node contained in the configuration file. Use it to map Module/Channel combinations to a specific type/subtype of detector. There are quite a number of options here and this can be the biggest source of headaches for users. Read this section carefully and let us know if you find any errors. The Map node has four required and one optional attributes. For the four required attributes Module and/or Channel specific overrides are allowed (see the Module and Channel sections below) but we must still set a default. `frequency` is the module's sampling frequency, i.e. 250 MS/s; and `firmware` is the version of the firmware that was loaded into the module during acquisition, ex. 30474. 
+
+## **Breaking Change**
+
+As of **July 26th 2024** `revision` is also required to be here instead of the <Global> node. This change came about to enable mixed frequency event building, and because the frequency is not a unique enough identifier to convert PIXIE's 'EVTTIME' to ns anymore. 
+
+
+ **We are in the process of deprecating the option of setting these via the command line as we move towards full support of mixed systems (i.e. Rev F and Rev H or 250 MS/s and 500 MS/s in the same crate).**
 
 | Attribute  | Default Value | Required? | Description |
 |------------|---------------|-----------|-------------|
@@ -379,6 +384,7 @@ The map node is most likely the most important node contained in the configurati
 | TraceDelay |    None       |   Yes     | This is the default Trace Delay. **Units are ns**.|
 | firmware   |    None       |   Yes     |  This is the default firmware to be used. |
 | frequency  |    None       |   Yes     | This is the default frequency of the modules.|
+| revision   |    None       |   Yes     | This is the default revision of the modules. ("D","F","H") |
 
 
 ## Example
@@ -396,13 +402,14 @@ and `firmware`. `Number` represents the number of the module in the system (zero
 | Attribute  | Default Value      | Required? | Description |
 |------------|--------------------|-----------|-------------|
 | number     |    None            |     Y     | Number of the module in the system. |
-| firmware   |    None            |     N     | Firmware loaded on the module |
-| frequency  |    None            |     N     | Sampling ADC frequency of the module  |
-| TraceDelay | Global Trace Delay |     N     | This is the Trace Delay override for this module. **Units are ns**.|
+| firmware   | Map Node: firmware     |     N     | Firmware override loaded on the module |
+| frequency  | Map Node: frequency    |     N     | Sampling ADC frequency override of the module  |
+| TraceDelay | Map Node: Trace Delay  |     N     | Trace Delay override for this module. **Units are ns**.|
+| revision   | Map Node: revision     |     N     | Pixie16 board revision override for this module | 
 
 ## Example
 ```xml
-<Module number="0" frequency="" firmware="" TraceDelay="">
+<Module number="0" frequency="" firmware="" TraceDelay="" revision="">
  <!-- All of the channels will go here. -->
 </Module>
 ```
